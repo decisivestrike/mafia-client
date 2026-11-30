@@ -13,7 +13,6 @@ type BoundedPageProps = {
 };
 
 export function BoundedPage({ className, maxWidth, children }: BoundedPageProps) {
-  // oxlint-disable-next-line react-perf/jsx-no-new-object-as-prop
   const vars = {
     '--page-max-width': maxWidth,
   } as CSSProperties;
