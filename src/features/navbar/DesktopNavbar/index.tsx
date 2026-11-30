@@ -1,8 +1,10 @@
 'use client';
 
-import { useRouter, usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { isActiveItem, navItems } from '../shared';
 import styles from './desktop-navbar.module.css';
+import { Tooltip } from '@/shared/components';
+import { cn } from '@/shared/lib/utils';
 
 export function DesktopNavbar() {
   const router = useRouter();
@@ -10,28 +12,29 @@ export function DesktopNavbar() {
 
   return (
     <header className={styles.Header}>
-      <div className={styles.Inner}>
-        <div className={styles.LogoText}>Мафия</div>
-        <nav className={styles.Nav}>
-          {navItems.map(item => {
-            const Icon = item.icon;
-            const active = isActiveItem(pathname, item.path);
+      <nav className={styles.Nav}>
+        {navItems.map(item => {
+          const Icon = item.icon;
+          const active = isActiveItem(pathname, item.path);
 
-            return (
+          return (
+            <Tooltip key={item.path} content={item.label} side="right">
               <button
-                key={item.path}
-                className={`${styles.NavButton} ${active ? styles.NavButtonActive : ''}`.trim()}
+                className={cn(
+                  styles.NavButton,
+                  active ? styles.NavButtonActive : undefined,
+                )}
                 type="button"
+                aria-label={item.label}
+                aria-current={active ? 'page' : undefined}
                 onClick={() => router.push(item.path)}
               >
                 <Icon className={styles.NavIcon} strokeWidth={1.5} />
-                <span>{item.label}</span>
               </button>
-            );
-          })}
-          <div className={styles.ActiveIndicator} />
-        </nav>
-      </div>
+            </Tooltip>
+          );
+        })}
+      </nav>
     </header>
   );
 }

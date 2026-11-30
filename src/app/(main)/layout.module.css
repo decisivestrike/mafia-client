@@ -1,12 +1,15 @@
 @layer layout {
   .Main {
+    --desktop-navbar-width: 4.5rem;
+    --mobile-navbar-width: 4rem;
+
     position: relative;
     height: 100%;
     width: 100%;
-    padding: 1rem 1rem 5rem;
+    padding: 1rem 1rem calc(var(--mobile-navbar-width) + 1rem) 1rem;
 
     @media (width >= 1024px) {
-      padding: 5.5rem 1rem 1rem;
+      padding: 1rem 1rem 1rem calc(var(--desktop-navbar-width) + 1rem);
     }
   }
 }
