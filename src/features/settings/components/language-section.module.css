@@ -1,0 +1,57 @@
+@layer components {
+  .Grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    gap: 0.5rem;
+  }
+
+  .Option {
+    position: relative;
+    padding: 0.75rem 1rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    background-color: var(--raised);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      color 0.2s ease;
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--foreground);
+        border-color: color-mix(in srgb, var(--foreground) 20%, transparent);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--foreground);
+      outline-offset: 2px;
+    }
+  }
+
+  .OptionActive {
+    color: var(--primary-foreground);
+    background-color: var(--primary);
+    border-color: color-mix(in srgb, var(--primary) 70%, transparent);
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--primary-foreground);
+        border-color: color-mix(in srgb, var(--primary) 70%, transparent);
+      }
+    }
+  }
+
+  .Dot {
+    position: absolute;
+    top: 0.375rem;
+    right: 0.375rem;
+    width: 0.375rem;
+    height: 0.375rem;
+    background-color: var(--primary-foreground);
+  }
+}

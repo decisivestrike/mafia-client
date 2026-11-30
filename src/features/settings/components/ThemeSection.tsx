@@ -1,12 +1,10 @@
-import styles from './theme-section.module.css';
-import { ThemeToggleGroup } from '@/features/theme';
-import { Card } from '@/shared/components/Card';
+import { SettingsSection } from './SettingsSection';
+import { ThemeSelector } from '@/features/theme';
 
 export function ThemeSection() {
   return (
-    <Card className={styles.Root}>
-      <h6>Тема</h6>
-      <ThemeToggleGroup className={styles.ToggleGroup} />
-    </Card>
+    <SettingsSection title="Тема интерфейса">
+      <ThemeSelector />
+    </SettingsSection>
   );
 }
