@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 /** Создаёт object URL для Blob и освобождает его при изменении или размонтировании */
-export function useObjectUrl(blob: Blob | null | undefined): string | undefined {
+export function useObjectUrl(blob?: Blob | null): string | undefined {
   const [url, setUrl] = useState<string | undefined>();
 
   useEffect(() => {

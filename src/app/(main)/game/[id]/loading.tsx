@@ -1,5 +1,5 @@
-import { Spinner } from '@/shared/ui';
-import { Center } from '@/shared/ui/Center';
+import { Spinner } from '@/shared/components';
+import { Center } from '@/shared/components/Center';
 
 export default function GameLoading() {
   return (

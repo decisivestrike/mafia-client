@@ -3,7 +3,7 @@
 import { useQuery } from '@tanstack/react-query';
 import styles from './profile-info.module.css';
 import { profileInfoOptions } from '@/entities/user/api/get-profile-info';
-import { Spinner } from '@/shared/ui';
+import { Spinner } from '@/shared/components';
 
 export default function ProfileInfo() {
   const { data: user, error, isPending, isError } = useQuery(profileInfoOptions);

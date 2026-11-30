@@ -10,7 +10,7 @@ import { AVATAR_ACCEPT, validateAvatarFile } from './validate-avatar';
 import { avatarOptions } from '@/entities/user/api/get-avatar';
 import { setAvatarOptions } from '@/entities/user/api/set-avatar';
 import { UserAvatar } from '@/entities/user/components/UserAvatar';
-import { Spinner } from '@/shared/ui';
+import { Spinner } from '@/shared/components';
 
 export function AvatarEditor() {
   const queryClient = useQueryClient();

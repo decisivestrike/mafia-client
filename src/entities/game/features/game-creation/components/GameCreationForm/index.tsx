@@ -14,9 +14,9 @@ import {
   minPlayers,
 } from '@/entities/game/model/create-lobby-schema';
 import { useGameIdActions } from '@/entities/game/stores/game-id-store';
+import { Button, Field } from '@/shared/components';
+import { Card } from '@/shared/components/Card';
 import { useFormErrors } from '@/shared/lib/forms/useFormErrors';
-import { Button, Field } from '@/shared/ui';
-import { Card } from '@/shared/ui/Card';
 
 export function GameCreationForm() {
   const { formErrors, validateForm } = useFormErrors(createLobbySchema);

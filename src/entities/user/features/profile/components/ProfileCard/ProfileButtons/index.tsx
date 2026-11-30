@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useCallback, useTransition } from 'react';
 import styles from './profile-buttons.module.css';
 import { logout } from '@/features/auth';
-import { Button } from '@/shared/ui';
+import { Button } from '@/shared/components';
 
 export function ProfileButtons() {
   const router = useRouter();

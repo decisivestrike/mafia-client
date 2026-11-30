@@ -6,7 +6,7 @@ import { useAuthSubmit } from '../../hooks/useAuthSubmit';
 import { placeholder } from '../../model/placeholders';
 import { loginSchema } from '../../model/schemas/login-schema';
 import styles from './form.module.css';
-import { Button, Field } from '@/shared/ui';
+import { Button, Field } from '@/shared/components';
 
 export function LoginForm() {
   const { formErrors, onSubmit, isPending } = useAuthSubmit(loginSchema, login);

@@ -6,9 +6,9 @@ import { validateCroppedAvatar } from '../validate-avatar';
 import styles from './avatar-crop-dialog.module.css';
 import { cropImageToSquare } from './crop-image';
 import { getCropGeometry, MAX_CROP_ZOOM, MIN_CROP_ZOOM } from './get-crop-geometry';
+import { Button, Spinner } from '@/shared/components';
 import { useObjectUrl } from '@/shared/lib';
 import { cn } from '@/shared/lib/utils';
-import { Button, Spinner } from '@/shared/ui';
 
 import type {
   CSSProperties,

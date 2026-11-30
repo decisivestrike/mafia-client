@@ -2,8 +2,8 @@
 
 import { Toast } from '@base-ui/react';
 import styles from './toast.module.css';
+import Button from '@/shared/components/Button';
 import { cn } from '@/shared/lib/utils';
-import Button from '@/shared/ui/Button';
 
 const toastButton = <Button />;
 

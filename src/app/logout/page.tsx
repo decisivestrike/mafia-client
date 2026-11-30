@@ -5,9 +5,9 @@ import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
 import styles from './logout.module.css';
 import { logout } from '@/features/auth';
-import { Button } from '@/shared/ui';
-import { Card } from '@/shared/ui/Card';
-import { Center } from '@/shared/ui/Center';
+import { Button } from '@/shared/components';
+import { Card } from '@/shared/components/Card';
+import { Center } from '@/shared/components/Center';
 
 const linkToProfile = <Link href="/profile" />;
 

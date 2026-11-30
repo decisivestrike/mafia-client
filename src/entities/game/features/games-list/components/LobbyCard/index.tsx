@@ -3,9 +3,9 @@
 import { useRouter } from 'next/navigation';
 import styles from './lobby-card.module.css';
 import { useGameIdActions } from '@/entities/game/stores/game-id-store';
-import { Button } from '@/shared/ui';
-import { Card } from '@/shared/ui/Card';
-import { Separator } from '@/shared/ui/Separator';
+import { Button } from '@/shared/components';
+import { Card } from '@/shared/components/Card';
+import { Separator } from '@/shared/components/Separator';
 
 import type { Game } from '@/entities/game/model/game';
 

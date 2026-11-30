@@ -1,6 +1,6 @@
 import { ProfileCard } from '@/entities/user/features/profile/components/ProfileCard';
-import { BoundedPage } from '@/shared/ui/BoundedPage';
-import { Heading } from '@/shared/ui/Heading';
+import { BoundedPage } from '@/shared/components/BoundedPage';
+import { Heading } from '@/shared/components/Heading';
 
 export function ProfilePage() {
   return (

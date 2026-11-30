@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import styles from './page.module.css';
-import { Button } from '@/shared/ui';
+import { Button } from '@/shared/components';
 
 const linkToLogin = <Link href="/login" />;
 const linkToRegister = <Link href="/register" />;

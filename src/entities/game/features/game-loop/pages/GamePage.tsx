@@ -10,10 +10,10 @@ import { getLobbyOptions } from '@/entities/game/api/get-by-id';
 import { useGameId, useGameIdActions } from '@/entities/game/stores/game-id-store';
 import { tokenService } from '@/shared/api';
 import { HttpError } from '@/shared/api';
+import { Button, Spinner } from '@/shared/components';
+import { BoundedPage } from '@/shared/components/BoundedPage';
+import { Center } from '@/shared/components/Center';
 import { BASE_URL } from '@/shared/env';
-import { Button, Spinner } from '@/shared/ui';
-import { BoundedPage } from '@/shared/ui/BoundedPage';
-import { Center } from '@/shared/ui/Center';
 
 import type { ClientMessage, Player, ServerMessage } from '../events';
 

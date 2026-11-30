@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
-import { Button } from '@/shared/ui';
+import { Button } from '@/shared/components';
 
 /** Переход на страницу создания игры */
 export function GameCreationButton() {

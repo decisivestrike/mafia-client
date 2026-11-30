@@ -25,22 +25,62 @@
 
 ## Архитектура
 
-Feature-Sliced Design (FSD). Слои сверху вниз:
+Слоистая архитектура: основная единица — фича (пользовательский сценарий),
+а сущность владеет своими фичами. Слои сверху вниз:
 
-- **`app/`** — слой `pages` (Next.js App Router). Страницы, сгруппированные через `(группа)`. Файлы: `page.tsx`, `layout.tsx`, `error.tsx`, `not-found.tsx`.
-- **`setup/`** — слой `app` (инициализация приложения). CSS, шрифты, провайдеры, store, глобальные настройки.
-- **`widgets/`** — композиции сущностей и фич в осмысленные блоки (например, Header).
-- **`features/`** — пользовательские сценарии (`auth/`, `theme/`). Внутри: `api/`, `components/`, `schemas/`, `common/`. Публичный API через `index.ts`.
-- **`entities/`** — бизнес-сущности (`user/`). Внутри: `models/`, `api/`, `components/`.
-- **`shared/`** — переиспользуемая инфраструктура: `api/` (клиент, auth), `components/` (UI-кит), `hooks/`, `utils.ts`.
+- **`app/`** — маршрутизация Next.js App Router. Тонкие страницы: только
+  композиция фич и сущностей, без бизнес-логики. Группировка маршрутов через
+  `(группа)`: `(auth)`, `(main)`. Файлы: `page.tsx`, `layout.tsx`,
+  `loading.tsx`, `error.tsx`, `not-found.tsx`. `src/proxy.ts` — защита
+  приватных маршрутов.
+- **`features/`** — всё, что является пользовательским сценарием, — фича
+  (`auth/`, `navbar/`, `settings/`, `theme/`, `toast/`). Внутри: `api/`,
+  `components/`, `hooks/`, `model/` (включая `schemas/`), `pages/`,
+  `providers/`. Публичный API через `index.ts`. Пример: `src/features/auth/`.
+- **`entities/`** — сущность: её модель, API, компоненты и, главное, её фичи.
+  Фичи сущности лежат в `entities/<entity>/features/<feature>/` и устроены так
+  же, как обычные фичи. Внутри сущности: `api/`, `model/`, `components/`,
+  `stores/`, `features/`. Пример: `src/entities/user/`, `src/entities/game/`.
+- **`setup/`** — инициализация приложения: `config/`, `providers/`, `styles/`,
+  `globals.css`. Относится напрямую к приложению и никогда не является фичей.
+- **`shared/`** — общие переиспользуемые вещи без знания о бизнесе:
+  `components/` (UI-кит), `lib/` (хуки, формы, утилиты), `api/` (клиент,
+  токены, ошибки), `config/`, `env.ts`.
+
+Направление импортов: `app → features → entities → shared`. Фича не импортирует
+другую фичу напрямую; `shared` не импортирует ничего из верхних слоёв.
+
+## Компоненты
+
+Каждый компонент — директория `PascalCase/` с файлом `index.tsx` и одноимённым
+CSS-модулем в kebab-case. Вложенные компоненты лежат внутри директории родителя
+по тому же принципу:
+
+```text
+MyComponent/
+├── InnerComponent/
+│   ├── index.tsx
+│   └── inner-component.module.css
+├── index.tsx
+└── my-component.module.css
+```
+
+- Файл компонента всегда `index.tsx`; отдельные файлы `MyComponent.tsx` не
+  создаются.
+- Стили родителя — `my-component.module.css`, вложенного —
+  `inner-component.module.css`; вложенный компонент не импортирует стили
+  родителя.
+- Вложенность отражает структурную декомпозицию. Если компонент
+  переиспользуется вне родителя, он переносится в `components/` своего слайса
+  или в `shared/components/`.
 
 ## Паттерны кода
 
-- Компоненты: директория `ComponentName/` с файлами `index.tsx` и
-  `component-name.module.css`.
 - Клиентские компоненты: `'use client'` в начале.
 - API-функции возвращают `SomeData | ApiError`, где `SomeData` — тип данных конкретной ручки. `ApiError = { details: string }`.
-- `export default` — только для page, layout (Next.js convention) и моделей. Всё остальное — именованные `export`.
+- `export default` — только там, где этого требует Next.js (`page.tsx`,
+  `layout.tsx`, `loading.tsx`, `error.tsx`, `global-error.tsx`,
+  `not-found.tsx`). Всё остальное — именованные `export`, включая компоненты.
 - Импорты — именованные, кроме Next.js convention (например, `import Link from 'next/link'`).
 - `index.ts` в папках — только реэкспорты. Для default экспортов: `export { default as Name }`, для именованных: `export { Name }`.
 - Стиль: single quotes, точка с запятой, trailing comma везде, явный `type` для импортов типов (`import type { ... }`).
