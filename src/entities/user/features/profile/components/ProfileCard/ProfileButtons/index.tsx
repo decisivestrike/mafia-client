@@ -38,8 +38,16 @@ export function ProfileButtons() {
 
   return (
     <div className={styles.Actions}>
-      <Button onClick={editProfile}>Редактировать</Button>
-      <Button variant="secondary" onClick={logoutWithRedirect} disabled={isPending}>
+      <Button onClick={editProfile} size="small">
+        Редактировать
+      </Button>
+      <Button
+        className={styles.Logout}
+        variant="secondary"
+        size="small"
+        onClick={logoutWithRedirect}
+        disabled={isPending}
+      >
         <LogOut className={styles.LogoutIcon} />
         Выйти
       </Button>

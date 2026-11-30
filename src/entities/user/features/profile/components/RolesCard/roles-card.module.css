@@ -1,0 +1,13 @@
+@layer components {
+  .Empty {
+    padding: 2rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    line-height: 1.6;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--dim-foreground);
+    border: 1px dashed var(--border-subtle);
+  }
+}

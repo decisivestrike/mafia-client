@@ -1,4 +1,7 @@
-import { ProfileCard } from '@/entities/user/features/profile/components/ProfileCard';
+import { AchievementsCard } from '../../components/AchievementsCard';
+import { ProfileCard } from '../../components/ProfileCard';
+import { RolesCard } from '../../components/RolesCard';
+import styles from './profile-page.module.css';
 import { BoundedPage } from '@/shared/components/BoundedPage';
 import { Heading } from '@/shared/components/Heading';
 
@@ -6,7 +9,13 @@ export function ProfilePage() {
   return (
     <BoundedPage maxWidth="64rem">
       <Heading>Досье</Heading>
-      <ProfileCard />
+      <div className={styles.Sections}>
+        <ProfileCard />
+        <div className={styles.Grid}>
+          <RolesCard />
+          <AchievementsCard />
+        </div>
+      </div>
     </BoundedPage>
   );
 }

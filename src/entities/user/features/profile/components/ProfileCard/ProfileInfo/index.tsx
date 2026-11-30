@@ -19,7 +19,7 @@ export default function ProfileInfo() {
   return (
     <div className={styles.Info}>
       <div className={styles.Label}>Оперативный псевдоним</div>
-      <span className={styles.Name}>{user.name}</span>
+      <h2 className={styles.Name}>{user.name}</h2>
     </div>
   );
 }

@@ -1,12 +1,15 @@
 @layer components {
   .Root {
     display: flex;
-    flex-direction: row;
-    padding: 1rem;
-    gap: 1rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
 
-    @media (width < 640px) {
-      flex-direction: column;
+    @media (width >= 640px) {
+      flex-direction: row;
+      align-items: flex-start;
+      padding: 2rem;
     }
   }
 
@@ -14,7 +17,14 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 1.5rem;
     width: 100%;
-    gap: 1rem;
+    min-width: 0;
+    text-align: center;
+
+    @media (width >= 640px) {
+      text-align: left;
+      align-self: stretch;
+    }
   }
 }

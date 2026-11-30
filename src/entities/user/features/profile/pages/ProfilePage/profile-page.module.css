@@ -1,0 +1,16 @@
+@layer layout {
+  .Sections {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .Grid {
+    display: grid;
+    gap: 1.5rem;
+
+    @media (width >= 1024px) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}
