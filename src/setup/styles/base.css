@@ -92,3 +92,7 @@ body::after {
   pointer-events: none;
   z-index: 9998;
 }
+
+.lucide {
+  flex-shrink: 0;
+}
