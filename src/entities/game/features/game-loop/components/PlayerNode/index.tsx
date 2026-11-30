@@ -2,12 +2,7 @@ import { Skull, HatGlasses } from 'lucide-react';
 import styles from './player-node.module.css';
 import { cn } from '@/shared/lib/utils';
 
-import type { User } from '@/entities/user';
-
-type Player = User & {
-  isDead: boolean;
-  role: any;
-};
+import type { Player } from '../../events';
 
 type PlayerNodeProps = {
   player: Player;
@@ -16,19 +11,19 @@ type PlayerNodeProps = {
 };
 
 export function PlayerNode({ player, isSelected, positionStyle }: PlayerNodeProps) {
-  const hasVotes = isSelected && !player.isDead;
+  const hasVotes = isSelected && player.isAlive;
 
   return (
     <div className={styles.PlayerNode} style={positionStyle}>
       <button
         type="button"
-        disabled={player.isDead}
+        disabled={!player.isAlive}
         className={`${styles.PlayerButton} ${isSelected ? styles.PlayerButtonSelected : ''}`}
       >
         <div
           className={cn(
             styles.PlayerCard,
-            player.isDead
+            !player.isAlive
               ? styles.PlayerCardDead
               : isSelected
                 ? styles.PlayerCardSelected
@@ -52,7 +47,7 @@ export function PlayerNode({ player, isSelected, positionStyle }: PlayerNodeProp
         )}
       </button>
 
-      {player.isDead && (
+      {!player.isAlive && (
         <div className={styles.DeadOverlay}>
           <Skull className={styles.DeadIcon} />
         </div>

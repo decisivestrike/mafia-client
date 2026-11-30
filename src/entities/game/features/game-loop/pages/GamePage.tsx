@@ -15,8 +15,7 @@ import { Button, Spinner } from '@/shared/ui';
 import { BoundedPage } from '@/shared/ui/BoundedPage';
 import { Center } from '@/shared/ui/Center';
 
-import type { Message } from '../events';
-import type { LobbyCommandPayload } from '../events/payloads';
+import type { ClientMessage, Player, ServerMessage } from '../events';
 
 const loadTokensPromise = tokenService.loadTokens();
 
@@ -28,17 +27,14 @@ export function GamePage() {
   const gameId = useGameId();
   const { removeGameId } = useGameIdActions();
 
-  const [events, setEvents] = useState<Message[]>([]);
+  const [events, setEvents] = useState<ServerMessage[]>([]);
 
   const { sendMessage } = useWebSocket(`ws://${BASE_URL}/rooms/${id}`, {
     queryParams: {
       authorization: `Bearer ${tokenService.getAccessToken()}`,
     },
     onMessage(message) {
-      const event = JSON.parse(message.data) as Message;
-
-      if (event.messageType) {
-      }
+      const event = JSON.parse(message.data) as ServerMessage;
 
       setEvents(events => [...events, event]);
     },
@@ -64,7 +60,19 @@ export function GamePage() {
   const [selectedPlayer, _setSelectedPlayer] = useState<number | null>(null);
   const chatEndRef = useRef<HTMLDivElement>(null);
 
-  const players = useMemo(() => data?.participants ?? [], [data]);
+  const players = useMemo<Player[]>(() => {
+    for (let i = events.length - 1; i >= 0; i -= 1) {
+      const event = events[i];
+
+      if (event.event === 'GameState') {
+        return event.payload.players;
+      }
+    }
+
+    return (data?.participants ?? []).map(participant =>
+      Object.assign({}, participant, { isAlive: true }),
+    );
+  }, [data, events]);
 
   const playerPositions = useMemo(
     () =>
@@ -84,18 +92,10 @@ export function GamePage() {
   }, [events]);
 
   const onLeaveButtonClick = useCallback(() => {
-    const payload: LobbyCommandPayload = {
-      actionType: 'Leave',
-      roomId: id,
-      targetId: null,
-      roleSet: null,
-    };
-
-    const message: Message = {
+    const message: ClientMessage = {
       topic: 'Lobby',
-      messageType: 'Command',
-      timestamp: new Date().toISOString(),
-      payload,
+      action: 'Leave',
+      payload: { roomId: id },
     };
 
     sendMessage(JSON.stringify(message));
@@ -152,7 +152,7 @@ export function GamePage() {
                 return (
                   <PlayerNode
                     key={player.id}
-                    player={player as any}
+                    player={player}
                     isSelected={isSelected}
                     positionStyle={pos}
                   />
@@ -182,19 +182,13 @@ export function GamePage() {
   );
 }
 
-function messageToText(message: Message): string | null {
-  const payload = message.payload;
-
-  if (payload && 'text' in payload) {
-    return payload.text;
+function messageToText(message: ServerMessage): string | null {
+  if (message.event === 'UserConnect' || message.event === 'UserLeave') {
+    return message.payload.name;
   }
 
-  if (message.messageType === 'GameStart') {
-    return 'Игра началась';
-  }
-
-  if (message.messageType === 'GameFinish') {
-    return 'Игра окончена';
+  if ('text' in message.payload) {
+    return message.payload.text;
   }
 
   return null;
