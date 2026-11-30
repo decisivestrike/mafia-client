@@ -5,7 +5,7 @@ export async function setAvatar(avatar: Blob): Promise<Blob> {
   const formData = new FormData();
   formData.append('file', avatar, 'avatar.png');
 
-  const response = await fetchAuthorized('/user/avatar', {
+  const response = await fetchAuthorized('/users/avatar', {
     method: 'POST',
     body: formData,
   });

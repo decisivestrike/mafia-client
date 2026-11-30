@@ -52,7 +52,7 @@ export class TokenService {
 
   private async createRefreshPromise(): Promise<string> {
     try {
-      const response = await fetchApi('/user/refresh', {
+      const response = await fetchApi('/users/refresh', {
         method: 'POST',
         credentials: 'include', // refresh-токен в httpOnly cookie
       });

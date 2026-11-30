@@ -4,7 +4,7 @@ import { fetchAuthorized } from '@/shared/api';
 import { createRequest } from '@/shared/api';
 
 export const getProfileInfo = createRequest<User>()(() =>
-  fetchAuthorized('/user/me'),
+  fetchAuthorized('/users/me'),
 );
 
 export const profileInfoOptions = queryOptions({

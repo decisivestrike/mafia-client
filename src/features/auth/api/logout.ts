@@ -2,7 +2,7 @@ import { tokenService, type ApiError } from '@/shared/api';
 import { fetchApi } from '@/shared/api';
 
 export async function logout(): Promise<ApiError | null> {
-  const response = await fetchApi('/user/logout', {
+  const response = await fetchApi('/users/logout', {
     method: 'POST',
     credentials: 'include',
   });

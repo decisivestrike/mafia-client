@@ -5,7 +5,7 @@ import { createRequest } from '@/shared/api';
 import type { UserStatus } from '../model/user-room-info';
 
 export const getUserRoom = createRequest<UserStatus>()(() =>
-  fetchAuthorized('/user/room'),
+  fetchAuthorized('/users/room'),
 );
 
 export const userRoomOptions = queryOptions({

@@ -9,7 +9,7 @@ export async function register({
   name,
   password,
 }: RegisterSchema): Promise<ApiError | null> {
-  const response = await fetchApi('/user/register', {
+  const response = await fetchApi('/users/register', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

@@ -26,7 +26,7 @@ async function normalizeImageBlob(blob: Blob): Promise<Blob> {
 }
 
 export async function getAvatar(): Promise<Blob | null> {
-  const response = await fetchAuthorized('/user/avatar');
+  const response = await fetchAuthorized('/users/avatar');
 
   if (response.status === 404) {
     return null;

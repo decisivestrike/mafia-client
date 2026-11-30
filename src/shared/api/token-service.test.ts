@@ -73,7 +73,7 @@ describe('TokenService', () => {
   });
 
   describe('refreshTokens', () => {
-    it('sends POST to /user/refresh with credentials include', async () => {
+    it('sends POST to /users/refresh with credentials include', async () => {
       const service = new TokenService();
       const fetch = vi.fn().mockResolvedValue(successResponse);
       vi.stubGlobal('fetch', fetch);
@@ -83,7 +83,7 @@ describe('TokenService', () => {
       expect(fetch).toHaveBeenCalledOnce();
       const [url, init] = fetch.mock.calls[0];
 
-      expect(url.toString()).toContain('/user/refresh');
+      expect(url.toString()).toContain('/users/refresh');
       expect(init).toMatchObject({
         method: 'POST',
         credentials: 'include',

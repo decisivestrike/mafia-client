@@ -12,7 +12,7 @@ export async function login({
   formData.append('username', name);
   formData.append('password', password);
 
-  const response = await fetchApi('/user/login', {
+  const response = await fetchApi('/users/login', {
     method: 'POST',
     body: formData,
     credentials: 'include',
