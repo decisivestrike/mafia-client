@@ -42,13 +42,12 @@ export function ProfileButtons() {
         Редактировать
       </Button>
       <Button
-        className={styles.Logout}
         variant="secondary"
         size="small"
+        icon={LogOut}
         onClick={logoutWithRedirect}
         disabled={isPending}
       >
-        <LogOut className={styles.LogoutIcon} />
         Выйти
       </Button>
     </div>

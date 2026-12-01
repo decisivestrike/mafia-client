@@ -5,7 +5,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.25rem;
+    gap: 0.5em;
     height: 2rem;
     padding: 0 0.8rem;
     margin: 0;
@@ -16,7 +16,7 @@
     -webkit-user-select: none;
     user-select: none;
     letter-spacing: 0.025em;
-    text-transform: uppercase;
+    text-transform: capitalize;
 
     &[data-disabled] {
       background-color: transparent;
@@ -29,6 +29,11 @@
       outline: 2px solid oklch(14.5% 0 0deg);
       outline-offset: -1px;
     }
+  }
+
+  .Icon {
+    width: 1lh;
+    height: 1lh;
   }
 
   .Primary {
