@@ -10,13 +10,11 @@
     background-color: var(--background-primary);
     border-right: 1px solid var(--border);
 
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
     @media (width >= 1024px) {
       display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
     }
   }
 
