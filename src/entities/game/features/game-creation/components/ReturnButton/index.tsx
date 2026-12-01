@@ -8,7 +8,7 @@ export function ReturnButton() {
   const router = useRouter();
 
   return (
-    <Button onClick={() => router.replace('/games')} variant="text" size="small">
+    <Button onClick={() => router.replace('/lobbies')} variant="text" size="small">
       <ArrowLeft strokeWidth={1.5} size="16" />
       <span>Назад к операциям</span>
     </Button>

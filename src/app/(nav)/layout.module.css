@@ -1,0 +1,18 @@
+@layer layout {
+  .Main {
+    --mobile-navbar-width: 4rem;
+    --desktop-navbar-width: 4.5rem;
+
+    position: relative;
+    height: 100%;
+    width: 100%;
+
+    @media (width < 1024px) {
+      padding-bottom: var(--mobile-navbar-width);
+    }
+
+    @media (width >= 1024px) {
+      padding-left: var(--desktop-navbar-width);
+    }
+  }
+}

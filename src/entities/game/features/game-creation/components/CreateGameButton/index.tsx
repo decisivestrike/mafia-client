@@ -8,7 +8,7 @@ import { Button } from '@/shared/components';
 export function GameCreationButton() {
   const router = useRouter();
   const goToCreationPage = useCallback(() => {
-    router.push('/game/create');
+    router.push('/lobby/create');
   }, [router]);
 
   return <Button onClick={goToCreationPage}>Создать</Button>;
