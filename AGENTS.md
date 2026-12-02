@@ -41,6 +41,8 @@
   Фичи сущности лежат в `entities/<entity>/features/<feature>/` и устроены так
   же, как обычные фичи. Внутри сущности: `api/`, `model/`, `components/`,
   `stores/`, `features/`. Пример: `src/entities/user/`, `src/entities/game/`.
+  Публичный API фичи — её `index.ts`; снаружи фича импортируется только как
+  `@/entities/<entity>/features/<feature>`.
 - **`setup/`** — инициализация приложения: `config/`, `providers/`, `styles/`,
   `globals.css`. Относится напрямую к приложению и никогда не является фичей.
 - **`shared/`** — общие переиспользуемые вещи без знания о бизнесе:
@@ -74,6 +76,17 @@ MyComponent/
   переиспользуется вне родителя, он переносится в `components/` своего слайса
   или в `shared/components/`.
 
+### UI-кит
+
+- `@base-ui/react` импортируется только внутри `src/shared/components/`.
+  В остальных местах (`app/`, `features/`, `entities/`, `setup/`) примитивы
+  берутся из обёрток UI-кита по прямому пути: `@/shared/components/Button`.
+- Нет нужного примитива — сначала создаётся обёртка
+  `src/shared/components/<Name>/` (`index.tsx` и стили), затем она
+  используется. Обходить правило прямым импортом нельзя.
+- Внутри обёрток base-ui подключается подпутями (`@base-ui/react/button`),
+  а не корневым импортом: меньше модулей в графе dev-сборки.
+
 ## Паттерны кода
 
 - Клиентские компоненты: `'use client'` в начале.
@@ -83,6 +96,18 @@ MyComponent/
   `not-found.tsx`). Всё остальное — именованные `export`, включая компоненты.
 - Импорты — именованные, кроме Next.js convention (например, `import Link from 'next/link'`).
 - `index.ts` в папках — только реэкспорты. Для default экспортов: `export { default as Name }`, для именованных: `export { Name }`.
+- Barrel-импорт (`index.ts`, реэкспортирующий другие модули) допустим только
+  как публичный API фичи: `@/features/<feature>`,
+  `@/entities/<entity>/features/<feature>`. Корень сущности
+  (`@/entities/<entity>`) — только её модель и компоненты, общие для фич.
+- Внутри слайса (фичи, сущности, `shared/`) импорт идёт напрямую из папки
+  модуля: `@/shared/components/Button`, `@/entities/game/api/get-all`.
+  Вглубь чужой фичи (`.../features/<feature>/components/...`) лезть нельзя.
+- Barrel должен быть тонким: без `export *`, только то, что используется
+  снаружи. Типы в barrel бесплатны (`import type` стирается), ограничение
+  касается значений. Широкий barrel замедляет dev-сборку и HMR и удерживает
+  CSS неиспользуемых компонентов.
+- Barrel не смешивает клиентский и серверный код.
 - Стиль: single quotes, точка с запятой, trailing comma везде, явный `type` для импортов типов (`import type { ... }`).
 - Максимальная ширина строки: 85 символов.
 
