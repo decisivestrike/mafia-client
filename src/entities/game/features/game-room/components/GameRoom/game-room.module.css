@@ -23,7 +23,7 @@
 
   .Label {
     font-family: var(--font-mono);
-    font-size: 0.5625rem;
+    font-size: 0.625rem;
     letter-spacing: 0.2em;
     color: var(--dim-foreground);
     margin-bottom: 0.25rem;
@@ -50,7 +50,7 @@
 
   .StatusDot {
     color: var(--dim-foreground);
-    font-size: 0.5625rem;
+    font-size: 0.625rem;
   }
 
   .Timer {
@@ -216,7 +216,7 @@
 
   .LegendLabel {
     font-family: var(--font-mono);
-    font-size: 0.5625rem;
+    font-size: 0.625rem;
     letter-spacing: 0.1em;
   }
 
@@ -258,7 +258,7 @@
 
   .MessageTime {
     font-family: var(--font-mono);
-    font-size: 0.5625rem;
+    font-size: 0.625rem;
     color: var(--dim-foreground);
   }
 

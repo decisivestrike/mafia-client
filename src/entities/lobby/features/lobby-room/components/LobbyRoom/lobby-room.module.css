@@ -30,7 +30,7 @@
 
   .Label {
     font-family: var(--font-mono);
-    font-size: 0.5625rem;
+    font-size: 0.625rem;
     letter-spacing: 0.2em;
     color: var(--dim-foreground);
   }
@@ -76,7 +76,7 @@
 
   .Badge {
     font-family: var(--font-mono);
-    font-size: 0.5625rem;
+    font-size: 0.625rem;
     letter-spacing: 0.1em;
     color: var(--primary);
     text-transform: uppercase;
