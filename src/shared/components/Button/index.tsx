@@ -29,7 +29,7 @@ export type ButtonProps = ButtonBase.Props &
     icon?: LucideIcon;
   };
 
-export default function Button({
+export function Button({
   variant,
   size,
   className,

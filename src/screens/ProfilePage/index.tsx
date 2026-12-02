@@ -1,7 +1,9 @@
-import { AchievementsCard } from '../../components/AchievementsCard';
-import { ProfileCard } from '../../components/ProfileCard';
-import { RolesCard } from '../../components/RolesCard';
 import styles from './profile-page.module.css';
+import {
+  AchievementsCard,
+  ProfileCard,
+  RolesCard,
+} from '@/entities/user/features/profile';
 import { BoundedPage } from '@/shared/components/BoundedPage';
 import { Heading } from '@/shared/components/Heading';
 

@@ -4,8 +4,8 @@ import { useQuery } from '@tanstack/react-query';
 import { LobbyCard } from '../LobbyCard';
 import styles from './lobby-list.module.css';
 import { getLobbiesOptions as getGamesOptions } from '@/entities/game/api/get-all';
-import { Spinner } from '@/shared/components';
 import { Center } from '@/shared/components/Center';
+import { Spinner } from '@/shared/components/Spinner';
 
 export function LobbyList() {
   const { data, error, isPending, isError } = useQuery(getGamesOptions);

@@ -1,3 +1,3 @@
-import { ProfilePage } from '@/entities/user';
+import { ProfilePage } from '@/screens/ProfilePage';
 
 export default ProfilePage;

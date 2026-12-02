@@ -6,7 +6,7 @@ import { HatGlasses } from 'lucide-react';
 import styles from './user-avatar.module.css';
 import { avatarOptions } from '@/entities/user/api/get-avatar';
 import { Avatar } from '@/shared/components/Avatar';
-import { useObjectUrl } from '@/shared/lib';
+import { useObjectUrl } from '@/shared/lib/hooks/useObjectUrl';
 import { cn } from '@/shared/lib/utils';
 
 const userAvatarVariants = cva(styles.Root, {

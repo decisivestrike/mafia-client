@@ -1,7 +1,6 @@
-import { LobbyList } from '../components/LobbyList';
-import { Searchbar } from '../components/Searchbar';
 import styles from './games-page.module.css';
-import { GameCreationButton } from '@/entities/game/features/game-creation/components/CreateGameButton';
+import { GameCreationButton } from '@/entities/game/features/game-creation';
+import { LobbyList, Searchbar } from '@/entities/game/features/games-list';
 import { BoundedPage } from '@/shared/components/BoundedPage';
 import { Heading } from '@/shared/components/Heading';
 

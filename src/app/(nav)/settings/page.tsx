@@ -1,3 +1,3 @@
-import { SettingsPage } from '@/features/settings/pages/SettingsPage';
+import { SettingsPage } from '@/screens/SettingsPage';
 
 export default SettingsPage;

@@ -2,7 +2,7 @@
 
 import { ArrowLeft } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { Button } from '@/shared/components';
+import { Button } from '@/shared/components/Button';
 
 export function ReturnButton() {
   const router = useRouter();

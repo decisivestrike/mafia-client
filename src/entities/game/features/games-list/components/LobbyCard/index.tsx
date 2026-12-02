@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import styles from './lobby-card.module.css';
 import { useGameIdActions } from '@/entities/game/stores/game-id-store';
-import { Button } from '@/shared/components';
+import { Button } from '@/shared/components/Button';
 import { Card } from '@/shared/components/Card';
 import { Separator } from '@/shared/components/Separator';
 

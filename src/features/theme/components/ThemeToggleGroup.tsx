@@ -3,10 +3,11 @@
 import { useTheme } from 'next-themes';
 import { useCallback, useMemo } from 'react';
 import styles from './theme-toggle-group.module.css';
-import { Toggle, ToggleGroup } from '@/shared/components';
-import { useIsHydrated } from '@/shared/lib';
+import { Toggle } from '@/shared/components/Toggle';
+import { ToggleGroup } from '@/shared/components/ToggleGroup';
+import { useIsHydrated } from '@/shared/lib/hooks/useIsHydrated';
 
-import type { Theme } from '..';
+import type { Theme } from '../model/theme';
 
 export function ThemeToggleGroup({ className }: { className?: string }) {
   const isHydrated = useIsHydrated();

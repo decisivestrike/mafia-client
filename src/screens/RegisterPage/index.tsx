@@ -1,6 +1,4 @@
-import { AuthComposition } from '../components/AuthComposition';
-import { RegisterForm } from '../components/forms/RegisterForm';
-import { registerHint } from '../components/hints/RegisterHint';
+import { AuthComposition, RegisterForm, registerHint } from '@/features/auth';
 
 const registerForm = <RegisterForm />;
 

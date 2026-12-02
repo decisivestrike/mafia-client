@@ -1,7 +1,7 @@
 import { queryOptions } from '@tanstack/react-query';
-import { type User } from '@/entities/user';
-import { fetchAuthorized } from '@/shared/api';
-import { createRequest } from '@/shared/api';
+import { fetchAuthorized, createRequest } from '@/shared/api/utils';
+
+import type { User } from '../model/user';
 
 export const getProfileInfo = createRequest<User>()(() =>
   fetchAuthorized('/users/me'),

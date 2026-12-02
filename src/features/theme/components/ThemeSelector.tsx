@@ -3,10 +3,10 @@
 import { Monitor, Moon, Sun, type LucideIcon } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import styles from './theme-selector.module.css';
-import { useIsHydrated } from '@/shared/lib';
+import { useIsHydrated } from '@/shared/lib/hooks/useIsHydrated';
 import { cn } from '@/shared/lib/utils';
 
-import type { Theme } from '..';
+import type { Theme } from '../model/theme';
 
 interface ThemeOption {
   value: Theme;

@@ -1,8 +1,6 @@
-import type {
-  ClientMessage,
-  GameClientMessage,
-  LobbyClientMessage,
-} from '../events';
+import type { GameClientMessage } from '../events/game/actions';
+import type { LobbyClientMessage } from '../events/lobby/actions';
+import type { ClientMessage } from '../events/messages';
 
 export class MafiaClient {
   private readonly websocket: WebSocket;

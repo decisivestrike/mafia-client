@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import styles from './not-found.module.css';
-import { Button } from '@/shared/components';
+import { Button } from '@/shared/components/Button';
 import { Center } from '@/shared/components/Center';
 
 const linkToMain = <Link href="/" />;

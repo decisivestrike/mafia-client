@@ -1,5 +1,6 @@
 import { mutationOptions } from '@tanstack/react-query';
-import { fetchAuthorized, HttpError, parseApiError } from '@/shared/api';
+import { HttpError, parseApiError } from '@/shared/api/errors';
+import { fetchAuthorized } from '@/shared/api/utils';
 
 export async function setAvatar(avatar: Blob): Promise<Blob> {
   const formData = new FormData();

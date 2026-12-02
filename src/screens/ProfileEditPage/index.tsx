@@ -1,4 +1,4 @@
-import { ProfileEditCard } from '../../components/ProfileEditCard';
+import { ProfileEditCard } from '@/entities/user/features/profile';
 import { BoundedPage } from '@/shared/components/BoundedPage';
 import { Heading } from '@/shared/components/Heading';
 

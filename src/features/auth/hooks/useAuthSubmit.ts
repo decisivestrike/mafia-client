@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { useToast } from '@/features/toast';
 import { useFormErrors } from '@/shared/lib/forms/useFormErrors';
 
-import type { ApiError } from '@/shared/api';
+import type { ApiError } from '@/shared/api/errors';
 import type { Form } from '@/shared/components/Form';
 import type { Route } from 'next';
 

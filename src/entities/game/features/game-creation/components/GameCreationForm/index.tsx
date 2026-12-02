@@ -14,8 +14,9 @@ import {
 } from '@/entities/game/model/create-lobby-schema';
 import { useGameIdActions } from '@/entities/game/stores/game-id-store';
 import { useToast } from '@/features/toast';
-import { Button, Field } from '@/shared/components';
+import { Button } from '@/shared/components/Button';
 import { Card } from '@/shared/components/Card';
+import { Field } from '@/shared/components/Field';
 import { Form } from '@/shared/components/Form';
 import { useFormErrors } from '@/shared/lib/forms/useFormErrors';
 

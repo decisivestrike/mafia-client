@@ -1,3 +1,3 @@
-import { GamesPage } from '@/entities/game/features/games-list/pages/GamesPage';
+import { GamesPage } from '@/screens/GamesPage';
 
 export default GamesPage;

@@ -1,5 +1,7 @@
-import { tokenService, type ApiError } from '@/shared/api';
-import { fetchApi } from '@/shared/api';
+import { tokenService } from '@/shared/api/token-service';
+import { fetchApi } from '@/shared/api/wrappers';
+
+import type { ApiError } from '@/shared/api/errors';
 
 export async function logout(): Promise<ApiError | null> {
   const response = await fetchApi('/users/logout', {

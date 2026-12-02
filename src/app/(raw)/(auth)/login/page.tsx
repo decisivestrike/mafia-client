@@ -1,3 +1,3 @@
-import { LoginPage } from '@/features/auth/pages/LoginPage';
+import { LoginPage } from '@/screens/LoginPage';
 
 export default LoginPage;

@@ -1,1 +1,1 @@
-export { type Game as Lobby } from './model/game';
+export { type Game } from './model/game';

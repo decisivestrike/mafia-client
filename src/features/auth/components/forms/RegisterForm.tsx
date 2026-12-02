@@ -5,7 +5,8 @@ import { useAuthSubmit } from '../../hooks/useAuthSubmit';
 import { placeholder } from '../../model/placeholders';
 import { registerSchema } from '../../model/schemas/register-schema';
 import styles from './form.module.css';
-import { Button, Field } from '@/shared/components';
+import { Button } from '@/shared/components/Button';
+import { Field } from '@/shared/components/Field';
 import { Form } from '@/shared/components/Form';
 
 export function RegisterForm() {

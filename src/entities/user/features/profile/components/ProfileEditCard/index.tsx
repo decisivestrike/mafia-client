@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
 import { AvatarEditor } from './AvatarEditor';
 import styles from './profile-edit-card.module.css';
-import { Button } from '@/shared/components';
+import { Button } from '@/shared/components/Button';
 import { Card } from '@/shared/components/Card';
 
 export function ProfileEditCard() {

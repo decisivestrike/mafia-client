@@ -4,18 +4,23 @@ import { useQuery } from '@tanstack/react-query';
 import { useParams, useRouter } from 'next/navigation';
 import { use, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import useWebSocket from 'react-use-websocket';
-import { PlayerNode } from '../components/PlayerNode';
 import styles from './game-page.module.css';
 import { getLobbyOptions } from '@/entities/game/api/get-by-id';
+import { PlayerNode } from '@/entities/game/features/game-loop';
 import { useGameId, useGameIdActions } from '@/entities/game/stores/game-id-store';
-import { tokenService } from '@/shared/api';
-import { HttpError } from '@/shared/api';
-import { Button, Spinner } from '@/shared/components';
+import { HttpError } from '@/shared/api/errors';
+import { tokenService } from '@/shared/api/token-service';
 import { BoundedPage } from '@/shared/components/BoundedPage';
+import { Button } from '@/shared/components/Button';
 import { Center } from '@/shared/components/Center';
+import { Spinner } from '@/shared/components/Spinner';
 import { BASE_URL } from '@/shared/env';
 
-import type { ClientMessage, Player, ServerMessage } from '../events';
+import type {
+  ClientMessage,
+  Player,
+  ServerMessage,
+} from '@/entities/game/features/game-loop';
 
 const loadTokensPromise = tokenService.loadTokens();
 

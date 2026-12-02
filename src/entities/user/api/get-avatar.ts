@@ -1,5 +1,6 @@
 import { queryOptions } from '@tanstack/react-query';
-import { fetchAuthorized, HttpError, parseApiError } from '@/shared/api';
+import { HttpError, parseApiError } from '@/shared/api/errors';
+import { fetchAuthorized } from '@/shared/api/utils';
 
 const IMAGE_SIGNATURES: { type: string; bytes: number[] }[] = [
   { type: 'image/jpeg', bytes: [0xff, 0xd8, 0xff] },

@@ -1,8 +1,9 @@
-import { fetchApi } from '@/shared/api';
 import { tokenService } from '@/shared/api/token-service';
+import { fetchApi } from '@/shared/api/wrappers';
 
 import type { LoginSchema } from '../model/schemas/login-schema';
-import type { AccessTokenResponse, ApiError } from '@/shared/api';
+import type { ApiError } from '@/shared/api/errors';
+import type { AccessTokenResponse } from '@/shared/api/token-service';
 
 export async function login({
   name,

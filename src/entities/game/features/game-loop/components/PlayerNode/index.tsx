@@ -2,7 +2,7 @@ import { Skull, HatGlasses } from 'lucide-react';
 import styles from './player-node.module.css';
 import { cn } from '@/shared/lib/utils';
 
-import type { Player } from '../../events';
+import type { Player } from '../../events/common';
 
 type PlayerNodeProps = {
   player: Player;

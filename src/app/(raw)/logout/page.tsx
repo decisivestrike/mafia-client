@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
 import styles from './logout.module.css';
 import { logout } from '@/features/auth';
-import { Button } from '@/shared/components';
+import { Button } from '@/shared/components/Button';
 import { Card } from '@/shared/components/Card';
 import { Center } from '@/shared/components/Center';
 
