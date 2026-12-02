@@ -1,6 +1,5 @@
 'use client';
 
-import { Toast } from '@base-ui/react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Camera } from 'lucide-react';
 import { useCallback, useRef, useState, type ChangeEvent } from 'react';
@@ -10,11 +9,12 @@ import { AVATAR_ACCEPT, validateAvatarFile } from './validate-avatar';
 import { avatarOptions } from '@/entities/user/api/get-avatar';
 import { setAvatarOptions } from '@/entities/user/api/set-avatar';
 import { UserAvatar } from '@/entities/user/components/UserAvatar';
+import { useToast } from '@/features/toast';
 import { Spinner } from '@/shared/components';
 
 export function AvatarEditor() {
   const queryClient = useQueryClient();
-  const toastManager = Toast.useToastManager();
+  const toastManager = useToast();
   const inputRef = useRef<HTMLInputElement>(null);
 
   const [pendingFile, setPendingFile] = useState<File | null>(null);

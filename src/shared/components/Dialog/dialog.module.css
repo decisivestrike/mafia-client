@@ -1,0 +1,48 @@
+@layer components {
+  .Backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background-color: color-mix(in srgb, black 65%, transparent);
+  }
+
+  .Viewport {
+    position: fixed;
+    inset: 0;
+    z-index: 11;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    overflow-y: auto;
+
+    @media (height < 44rem) {
+      align-items: flex-start;
+    }
+  }
+
+  .Popup {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: var(--dialog-width, min(100%, 26rem));
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    background-color: var(--background-secondary);
+    box-shadow: 0.5rem 0.5rem 0 rgb(0 0 0 / 20%);
+  }
+
+  .Title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+
+  .Description {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--muted-foreground);
+  }
+}

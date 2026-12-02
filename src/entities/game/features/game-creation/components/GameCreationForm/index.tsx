@@ -1,6 +1,5 @@
 'use client';
 
-import { Form, Toast } from '@base-ui/react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
@@ -14,13 +13,15 @@ import {
   minPlayers,
 } from '@/entities/game/model/create-lobby-schema';
 import { useGameIdActions } from '@/entities/game/stores/game-id-store';
+import { useToast } from '@/features/toast';
 import { Button, Field } from '@/shared/components';
 import { Card } from '@/shared/components/Card';
+import { Form } from '@/shared/components/Form';
 import { useFormErrors } from '@/shared/lib/forms/useFormErrors';
 
 export function GameCreationForm() {
   const { formErrors, validateForm } = useFormErrors(createLobbySchema);
-  const toastManager = Toast.useToastManager();
+  const toastManager = useToast();
   const queryClient = useQueryClient();
   const { setGameId } = useGameIdActions();
   const router = useRouter();

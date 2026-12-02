@@ -4,15 +4,6 @@
     flex-direction: column;
   }
 
-  .Search {
-    font-family: var(--font-mono);
-    flex: 1;
-    background-color: var(--background-secondary);
-    border: 1px solid var(--border);
-    padding: 0 1rem;
-    height: 2rem;
-  }
-
   .Group {
     display: flex;
     flex-direction: row;

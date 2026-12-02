@@ -1,12 +1,13 @@
 'use client';
 
-import { Dialog, Toast } from '@base-ui/react';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { validateCroppedAvatar } from '../validate-avatar';
 import styles from './avatar-crop-dialog.module.css';
 import { cropImageToSquare } from './crop-image';
 import { getCropGeometry, MAX_CROP_ZOOM, MIN_CROP_ZOOM } from './get-crop-geometry';
+import { useToast } from '@/features/toast';
 import { Button, Spinner } from '@/shared/components';
+import { Dialog } from '@/shared/components/Dialog';
 import { useObjectUrl } from '@/shared/lib';
 import { cn } from '@/shared/lib/utils';
 
@@ -48,7 +49,7 @@ export function AvatarCropDialog({
   onCancel,
   onConfirm,
 }: AvatarCropDialogProps) {
-  const toastManager = Toast.useToastManager();
+  const toastManager = useToast();
   const imageUrl = useObjectUrl(file);
   const imageRef = useRef<HTMLImageElement>(null);
   const dragState = useRef<DragState | null>(null);
@@ -202,11 +203,11 @@ export function AvatarCropDialog({
   return (
     <Dialog.Root open={isOpen} onOpenChange={handleOpenChange}>
       <Dialog.Portal>
-        <Dialog.Backdrop className={styles.Backdrop} />
-        <Dialog.Viewport className={styles.Viewport}>
-          <Dialog.Popup className={styles.Popup}>
-            <Dialog.Title className={styles.Title}>Область аватара</Dialog.Title>
-            <Dialog.Description className={styles.Description}>
+        <Dialog.Backdrop />
+        <Dialog.Viewport>
+          <Dialog.Popup>
+            <Dialog.Title>Область аватара</Dialog.Title>
+            <Dialog.Description>
               Перетащите изображение и настройте масштаб. В аватар попадёт только
               область внутри рамки.
             </Dialog.Description>

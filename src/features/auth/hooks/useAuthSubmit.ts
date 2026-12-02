@@ -1,10 +1,11 @@
-import { Form, Toast } from '@base-ui/react';
 import { useRouter } from 'next/navigation';
 import { useCallback, useTransition } from 'react';
 import { z } from 'zod';
+import { useToast } from '@/features/toast';
 import { useFormErrors } from '@/shared/lib/forms/useFormErrors';
 
 import type { ApiError } from '@/shared/api';
+import type { Form } from '@/shared/components/Form';
 import type { Route } from 'next';
 
 export function useAuthSubmit<T extends z.ZodType>(
@@ -14,7 +15,7 @@ export function useAuthSubmit<T extends z.ZodType>(
 ) {
   const { formErrors, validateForm } = useFormErrors(schema);
   const [isPending, startTransition] = useTransition();
-  const toastManager = Toast.useToastManager();
+  const toastManager = useToast();
   const router = useRouter();
 
   const onSubmit = useCallback(

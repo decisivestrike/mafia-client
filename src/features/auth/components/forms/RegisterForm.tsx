@@ -1,12 +1,12 @@
 'use client';
 
-import { Form } from '@base-ui/react';
 import { register } from '../../api/register';
 import { useAuthSubmit } from '../../hooks/useAuthSubmit';
 import { placeholder } from '../../model/placeholders';
 import { registerSchema } from '../../model/schemas/register-schema';
 import styles from './form.module.css';
 import { Button, Field } from '@/shared/components';
+import { Form } from '@/shared/components/Form';
 
 export function RegisterForm() {
   const { formErrors, onSubmit, isPending } = useAuthSubmit(

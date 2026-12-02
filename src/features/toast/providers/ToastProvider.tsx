@@ -1,9 +1,9 @@
 'use client';
 
-import { Toast } from '@base-ui/react';
 import { useEffect, type ReactNode } from 'react';
 import { ToastList } from '../components/ToastList';
 import styles from './toast-provider.module.css';
+import { Toast } from '@/shared/components/Toast';
 
 export function ToastPortal() {
   return (

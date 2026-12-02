@@ -1,5 +1,5 @@
 @layer components {
-  .Toast {
+  .Root {
     --gap: 0.75rem;
     --peek: 0.75rem;
     --scale: calc(max(0, 1 - (var(--toast-index) * 0.1)));
@@ -101,15 +101,6 @@
     }
   }
 
-  /* Alternate animation names so repeated updates restart the same pulse. */
-  .PulseEven {
-    animation: pulse-even 0.28s ease;
-  }
-
-  .PulseOdd {
-    animation: pulse-odd 0.28s ease;
-  }
-
   .Content {
     box-sizing: border-box;
     display: flex;
@@ -128,14 +119,6 @@
     }
   }
 
-  .Text {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    min-width: 0;
-    flex: 1;
-  }
-
   .Title {
     font-weight: 700;
     font-size: 0.875rem;
@@ -147,27 +130,5 @@
     font-size: 0.875rem;
     line-height: 1.25rem;
     margin: 0;
-  }
-
-  @keyframes pulse-even {
-    0%,
-    100% {
-      scale: 1;
-    }
-
-    50% {
-      scale: 1.04;
-    }
-  }
-
-  @keyframes pulse-odd {
-    0%,
-    100% {
-      scale: 1;
-    }
-
-    50% {
-      scale: 1.04;
-    }
   }
 }

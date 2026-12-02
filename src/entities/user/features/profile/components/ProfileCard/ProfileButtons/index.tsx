@@ -1,16 +1,16 @@
 'use client';
 
-import { Toast } from '@base-ui/react';
 import { LogOut } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useCallback, useTransition } from 'react';
 import styles from './profile-buttons.module.css';
 import { logout } from '@/features/auth';
+import { useToast } from '@/features/toast';
 import { Button } from '@/shared/components';
 
 export function ProfileButtons() {
   const router = useRouter();
-  const toastManager = Toast.useToastManager();
+  const toastManager = useToast();
   const [isPending, startTransition] = useTransition();
 
   const editProfile = useCallback(() => {

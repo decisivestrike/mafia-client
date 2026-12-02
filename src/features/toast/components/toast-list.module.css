@@ -1,0 +1,40 @@
+@layer components {
+  .Text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+    flex: 1;
+  }
+
+  /* Alternate animation names so repeated updates restart the same pulse. */
+  .PulseEven {
+    animation: pulse-even 0.28s ease;
+  }
+
+  .PulseOdd {
+    animation: pulse-odd 0.28s ease;
+  }
+
+  @keyframes pulse-even {
+    0%,
+    100% {
+      scale: 1;
+    }
+
+    50% {
+      scale: 1.04;
+    }
+  }
+
+  @keyframes pulse-odd {
+    0%,
+    100% {
+      scale: 1;
+    }
+
+    50% {
+      scale: 1.04;
+    }
+  }
+}
