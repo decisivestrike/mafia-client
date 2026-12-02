@@ -6,7 +6,9 @@ import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo } from 'react';
 import styles from './lobby-room.module.css';
 import { getLobbyOptions } from '@/entities/lobby/api/get-lobby';
+import { defaultRoleSet } from '@/entities/lobby/model/lobby-settings';
 import { useRoomSessionActions } from '@/entities/room/stores/room-session-store';
+import { profileInfoOptions } from '@/entities/user/api/get-profile-info';
 import { useEnterRoom, useRoomEventLoop } from '@/features/room-eventloop';
 import { HttpError } from '@/shared/api/errors';
 import { BoundedPage } from '@/shared/components/BoundedPage';
@@ -43,6 +45,8 @@ export function LobbyRoom({ roomId }: Props) {
       return failureCount < 2;
     },
   });
+
+  const { data: profile } = useQuery(profileInfoOptions);
 
   useEffect(() => {
     setRoom(roomId, 'lobby');
@@ -82,6 +86,16 @@ export function LobbyRoom({ roomId }: Props) {
       enterGameRoom(roomId);
     }
   }, [enterGameRoom, gameStarted, lobbyNotFound, roomId]);
+
+  const onStartButtonClick = useCallback(() => {
+    const message: ClientMessage = {
+      topic: 'Lobby',
+      action: 'Start',
+      payload: { roomId, roleSet: defaultRoleSet },
+    };
+
+    sendMessage(message);
+  }, [roomId, sendMessage]);
 
   const onLeaveButtonClick = useCallback(() => {
     const message: ClientMessage = {
@@ -124,7 +138,7 @@ export function LobbyRoom({ roomId }: Props) {
     );
   }
 
-  const admin = participants.find(participant => participant.id === data.adminId);
+  const isAdmin = profile?.id === data.adminId;
 
   return (
     <BoundedPage maxWidth="42rem">
@@ -136,11 +150,6 @@ export function LobbyRoom({ roomId }: Props) {
       </div>
 
       <Card className={styles.Card}>
-        <div className={styles.AdminRow}>
-          <span className={styles.Label}>Глава</span>
-          <span className={styles.AdminName}>{admin?.name ?? 'Неизвестно'}</span>
-        </div>
-
         <ul className={styles.Participants}>
           {participants.map(participant => (
             <li key={participant.id} className={styles.Participant}>
@@ -156,9 +165,35 @@ export function LobbyRoom({ roomId }: Props) {
         </ul>
       </Card>
 
-      <Button onClick={onLeaveButtonClick} variant="text" size="small">
-        Выйти
-      </Button>
+      <div className={styles.Actions}>
+        <Button onClick={onLeaveButtonClick} variant="text" size="small">
+          Выйти
+        </Button>
+
+        {isAdmin && <Button onClick={onStartButtonClick}>Начать игру</Button>}
+      </div>
+
+      <section className={styles.Events}>
+        <span className={styles.EventsLabel}>События (debug)</span>
+
+        {events.length === 0 ? (
+          <span className={styles.EventsEmpty}>Нет событий</span>
+        ) : (
+          <div className={styles.EventsList}>
+            {events.map((event, index) => (
+              <div
+                key={`${event.timestamp}-${event.event}`}
+                className={styles.Event}
+              >
+                <span className={styles.EventNumber}>#{index + 1}</span>
+                <pre className={styles.EventBody}>
+                  {JSON.stringify(event, null, 2)}
+                </pre>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
     </BoundedPage>
   );
 }

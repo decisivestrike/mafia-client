@@ -1,6 +1,16 @@
+import type { Role } from '@/entities/game';
+
 export const minPlayers = 5;
 export const maxPlayers = 12;
 export const defaultMaxPlayers = 10;
+
+/** Набор ролей по умолчанию, пока выбор ролей недоступен */
+export const defaultRoleSet: Role[] = [
+  'Citizen',
+  'MafiaMember',
+  'Sheriff',
+  'Doctor',
+];
 
 const mafiaDivisor = 3.1;
 
