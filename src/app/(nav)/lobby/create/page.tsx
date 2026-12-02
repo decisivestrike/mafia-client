@@ -1,3 +1,3 @@
-import { GameCreationPage } from '@/screens/GameCreationPage';
+import { LobbyCreationPage } from '@/screens/LobbyCreationPage';
 
-export default GameCreationPage;
+export default LobbyCreationPage;

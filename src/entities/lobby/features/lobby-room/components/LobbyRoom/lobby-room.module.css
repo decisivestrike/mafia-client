@@ -1,0 +1,84 @@
+@layer layout {
+  .Header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .Counter {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .Card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .AdminRow {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .Label {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.2em;
+    color: var(--dim-foreground);
+  }
+
+  .AdminName {
+    font-size: 1.125rem;
+    color: var(--foreground);
+  }
+
+  .Participants {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .Participant {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.75rem;
+    background-color: var(--raised);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .Icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    color: var(--muted-foreground);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .Name {
+    flex: 1;
+    color: var(--foreground);
+  }
+
+  .Badge {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+    color: var(--primary);
+    text-transform: uppercase;
+  }
+}

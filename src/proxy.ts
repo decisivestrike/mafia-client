@@ -2,7 +2,14 @@ import { NextResponse } from 'next/server';
 
 import type { NextRequest } from 'next/server';
 
-const protectedRoutes = ['/profile', '/settings', '/games', '/game', '/logout'];
+const protectedRoutes = [
+  '/profile',
+  '/settings',
+  '/lobbies',
+  '/lobby',
+  '/game',
+  '/logout',
+];
 
 function isProtectedRoute(pathname: string) {
   return protectedRoutes.some(
@@ -18,10 +25,16 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (isAuthenticated(request)) {
-    const gameId = request.cookies.get('gameId')?.value;
+    const roomId = request.cookies.get('roomId')?.value;
+    const roomPhase =
+      request.cookies.get('roomPhase')?.value === 'game' ? 'game' : 'lobby';
 
-    if (gameId !== undefined && !pathname.startsWith(`/game/${gameId}`)) {
-      return NextResponse.redirect(new URL(`/game/${gameId}`, request.url));
+    if (
+      roomId !== undefined &&
+      pathname !== '/logout' &&
+      !pathname.startsWith(`/${roomPhase}/${roomId}`)
+    ) {
+      return NextResponse.redirect(new URL(`/${roomPhase}/${roomId}`, request.url));
     }
 
     if (pathname === '/login' || pathname === '/register') {
