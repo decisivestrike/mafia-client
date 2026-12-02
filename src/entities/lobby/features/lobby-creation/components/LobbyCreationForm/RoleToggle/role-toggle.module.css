@@ -1,0 +1,61 @@
+@layer components {
+  .Root {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .Info {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .Icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    color: var(--muted-foreground);
+  }
+
+  .Text {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .Title {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--foreground);
+  }
+
+  .Description {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    line-height: 1.4;
+    letter-spacing: 0.05em;
+    color: var(--muted-foreground);
+  }
+
+  .Disabled {
+    & .Icon {
+      color: var(--dim-foreground);
+    }
+
+    & .Title {
+      color: var(--muted-foreground);
+    }
+
+    & .Description {
+      color: var(--dim-foreground);
+    }
+  }
+}

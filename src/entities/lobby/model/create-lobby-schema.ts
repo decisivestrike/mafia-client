@@ -1,9 +1,7 @@
 import * as z from 'zod';
+import { maxPlayers, minPlayers } from './lobby-settings';
 
 export type CreateLobbySchema = z.infer<typeof createLobbySchema>;
-
-export const minPlayers = 5;
-export const maxPlayers = 12;
 
 export const createLobbySchema = z.object({
   maxPlayers: z.coerce

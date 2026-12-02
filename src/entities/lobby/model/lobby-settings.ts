@@ -1,0 +1,10 @@
+export const minPlayers = 5;
+export const maxPlayers = 12;
+export const defaultMaxPlayers = 10;
+
+const mafiaDivisor = 3.1;
+
+/** Совпадает с формулой RoleDistributionService на сервере */
+export function getMafiaCount(playerCount: number): number {
+  return Math.max(1, Math.floor(playerCount / mafiaDivisor));
+}

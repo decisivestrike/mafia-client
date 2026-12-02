@@ -7,6 +7,130 @@
   }
 
   .Card {
-    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
+
+  .Field {
+    gap: 0.5rem;
+  }
+
+  .FieldHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .Field .FieldLabel {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  .SectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .Badge {
+    padding: 0.0625rem 0.25rem;
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dim-foreground);
+  }
+
+  .SettingRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .SettingInfo {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .SettingIcon {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    color: var(--muted-foreground);
+  }
+
+  .SettingText {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .SettingTitle {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--foreground);
+  }
+
+  .SettingDescription {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    line-height: 1.4;
+    letter-spacing: 0.05em;
+    color: var(--muted-foreground);
+  }
+
+  .SettingValue {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1;
+    color: var(--primary);
+  }
+
+  .Roles {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .Loader {
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 2px solid var(--primary-foreground);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .Card {
+      padding: 1rem;
+    }
   }
 }

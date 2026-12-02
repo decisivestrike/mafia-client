@@ -3,15 +3,19 @@ import { createRequest, fetchAuthorized } from '@/shared/api/utils';
 
 import type { Lobby } from '../model/lobby';
 
-const createLobby = createRequest<Lobby>()((maxPlayers: number) =>
+interface CreateLobbyData {
+  maxPlayers: number;
+}
+
+const createLobby = createRequest<Lobby>()((data: CreateLobbyData) =>
   fetchAuthorized('/lobbies', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ maxPlayers }),
+    body: JSON.stringify(data),
   }),
 );
 
 export const lobbyCreationOptions = mutationOptions({
   mutationKey: ['lobbies'],
-  mutationFn: (maxPlayers: number) => createLobby(maxPlayers),
+  mutationFn: (data: CreateLobbyData) => createLobby(data),
 });

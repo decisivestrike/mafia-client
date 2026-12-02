@@ -1,23 +1,56 @@
 'use client';
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useCallback } from 'react';
+import { Axe, Heart, Shield, Skull } from 'lucide-react';
+import { useCallback, useState } from 'react';
 import { SectionLabel } from '../SectionLabel';
 import styles from './lobby-creation-form.module.css';
+import { PlayerCountControl } from './PlayerCountControl';
+import { RoleToggle } from './RoleToggle';
 import { lobbyCreationOptions } from '@/entities/lobby/api/create-lobby';
 import { getLobbiesOptions } from '@/entities/lobby/api/get-lobbies';
+import { createLobbySchema } from '@/entities/lobby/model/create-lobby-schema';
 import {
-  createLobbySchema,
-  maxPlayers,
-  minPlayers,
-} from '@/entities/lobby/model/create-lobby-schema';
+  defaultMaxPlayers,
+  getMafiaCount,
+} from '@/entities/lobby/model/lobby-settings';
 import { useEnterRoom } from '@/features/room-eventloop';
 import { useToast } from '@/features/toast';
 import { Button } from '@/shared/components/Button';
 import { Card } from '@/shared/components/Card';
 import { Field } from '@/shared/components/Field';
 import { Form } from '@/shared/components/Form';
+import { Separator } from '@/shared/components/Separator';
 import { useFormErrors } from '@/shared/lib/forms/useFormErrors';
+
+const roleDefinitions = [
+  {
+    key: 'sheriff',
+    title: 'Шериф',
+    description: 'Может проверять игроков ночью',
+    icon: Shield,
+  },
+  {
+    key: 'doctor',
+    title: 'Доктор',
+    description: 'Может спасать игрока каждую ночь',
+    icon: Heart,
+  },
+  {
+    key: 'maniac',
+    title: 'Маньяк',
+    description: 'Независимая роль, убивает ночью',
+    icon: Axe,
+  },
+] as const;
+
+type RoleKey = (typeof roleDefinitions)[number]['key'];
+
+const initialRoles: Record<RoleKey, boolean> = {
+  sheriff: true,
+  doctor: true,
+  maniac: false,
+};
 
 export function LobbyCreationForm() {
   const { formErrors, validateForm } = useFormErrors(createLobbySchema);
@@ -25,7 +58,12 @@ export function LobbyCreationForm() {
   const queryClient = useQueryClient();
   const enterLobby = useEnterRoom('lobby');
 
-  const { mutate: createLobby } = useMutation({
+  const [maxPlayers, setMaxPlayers] = useState(defaultMaxPlayers);
+  const [roles, setRoles] = useState(initialRoles);
+
+  const mafiaCount = getMafiaCount(maxPlayers);
+
+  const { mutate: createLobby, isPending } = useMutation({
     ...lobbyCreationOptions,
     onSuccess: lobby => {
       void queryClient.invalidateQueries({
@@ -42,12 +80,16 @@ export function LobbyCreationForm() {
     },
   });
 
+  const onRoleChange = useCallback((key: RoleKey, checked: boolean) => {
+    setRoles(current => ({ ...current, [key]: checked }));
+  }, []);
+
   const onSubmit = useCallback(
-    async (formValues: Form.Values) => {
+    (formValues: Form.Values) => {
       const data = validateForm(formValues);
 
       if (data !== null) {
-        createLobby(data.maxPlayers);
+        createLobby({ maxPlayers: data.maxPlayers });
       }
     },
     [createLobby, validateForm],
@@ -55,35 +97,70 @@ export function LobbyCreationForm() {
 
   return (
     <Form errors={formErrors} onFormSubmit={onSubmit} className={styles.Form}>
-      <LobbyNameFormSection />
-      <LobbySettingsFormSection />
-      <Button type="submit">Создать операцию</Button>
+      <Card className={styles.Card}>
+        <SectionLabel>Настройки игры</SectionLabel>
+        <Field.Root name="name" className={styles.Field}>
+          <div className={styles.FieldHeader}>
+            <Field.Label className={styles.FieldLabel}>
+              Название операции
+            </Field.Label>
+            <span className={styles.Badge}>скоро</span>
+          </div>
+          <Field.Control
+            type="text"
+            placeholder="Название появится позже"
+            disabled
+          />
+        </Field.Root>
+        <PlayerCountControl value={maxPlayers} onValueChange={setMaxPlayers} />
+      </Card>
+
+      <Card className={styles.Card}>
+        <div className={styles.SectionHeader}>
+          <SectionLabel>Состав ролей</SectionLabel>
+          <span className={styles.Badge}>скоро</span>
+        </div>
+
+        <div className={styles.SettingRow}>
+          <div className={styles.SettingInfo}>
+            <Skull className={styles.SettingIcon} strokeWidth={1.5} />
+            <div className={styles.SettingText}>
+              <p className={styles.SettingTitle}>Мафия</p>
+              <p className={styles.SettingDescription}>
+                Рассчитывается автоматически
+              </p>
+            </div>
+          </div>
+          <span className={styles.SettingValue}>{mafiaCount}</span>
+        </div>
+
+        <Separator />
+
+        <div className={styles.Roles}>
+          {roleDefinitions.map(role => (
+            <RoleToggle
+              key={role.key}
+              icon={role.icon}
+              title={role.title}
+              description={role.description}
+              checked={roles[role.key]}
+              disabled
+              onCheckedChange={checked => onRoleChange(role.key, checked)}
+            />
+          ))}
+        </div>
+      </Card>
+
+      <Button type="submit" size="medium" disabled={isPending}>
+        {isPending ? (
+          <>
+            <span className={styles.Loader} />
+            Создание операции...
+          </>
+        ) : (
+          'Создать операцию'
+        )}
+      </Button>
     </Form>
-  );
-}
-
-function LobbyNameFormSection() {
-  return (
-    <Card className={styles.Card}>
-      <SectionLabel>Название операции</SectionLabel>
-    </Card>
-  );
-}
-
-function LobbySettingsFormSection() {
-  return (
-    <Card className={styles.Card}>
-      <SectionLabel>Настройки игры</SectionLabel>
-      <Field.Root name="maxPlayers">
-        <Field.Label>Максимум игроков</Field.Label>
-        <Field.Control
-          type="number"
-          min={minPlayers}
-          max={maxPlayers}
-          defaultValue={10}
-        />
-        <Field.Error />
-      </Field.Root>
-    </Card>
   );
 }
