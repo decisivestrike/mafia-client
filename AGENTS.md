@@ -28,15 +28,18 @@
 Слоистая архитектура: основная единица — фича (пользовательский сценарий),
 а сущность владеет своими фичами. Слои сверху вниз:
 
-- **`app/`** — маршрутизация Next.js App Router. Тонкие страницы: только
-  композиция фич и сущностей, без бизнес-логики. Группировка маршрутов через
-  `(группа)`: `(auth)`, `(main)`. Файлы: `page.tsx`, `layout.tsx`,
-  `loading.tsx`, `error.tsx`, `not-found.tsx`. `src/proxy.ts` — защита
-  приватных маршрутов.
+- **`app/`** — маршрутизация Next.js App Router. Только роутинг: `page.tsx`
+  реэкспортирует страницу из `screens/`, `layout.tsx` собирает каркас
+  маршрута. Группировка маршрутов через `(группа)`: `(nav)`, `(raw)`,
+  `(auth)`. Файлы: `page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`,
+  `not-found.tsx`. `src/proxy.ts` — защита приватных маршрутов.
+- **`screens/`** — страницы приложения: одна директория на страницу
+  (`PascalCase/index.tsx` и `kebab-case.module.css` рядом). Только композиция
+  фич и сущностей; страниц внутри фич нет. Пример: `src/screens/ProfilePage/`.
 - **`features/`** — всё, что является пользовательским сценарием, — фича
   (`auth/`, `navbar/`, `settings/`, `theme/`, `toast/`). Внутри: `api/`,
-  `components/`, `hooks/`, `model/` (включая `schemas/`), `pages/`,
-  `providers/`. Публичный API через `index.ts`. Пример: `src/features/auth/`.
+  `components/`, `hooks/`, `model/` (включая `schemas/`), `providers/`.
+  Публичный API через `index.ts`. Пример: `src/features/auth/`.
 - **`entities/`** — сущность: её модель, API, компоненты и, главное, её фичи.
   Фичи сущности лежат в `entities/<entity>/features/<feature>/` и устроены так
   же, как обычные фичи. Внутри сущности: `api/`, `model/`, `components/`,
@@ -49,8 +52,8 @@
   `components/` (UI-кит), `lib/` (хуки, формы, утилиты), `api/` (клиент,
   токены, ошибки), `config/`, `env.ts`.
 
-Направление импортов: `app → features → entities → shared`. Фича может
-использовать другую фичу только через её публичный API (`index.ts`);
+Направление импортов: `app → screens → features → entities → shared`. Фича
+может использовать другую фичу только через её публичный API (`index.ts`);
 `shared` не импортирует ничего из верхних слоёв.
 
 ## Компоненты
@@ -101,6 +104,8 @@ MyComponent/
   как публичный API фичи: `@/features/<feature>`,
   `@/entities/<entity>/features/<feature>`. Корень сущности
   (`@/entities/<entity>`) — только её модель и компоненты, общие для фич.
+- У каждой фичи есть `index.ts` — её публичный API. Снаружи (другие слайсы и
+  `screens/`) фича импортируется только через него.
 - Внутри слайса (фичи, сущности, `shared/`) импорт идёт напрямую из папки
   модуля: `@/shared/components/Button`, `@/entities/game/api/get-all`.
   Вглубь чужой фичи (`.../features/<feature>/components/...`) лезть нельзя.
