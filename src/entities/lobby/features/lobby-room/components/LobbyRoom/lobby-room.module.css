@@ -67,13 +67,7 @@
     background-color: var(--dim-foreground);
   }
 
-  .Icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2rem;
-    height: 2rem;
-    color: var(--muted-foreground);
+  .Avatar {
     border: 1px solid var(--border);
     flex-shrink: 0;
   }

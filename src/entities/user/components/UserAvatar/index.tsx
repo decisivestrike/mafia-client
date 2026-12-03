@@ -12,6 +12,7 @@ import { cn } from '@/shared/lib/utils';
 const userAvatarVariants = cva(styles.Root, {
   variants: {
     size: {
+      small: styles.Small,
       medium: styles.Medium,
       large: styles.Large,
     },
@@ -21,19 +22,30 @@ const userAvatarVariants = cva(styles.Root, {
   },
 });
 
+const fallbackIconSize = {
+  small: 16,
+  medium: 64,
+  large: 72,
+} as const;
+
 export type UserAvatarProps = {
   className?: string;
+  /** Готовый URL аватара. Без него загружается аватар текущего пользователя */
+  src?: string;
 } & VariantProps<typeof userAvatarVariants>;
 
-export function UserAvatar({ size, className }: UserAvatarProps) {
-  const { data: avatar } = useQuery(avatarOptions);
-  const avatarUrl = useObjectUrl(avatar);
+export function UserAvatar({ size = 'medium', className, src }: UserAvatarProps) {
+  const { data: avatar } = useQuery({
+    ...avatarOptions,
+    enabled: src === undefined,
+  });
+  const currentAvatarUrl = useObjectUrl(avatar);
 
   return (
     <Avatar.Root className={cn(userAvatarVariants({ size }), className)}>
-      <Avatar.Image src={avatarUrl} alt="Аватар" />
+      <Avatar.Image src={src ?? currentAvatarUrl} alt="Аватар" />
       <Avatar.Fallback>
-        <HatGlasses size={size === 'large' ? 72 : 64} color="lightgray" />
+        <HatGlasses size={fallbackIconSize[size ?? 'medium']} color="lightgray" />
       </Avatar.Fallback>
     </Avatar.Root>
   );

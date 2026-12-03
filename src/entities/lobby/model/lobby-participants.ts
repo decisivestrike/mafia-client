@@ -1,9 +1,16 @@
+import { getUserAvatarPath } from '@/entities/user';
+
 import type { LobbyServerMessage } from './messages';
 
 export interface LobbyParticipant {
   id: string;
   name: string;
+  avatarUrl: string;
   isOnline: boolean;
+}
+
+function avatarUrlFor(id: string, avatarUrl?: string): string {
+  return avatarUrl ?? getUserAvatarPath(id);
 }
 
 /**
@@ -11,7 +18,7 @@ export interface LobbyParticipant {
  * События применяются в порядке поступления и являются источником истины.
  */
 export function applyLobbyEvents(
-  participants: { id: string; name: string }[],
+  participants: { id: string; name: string; avatarUrl?: string }[],
   events: LobbyServerMessage[],
 ): LobbyParticipant[] {
   const result = new Map<string, LobbyParticipant>();
@@ -22,12 +29,18 @@ export function applyLobbyEvents(
     result.set(id, {
       id,
       name: participant?.name ?? name,
+      avatarUrl: avatarUrlFor(id, participant?.avatarUrl),
       isOnline,
     });
   }
 
   for (const participant of participants) {
-    result.set(participant.id, { ...participant, isOnline: true });
+    result.set(participant.id, {
+      id: participant.id,
+      name: participant.name,
+      avatarUrl: avatarUrlFor(participant.id, participant.avatarUrl),
+      isOnline: true,
+    });
   }
 
   for (const event of events) {
@@ -36,6 +49,10 @@ export function applyLobbyEvents(
         result.set(event.payload.id, {
           id: event.payload.id,
           name: event.payload.name,
+          avatarUrl: avatarUrlFor(
+            event.payload.id,
+            result.get(event.payload.id)?.avatarUrl,
+          ),
           isOnline: true,
         });
         break;

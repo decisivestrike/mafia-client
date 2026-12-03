@@ -61,8 +61,47 @@ describe('applyLobbyEvents', () => {
     );
 
     expect(result).toEqual([
-      { id: '1', name: 'admin', isOnline: true },
-      { id: '2', name: 'player', isOnline: true },
+      {
+        id: '1',
+        name: 'admin',
+        avatarUrl: '/users/1/avatar',
+        isOnline: true,
+      },
+      {
+        id: '2',
+        name: 'player',
+        avatarUrl: '/users/2/avatar',
+        isOnline: true,
+      },
+    ]);
+  });
+
+  it('берёт avatarUrl из HTTP-ответа', () => {
+    const result = applyLobbyEvents(
+      [{ id: '1', name: 'admin', avatarUrl: '/users/1/avatar?v=2' }],
+      [],
+    );
+
+    expect(result).toEqual([
+      {
+        id: '1',
+        name: 'admin',
+        avatarUrl: '/users/1/avatar?v=2',
+        isOnline: true,
+      },
+    ]);
+  });
+
+  it('строит avatarUrl для вошедшего участника по id', () => {
+    const result = applyLobbyEvents([], [joined('2', 'player')]);
+
+    expect(result).toEqual([
+      {
+        id: '2',
+        name: 'player',
+        avatarUrl: '/users/2/avatar',
+        isOnline: true,
+      },
     ]);
   });
 
@@ -72,7 +111,14 @@ describe('applyLobbyEvents', () => {
       [joined('1', 'admin'), joined('2', 'player'), left('1', 'admin')],
     );
 
-    expect(result).toEqual([{ id: '2', name: 'player', isOnline: true }]);
+    expect(result).toEqual([
+      {
+        id: '2',
+        name: 'player',
+        avatarUrl: '/users/2/avatar',
+        isOnline: true,
+      },
+    ]);
   });
 
   it('не дублирует участника при повторном UserJoined', () => {
@@ -81,7 +127,30 @@ describe('applyLobbyEvents', () => {
       [joined('2', 'player'), joined('2', 'player')],
     );
 
-    expect(result).toEqual([{ id: '2', name: 'player', isOnline: true }]);
+    expect(result).toEqual([
+      {
+        id: '2',
+        name: 'player',
+        avatarUrl: '/users/2/avatar',
+        isOnline: true,
+      },
+    ]);
+  });
+
+  it('не теряет avatarUrl из HTTP-ответа при повторном UserJoined', () => {
+    const result = applyLobbyEvents(
+      [{ id: '2', name: 'player', avatarUrl: '/users/2/avatar?v=2' }],
+      [joined('2', 'player')],
+    );
+
+    expect(result).toEqual([
+      {
+        id: '2',
+        name: 'player',
+        avatarUrl: '/users/2/avatar?v=2',
+        isOnline: true,
+      },
+    ]);
   });
 
   it('убирает кикнутого участника по userId', () => {
@@ -93,7 +162,14 @@ describe('applyLobbyEvents', () => {
       [kicked('2')],
     );
 
-    expect(result).toEqual([{ id: '1', name: 'admin', isOnline: true }]);
+    expect(result).toEqual([
+      {
+        id: '1',
+        name: 'admin',
+        avatarUrl: '/users/1/avatar',
+        isOnline: true,
+      },
+    ]);
   });
 
   it('меняет онлайн-статус по UserConnected и UserDisconnected', () => {
@@ -102,13 +178,27 @@ describe('applyLobbyEvents', () => {
       [disconnected('1', 'admin'), connected('1', 'admin')],
     );
 
-    expect(result).toEqual([{ id: '1', name: 'admin', isOnline: true }]);
+    expect(result).toEqual([
+      {
+        id: '1',
+        name: 'admin',
+        avatarUrl: '/users/1/avatar',
+        isOnline: true,
+      },
+    ]);
   });
 
   it('добавляет неизвестного участника по событию подключения', () => {
     const result = applyLobbyEvents([], [disconnected('3', 'late')]);
 
-    expect(result).toEqual([{ id: '3', name: 'late', isOnline: false }]);
+    expect(result).toEqual([
+      {
+        id: '3',
+        name: 'late',
+        avatarUrl: '/users/3/avatar',
+        isOnline: false,
+      },
+    ]);
   });
 
   it('не меняет состав на LobbyDeleted и GameStarted', () => {
@@ -130,6 +220,13 @@ describe('applyLobbyEvents', () => {
       ],
     );
 
-    expect(result).toEqual([{ id: '1', name: 'admin', isOnline: true }]);
+    expect(result).toEqual([
+      {
+        id: '1',
+        name: 'admin',
+        avatarUrl: '/users/1/avatar',
+        isOnline: true,
+      },
+    ]);
   });
 });

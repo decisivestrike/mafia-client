@@ -1,7 +1,7 @@
 'use client';
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { HatGlasses, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import styles from './lobby-room.module.css';
@@ -14,9 +14,11 @@ import { applyLobbyEvents } from '@/entities/lobby/model/lobby-participants';
 import { defaultRoleSet } from '@/entities/lobby/model/lobby-settings';
 import { useRoomSessionActions } from '@/entities/room/stores/room-session-store';
 import { profileInfoOptions } from '@/entities/user/api/get-profile-info';
+import { UserAvatar } from '@/entities/user/components/UserAvatar';
 import { useEnterRoom, useRoomEventLoop } from '@/features/room-eventloop';
 import { useToast } from '@/features/toast';
 import { HttpError } from '@/shared/api/errors';
+import { apiUrl } from '@/shared/api/wrappers';
 import { BoundedPage } from '@/shared/components/BoundedPage';
 import { Button } from '@/shared/components/Button';
 import { Card } from '@/shared/components/Card';
@@ -253,9 +255,11 @@ export function LobbyRoom({ roomId }: Props) {
                   participant.isOnline ? undefined : styles.ParticipantOffline,
                 )}
               >
-                <span className={styles.Icon}>
-                  <HatGlasses size={18} />
-                </span>
+                <UserAvatar
+                  className={styles.Avatar}
+                  size="small"
+                  src={apiUrl(participant.avatarUrl)}
+                />
                 <span
                   className={cn(
                     styles.Status,
