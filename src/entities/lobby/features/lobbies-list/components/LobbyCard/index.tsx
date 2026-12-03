@@ -54,6 +54,8 @@ export function LobbyCard({ lobby }: Props) {
     },
     onError: error => {
       toastManager.add({
+        id: 'cant-join-lobby',
+        timeout: 4000,
         title: 'Не удалось войти в лобби',
         description: error.message,
       });

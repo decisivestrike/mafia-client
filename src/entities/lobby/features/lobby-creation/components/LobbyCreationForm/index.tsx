@@ -74,6 +74,8 @@ export function LobbyCreationForm() {
     },
     onError: error => {
       toastManager.add({
+        id: 'cant-create-lobby',
+        timeout: 4000,
         title: 'Ошибка',
         description: error.message,
       });

@@ -86,7 +86,7 @@ export function LobbyRoom({ roomId }: Props) {
   );
 
   const leaveLobbyView = useCallback(
-    (title: string) => {
+    (id: string, title: string) => {
       if (isLeavingRef.current) {
         return;
       }
@@ -97,7 +97,7 @@ export function LobbyRoom({ roomId }: Props) {
         queryKey: getLobbiesOptions.queryKey,
       });
       removeRoom();
-      toastManager.add({ title });
+      toastManager.add({ id, timeout: 4000, title });
       router.replace('/lobbies');
     },
     [queryClient, removeRoom, router, toastManager],
@@ -111,25 +111,25 @@ export function LobbyRoom({ roomId }: Props) {
 
   useEffect(() => {
     if (lobbyDeleted) {
-      leaveLobbyView('Лобби удалено');
+      leaveLobbyView('lobby-deleted', 'Лобби удалено');
     }
   }, [leaveLobbyView, lobbyDeleted]);
 
   useEffect(() => {
     if (kickedMe) {
-      leaveLobbyView('Вас исключили из лобби');
+      leaveLobbyView('lobby-kicked', 'Вас исключили из лобби');
     }
   }, [kickedMe, leaveLobbyView]);
 
   useEffect(() => {
     if (lobbyNotFound) {
-      leaveLobbyView('Лобби больше не существует');
+      leaveLobbyView('lobby-not-found', 'Лобби больше не существует');
     }
   }, [lobbyNotFound, leaveLobbyView]);
 
   useEffect(() => {
     if (isForbidden) {
-      leaveLobbyView('Вы не участник этого лобби');
+      leaveLobbyView('lobby-forbidden', 'Вы не участник этого лобби');
     }
   }, [isForbidden, leaveLobbyView]);
 
@@ -144,6 +144,7 @@ export function LobbyRoom({ roomId }: Props) {
     },
     onError: error => {
       toastManager.add({
+        id: 'cant-start-game',
         title: 'Не удалось начать игру',
         description: error.message,
       });
@@ -161,11 +162,13 @@ export function LobbyRoom({ roomId }: Props) {
     },
     onError: error => {
       if (error instanceof HttpError && error.status === 404) {
-        leaveLobbyView('Лобби больше не существует');
+        leaveLobbyView('lobby-not-found', 'Лобби больше не существует');
         return;
       }
 
       toastManager.add({
+        id: 'cant-leave-lobby',
+        timeout: 4000,
         title: 'Не удалось выйти из лобби',
         description: error.message,
       });
@@ -180,6 +183,8 @@ export function LobbyRoom({ roomId }: Props) {
     ...kickLobbyUserOptions,
     onError: error => {
       toastManager.add({
+        id: 'cant-kick-user',
+        timeout: 4000,
         title: 'Не удалось исключить игрока',
         description: error.message,
       });
