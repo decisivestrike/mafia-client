@@ -48,26 +48,31 @@ export type GameClientMessage =
 
 export type GameServerMessage =
   | {
+      topic: 'Game';
       event: 'GameFinished' | 'Event' | 'Info' | 'Error';
       timestamp: string;
       payload: TextPayload;
     }
   | {
+      topic: 'Game';
       event: 'ActionRequest';
       timestamp: string;
       payload: GameActionRequestPayload;
     }
   | {
+      topic: 'Game';
       event: 'StageChanged';
       timestamp: string;
       payload: StageChangedPayload;
     }
   | {
+      topic: 'Game';
       event: 'RoleReceived';
       timestamp: string;
       payload: RoleReceivedPayload;
     }
   | {
+      topic: 'Game';
       event: 'GameState';
       timestamp: string;
       payload: GameState;

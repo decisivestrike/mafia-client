@@ -1,15 +1,21 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
-import { HatGlasses } from 'lucide-react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { HatGlasses, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import styles from './lobby-room.module.css';
+import { getLobbiesOptions } from '@/entities/lobby/api/get-lobbies';
 import { getLobbyOptions } from '@/entities/lobby/api/get-lobby';
+import { kickLobbyUserOptions } from '@/entities/lobby/api/kick-lobby';
+import { leaveLobbyOptions } from '@/entities/lobby/api/leave-lobby';
+import { startLobbyOptions } from '@/entities/lobby/api/start-lobby';
+import { applyLobbyEvents } from '@/entities/lobby/model/lobby-participants';
 import { defaultRoleSet } from '@/entities/lobby/model/lobby-settings';
 import { useRoomSessionActions } from '@/entities/room/stores/room-session-store';
 import { profileInfoOptions } from '@/entities/user/api/get-profile-info';
 import { useEnterRoom, useRoomEventLoop } from '@/features/room-eventloop';
+import { useToast } from '@/features/toast';
 import { HttpError } from '@/shared/api/errors';
 import { BoundedPage } from '@/shared/components/BoundedPage';
 import { Button } from '@/shared/components/Button';
@@ -17,23 +23,21 @@ import { Card } from '@/shared/components/Card';
 import { Center } from '@/shared/components/Center';
 import { Heading } from '@/shared/components/Heading';
 import { Spinner } from '@/shared/components/Spinner';
-
-import type { ClientMessage } from '@/entities/room/model/messages';
+import { cn } from '@/shared/lib/utils';
 
 interface Props {
   roomId: string;
 }
 
-interface Participant {
-  id: string;
-  name: string;
-}
-
 export function LobbyRoom({ roomId }: Props) {
   const router = useRouter();
+  const queryClient = useQueryClient();
+  const toastManager = useToast();
   const { setRoom, removeRoom } = useRoomSessionActions();
   const enterGameRoom = useEnterRoom('game');
-  const { events, sendMessage } = useRoomEventLoop(roomId);
+  const { events, lobbyEvents, isForbidden } = useRoomEventLoop(roomId);
+  const isLeavingRef = useRef(false);
+  const hasEnteredGameRef = useRef(false);
 
   const { data, isPending, isError, error } = useQuery({
     ...getLobbyOptions(roomId),
@@ -52,63 +56,148 @@ export function LobbyRoom({ roomId }: Props) {
     setRoom(roomId, 'lobby');
   }, [roomId, setRoom]);
 
-  const participants = useMemo<Participant[]>(() => {
-    const result: Participant[] = (data?.participants ?? []).map(({ id, name }) => ({
-      id,
-      name,
-    }));
+  const participants = useMemo(
+    () => applyLobbyEvents(data?.participants ?? [], lobbyEvents),
+    [data?.participants, lobbyEvents],
+  );
 
-    for (const event of events) {
-      if (event.event === 'UserConnect') {
-        if (!result.some(participant => participant.id === event.payload.id)) {
-          result.push(event.payload);
-        }
-      } else if (event.event === 'UserLeave') {
-        const index = result.findIndex(
-          participant => participant.id === event.payload.id,
-        );
-
-        if (index !== -1) {
-          result.splice(index, 1);
-        }
-      }
-    }
-
-    return result;
-  }, [data, events]);
-
-  const gameStarted = events.some(event => event.event === 'GameStarted');
+  const gameStarted = lobbyEvents.some(event => event.event === 'GameStarted');
+  const lobbyDeleted = lobbyEvents.some(event => event.event === 'LobbyDeleted');
+  const kickedMe =
+    profile !== undefined &&
+    lobbyEvents.some(
+      event => event.event === 'UserKicked' && event.payload.userId === profile.id,
+    );
   const lobbyNotFound =
     isError && error instanceof HttpError && error.status === 404;
 
+  const enterGame = useCallback(
+    (gameId: string) => {
+      if (hasEnteredGameRef.current || isLeavingRef.current) {
+        return;
+      }
+
+      hasEnteredGameRef.current = true;
+      enterGameRoom(gameId);
+    },
+    [enterGameRoom],
+  );
+
+  const leaveLobbyView = useCallback(
+    (title: string) => {
+      if (isLeavingRef.current) {
+        return;
+      }
+
+      isLeavingRef.current = true;
+
+      void queryClient.invalidateQueries({
+        queryKey: getLobbiesOptions.queryKey,
+      });
+      removeRoom();
+      toastManager.add({ title });
+      router.replace('/lobbies');
+    },
+    [queryClient, removeRoom, router, toastManager],
+  );
+
   useEffect(() => {
-    if (gameStarted || lobbyNotFound) {
-      enterGameRoom(roomId);
+    if (gameStarted) {
+      enterGame(roomId);
     }
-  }, [enterGameRoom, gameStarted, lobbyNotFound, roomId]);
+  }, [enterGame, gameStarted, roomId]);
+
+  useEffect(() => {
+    if (lobbyDeleted) {
+      leaveLobbyView('Лобби удалено');
+    }
+  }, [leaveLobbyView, lobbyDeleted]);
+
+  useEffect(() => {
+    if (kickedMe) {
+      leaveLobbyView('Вас исключили из лобби');
+    }
+  }, [kickedMe, leaveLobbyView]);
+
+  useEffect(() => {
+    if (lobbyNotFound) {
+      leaveLobbyView('Лобби больше не существует');
+    }
+  }, [lobbyNotFound, leaveLobbyView]);
+
+  useEffect(() => {
+    if (isForbidden) {
+      leaveLobbyView('Вы не участник этого лобби');
+    }
+  }, [isForbidden, leaveLobbyView]);
+
+  const { mutate: startGame, isPending: isStarting } = useMutation({
+    ...startLobbyOptions,
+    onSuccess: ({ gameId }) => {
+      void queryClient.invalidateQueries({
+        queryKey: getLobbiesOptions.queryKey,
+      });
+
+      enterGame(gameId);
+    },
+    onError: error => {
+      toastManager.add({
+        title: 'Не удалось начать игру',
+        description: error.message,
+      });
+    },
+  });
+
+  const { mutate: leaveLobby, isPending: isLeaving } = useMutation({
+    ...leaveLobbyOptions,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({
+        queryKey: getLobbiesOptions.queryKey,
+      });
+      removeRoom();
+      router.replace('/profile');
+    },
+    onError: error => {
+      if (error instanceof HttpError && error.status === 404) {
+        leaveLobbyView('Лобби больше не существует');
+        return;
+      }
+
+      toastManager.add({
+        title: 'Не удалось выйти из лобби',
+        description: error.message,
+      });
+    },
+  });
+
+  const {
+    mutate: kickLobbyUser,
+    isPending: isKicking,
+    variables: kickVariables,
+  } = useMutation({
+    ...kickLobbyUserOptions,
+    onError: error => {
+      toastManager.add({
+        title: 'Не удалось исключить игрока',
+        description: error.message,
+      });
+    },
+  });
 
   const onStartButtonClick = useCallback(() => {
-    const message: ClientMessage = {
-      topic: 'Lobby',
-      action: 'Start',
-      payload: { roomId, roleSet: defaultRoleSet },
-    };
-
-    sendMessage(message);
-  }, [roomId, sendMessage]);
+    startGame({ lobbyId: roomId, roleSet: defaultRoleSet });
+  }, [roomId, startGame]);
 
   const onLeaveButtonClick = useCallback(() => {
-    const message: ClientMessage = {
-      topic: 'Lobby',
-      action: 'Leave',
-      payload: { roomId },
-    };
+    leaveLobby(roomId);
+  }, [leaveLobby, roomId]);
 
-    sendMessage(message);
-    removeRoom();
-
-    router.replace('/profile');
-  }, [removeRoom, roomId, router, sendMessage]);
+  const onKickButtonClick = useCallback(
+    (targetId: string) => {
+      kickLobbyUser({ lobbyId: roomId, targetId });
+    },
+    [kickLobbyUser, roomId],
+  );
 
   if (isPending) {
     return (
@@ -151,26 +240,66 @@ export function LobbyRoom({ roomId }: Props) {
 
       <Card className={styles.Card}>
         <ul className={styles.Participants}>
-          {participants.map(participant => (
-            <li key={participant.id} className={styles.Participant}>
-              <span className={styles.Icon}>
-                <HatGlasses size={18} />
-              </span>
-              <span className={styles.Name}>{participant.name}</span>
-              {participant.id === data.adminId && (
-                <span className={styles.Badge}>админ</span>
-              )}
-            </li>
-          ))}
+          {participants.map(participant => {
+            const isParticipantAdmin = participant.id === data.adminId;
+            const canKick =
+              isAdmin && !isParticipantAdmin && participant.id !== profile?.id;
+
+            return (
+              <li
+                key={participant.id}
+                className={cn(
+                  styles.Participant,
+                  participant.isOnline ? undefined : styles.ParticipantOffline,
+                )}
+              >
+                <span className={styles.Icon}>
+                  <HatGlasses size={18} />
+                </span>
+                <span
+                  className={cn(
+                    styles.Status,
+                    participant.isOnline ? styles.Online : styles.Offline,
+                  )}
+                  title={participant.isOnline ? 'В сети' : 'Не в сети'}
+                />
+                <span className={styles.Name}>{participant.name}</span>
+                {isParticipantAdmin && <span className={styles.Badge}>админ</span>}
+                {canKick && (
+                  <Button
+                    className={styles.KickButton}
+                    variant="text"
+                    size="small"
+                    icon={X}
+                    onClick={() => onKickButtonClick(participant.id)}
+                    disabled={
+                      isKicking && kickVariables?.targetId === participant.id
+                    }
+                  >
+                    Кикнуть
+                  </Button>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </Card>
 
       <div className={styles.Actions}>
-        <Button onClick={onLeaveButtonClick} variant="text" size="small">
-          Выйти
+        <Button
+          onClick={onLeaveButtonClick}
+          variant="text"
+          size="small"
+          disabled={isLeaving}
+        >
+          {isLeaving ? 'Выход...' : 'Выйти'}
         </Button>
 
-        {isAdmin && <Button onClick={onStartButtonClick}>Начать игру</Button>}
+        {isAdmin && (
+          <Button onClick={onStartButtonClick} disabled={isStarting}>
+            {isStarting ? 'Запуск...' : 'Начать игру'}
+          </Button>
+        )}
       </div>
 
       <section className={styles.Events}>

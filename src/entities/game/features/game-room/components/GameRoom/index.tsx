@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import styles from './game-room.module.css';
 import { PlayerNode } from '@/entities/game/components/PlayerNode';
+import { isGameServerMessage } from '@/entities/room/model/messages';
 import { useRoomSessionActions } from '@/entities/room/stores/room-session-store';
 import { useRoomEventLoop } from '@/features/room-eventloop';
 import { BoundedPage } from '@/shared/components/BoundedPage';
@@ -11,8 +12,8 @@ import { Button } from '@/shared/components/Button';
 import { Center } from '@/shared/components/Center';
 import { Spinner } from '@/shared/components/Spinner';
 
-import type { Player } from '@/entities/game';
-import type { ClientMessage, ServerMessage } from '@/entities/room/model/messages';
+import type { GameServerMessage, Player } from '@/entities/game';
+import type { ClientMessage } from '@/entities/room/model/messages';
 
 interface Props {
   roomId: string;
@@ -22,6 +23,7 @@ export function GameRoom({ roomId }: Props) {
   const router = useRouter();
   const { setRoom, removeRoom } = useRoomSessionActions();
   const { events, sendMessage } = useRoomEventLoop(roomId);
+  const gameEvents = useMemo(() => events.filter(isGameServerMessage), [events]);
 
   const [selectedPlayer, _setSelectedPlayer] = useState<number | null>(null);
   const chatEndRef = useRef<HTMLDivElement>(null);
@@ -31,8 +33,8 @@ export function GameRoom({ roomId }: Props) {
   }, [roomId, setRoom]);
 
   const players = useMemo<Player[]>(() => {
-    for (let i = events.length - 1; i >= 0; i -= 1) {
-      const event = events[i];
+    for (let i = gameEvents.length - 1; i >= 0; i -= 1) {
+      const event = gameEvents[i];
 
       if (event.event === 'GameState') {
         return event.payload.players;
@@ -40,7 +42,7 @@ export function GameRoom({ roomId }: Props) {
     }
 
     return [];
-  }, [events]);
+  }, [gameEvents]);
 
   const playerPositions = useMemo(
     () =>
@@ -57,7 +59,7 @@ export function GameRoom({ roomId }: Props) {
 
   useEffect(() => {
     chatEndRef.current?.scrollTo(0, chatEndRef.current.scrollHeight);
-  }, [events]);
+  }, [gameEvents]);
 
   const onLeaveButtonClick = useCallback(() => {
     const message: ClientMessage = {
@@ -115,11 +117,22 @@ export function GameRoom({ roomId }: Props) {
             </div>
 
             <div className={styles.ChatMessages} ref={chatEndRef}>
-              {events.map(message => (
-                <div key={message.timestamp} className={styles.SystemMessage}>
-                  {messageToText(message)}
-                </div>
-              ))}
+              {gameEvents.map(message => {
+                const text = messageToText(message);
+
+                if (text === null) {
+                  return null;
+                }
+
+                return (
+                  <div
+                    key={`${message.timestamp}-${message.event}`}
+                    className={styles.SystemMessage}
+                  >
+                    {text}
+                  </div>
+                );
+              })}
             </div>
           </div>
 
@@ -130,11 +143,7 @@ export function GameRoom({ roomId }: Props) {
   );
 }
 
-function messageToText(message: ServerMessage): string | null {
-  if (message.event === 'UserConnect' || message.event === 'UserLeave') {
-    return message.payload.name;
-  }
-
+function messageToText(message: GameServerMessage): string | null {
   if ('text' in message.payload) {
     return message.payload.text;
   }

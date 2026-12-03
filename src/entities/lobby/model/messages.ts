@@ -1,59 +1,48 @@
-import type { Role } from '@/entities/game';
-import type { RoomPayload, TextPayload } from '@/entities/room';
+import type { TextPayload } from '@/entities/room';
 
-export type LobbyAction = 'Start' | 'Kick' | 'Delete' | 'Leave';
-
-export type LobbyEvent = 'UserConnect' | 'UserLeave' | 'Error' | 'GameStarted';
-
-export interface LobbyStartPayload extends RoomPayload {
-  roleSet: Role[];
-}
-
-export interface LobbyKickPayload extends RoomPayload {
-  targetId: string;
-}
+export type LobbyEvent =
+  | 'UserJoined'
+  | 'UserLeft'
+  | 'UserConnected'
+  | 'UserDisconnected'
+  | 'UserKicked'
+  | 'LobbyDeleted'
+  | 'GameStarted';
 
 export interface UserEventPayload {
   id: string;
   name: string;
 }
 
-export interface LobbyErrorPayload {
-  text: string;
+export interface UserKickedPayload {
+  userId: string;
 }
 
-export type LobbyClientMessage =
-  | {
-      topic: 'Lobby';
-      action: 'Start';
-      timestamp?: string;
-      payload: LobbyStartPayload;
-    }
-  | {
-      topic: 'Lobby';
-      action: 'Kick';
-      timestamp?: string;
-      payload: LobbyKickPayload;
-    }
-  | {
-      topic: 'Lobby';
-      action: 'Delete' | 'Leave';
-      timestamp?: string;
-      payload: RoomPayload;
-    };
+export interface LobbyDeletedPayload {
+  id: string;
+}
 
 export type LobbyServerMessage =
   | {
-      event: 'UserConnect' | 'UserLeave';
+      topic: 'Lobby';
+      event: 'UserJoined' | 'UserLeft' | 'UserConnected' | 'UserDisconnected';
       timestamp: string;
       payload: UserEventPayload;
     }
   | {
-      event: 'Error';
+      topic: 'Lobby';
+      event: 'UserKicked';
       timestamp: string;
-      payload: LobbyErrorPayload;
+      payload: UserKickedPayload;
     }
   | {
+      topic: 'Lobby';
+      event: 'LobbyDeleted';
+      timestamp: string;
+      payload: LobbyDeletedPayload;
+    }
+  | {
+      topic: 'Lobby';
       event: 'GameStarted';
       timestamp: string;
       payload: TextPayload;

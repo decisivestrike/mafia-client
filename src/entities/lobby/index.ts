@@ -1,11 +1,8 @@
 export type { Lobby } from './model/lobby';
 export type {
-  LobbyAction,
-  LobbyClientMessage,
-  LobbyErrorPayload,
+  LobbyDeletedPayload,
   LobbyEvent,
-  LobbyKickPayload,
   LobbyServerMessage,
-  LobbyStartPayload,
   UserEventPayload,
+  UserKickedPayload,
 } from './model/messages';

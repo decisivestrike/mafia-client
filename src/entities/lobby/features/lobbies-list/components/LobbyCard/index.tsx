@@ -1,7 +1,12 @@
 'use client';
 
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import styles from './lobby-card.module.css';
+import { getLobbiesOptions } from '@/entities/lobby/api/get-lobbies';
+import { getLobbyOptions } from '@/entities/lobby/api/get-lobby';
+import { joinLobbyOptions } from '@/entities/lobby/api/join-lobby';
 import { useEnterRoom } from '@/features/room-eventloop';
+import { useToast } from '@/features/toast';
 import { Button } from '@/shared/components/Button';
 import { Card } from '@/shared/components/Card';
 import { Separator } from '@/shared/components/Separator';
@@ -31,6 +36,29 @@ function CardLine({ name, value }: { name: string; value: string }) {
 
 export function LobbyCard({ lobby }: Props) {
   const enterLobby = useEnterRoom('lobby');
+  const queryClient = useQueryClient();
+  const toastManager = useToast();
+
+  const { mutate: joinLobby, isPending } = useMutation({
+    ...joinLobbyOptions,
+    onSuccess: joinedLobby => {
+      queryClient.setQueryData(
+        getLobbyOptions(joinedLobby.id).queryKey,
+        joinedLobby,
+      );
+      void queryClient.invalidateQueries({
+        queryKey: getLobbiesOptions.queryKey,
+      });
+
+      enterLobby(joinedLobby.id);
+    },
+    onError: error => {
+      toastManager.add({
+        title: 'Не удалось войти в лобби',
+        description: error.message,
+      });
+    },
+  });
 
   const adminName = getAdminName(lobby);
 
@@ -43,8 +71,12 @@ export function LobbyCard({ lobby }: Props) {
         name="Игроки"
         value={`${lobby.participants.length} / ${lobby.maxPlayers}`}
       />
-      <Button className={styles.Button} onClick={() => enterLobby(lobby.id)}>
-        Войти
+      <Button
+        className={styles.Button}
+        onClick={() => joinLobby(lobby.id)}
+        disabled={isPending}
+      >
+        {isPending ? 'Вход...' : 'Войти'}
       </Button>
     </Card>
   );

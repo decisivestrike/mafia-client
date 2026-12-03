@@ -5,5 +5,4 @@ export interface Lobby {
   adminId: string;
   maxPlayers: number;
   participants: User[];
-  status: string;
 }

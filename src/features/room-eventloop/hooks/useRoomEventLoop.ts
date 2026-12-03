@@ -1,7 +1,8 @@
 'use client';
 
-import { use, useCallback, useState } from 'react';
+import { use, useCallback, useMemo, useState } from 'react';
 import useWebSocket from 'react-use-websocket';
+import { isLobbyServerMessage } from '@/entities/room/model/messages';
 import { tokenService } from '@/shared/api/token-service';
 import { BASE_URL } from '@/shared/env';
 
@@ -15,6 +16,7 @@ export function useRoomEventLoop(roomId: string) {
   use(loadTokensPromise);
 
   const [events, setEvents] = useState<ServerMessage[]>([]);
+  const [isForbidden, setIsForbidden] = useState(false);
 
   const { sendMessage: sendRawMessage } = useWebSocket(
     `ws://${BASE_URL}/rooms/${roomId}`,
@@ -28,10 +30,14 @@ export function useRoomEventLoop(roomId: string) {
         setEvents(events => [...events, event]);
       },
       onClose(event) {
-        if (event.code === 401) {
+        if (event.code === 4403) {
+          setIsForbidden(true);
+        } else if (event.code === 401) {
           void tokenService.refreshTokens();
         }
       },
+      // 4403 — пользователь не состоит в комнате: переподключаться бессмысленно
+      shouldReconnect: event => event.code !== 4403,
       share: true,
     },
   );
@@ -43,5 +49,7 @@ export function useRoomEventLoop(roomId: string) {
     [sendRawMessage],
   );
 
-  return { events, sendMessage };
+  const lobbyEvents = useMemo(() => events.filter(isLobbyServerMessage), [events]);
+
+  return { events, lobbyEvents, isForbidden, sendMessage };
 }
