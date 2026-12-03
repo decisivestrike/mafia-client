@@ -34,7 +34,7 @@ export function LobbyRoom({ roomId }: Props) {
     onKickButtonClick,
   } = useLobbyRoom(roomId);
 
-  if (isPending || lobby === undefined) {
+  if (isPending) {
     return (
       <Center>
         <Spinner />
@@ -52,6 +52,14 @@ export function LobbyRoom({ roomId }: Props) {
     }
 
     throw error;
+  }
+
+  if (lobby === undefined) {
+    return (
+      <Center>
+        <Spinner />
+      </Center>
+    );
   }
 
   return (
