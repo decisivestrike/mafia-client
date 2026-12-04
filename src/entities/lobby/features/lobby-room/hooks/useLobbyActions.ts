@@ -12,14 +12,10 @@ import { HttpError } from '@/shared/api/errors';
 
 interface Navigation {
   enterGame: (gameId: string) => void;
-  leaveLobbyView: (id: string, title: string) => void;
 }
 
 /** Действия в лобби: старт игры, выход и кик игрока. */
-export function useLobbyActions(
-  roomId: string,
-  { enterGame, leaveLobbyView }: Navigation,
-) {
+export function useLobbyActions(roomId: string, { enterGame }: Navigation) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const toastManager = useToast();
@@ -43,18 +39,21 @@ export function useLobbyActions(
     },
   });
 
+  const finishLeave = useCallback(() => {
+    void queryClient.invalidateQueries({
+      queryKey: getLobbiesOptions.queryKey,
+    });
+    removeRoom();
+    router.replace('/profile');
+  }, [queryClient, removeRoom, router]);
+
   const { mutate: leaveLobby, isPending: isLeaving } = useMutation({
     ...leaveLobbyOptions,
-    onSuccess: () => {
-      void queryClient.invalidateQueries({
-        queryKey: getLobbiesOptions.queryKey,
-      });
-      removeRoom();
-      router.replace('/profile');
-    },
+    onSuccess: finishLeave,
     onError: error => {
+      // Лобби уже нет — считаем, что вышли из него
       if (error instanceof HttpError && error.status === 404) {
-        leaveLobbyView('lobby-not-found', 'Лобби больше не существует');
+        finishLeave();
         return;
       }
 
