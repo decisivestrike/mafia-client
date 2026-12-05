@@ -1,5 +1,5 @@
 import { queryOptions } from '@tanstack/react-query';
-import { HttpError, parseApiError } from '@/shared/api/errors';
+import { toHttpError } from '@/shared/api/errors';
 import { fetchAuthorized } from '@/shared/api/utils';
 
 const IMAGE_SIGNATURES: { type: string; bytes: number[] }[] = [
@@ -34,9 +34,7 @@ export async function getAvatar(): Promise<Blob | null> {
   }
 
   if (!response.ok) {
-    const error = await parseApiError(response);
-
-    throw new HttpError(response.status, error.detail);
+    throw await toHttpError(response);
   }
 
   return normalizeImageBlob(await response.blob());

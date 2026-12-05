@@ -2,6 +2,7 @@
 
 import { atom, useAtomValue, useSetAtom } from 'jotai';
 import { useCallback } from 'react';
+import { roomTokenService } from '@/shared/api/room-token-service';
 import { deleteCookie, setCookie, type CookieOptions } from '@/shared/lib/cookie';
 
 import type { RoomPhase, RoomSession } from '../model/room';
@@ -34,6 +35,7 @@ export function useRoomSessionActions() {
 
   const removeRoom = useCallback(() => {
     setRoomSession(null);
+    roomTokenService.clear();
     deleteCookie(roomIdCookieName, cookieOptions);
     deleteCookie(roomPhaseCookieName, cookieOptions);
   }, [setRoomSession]);

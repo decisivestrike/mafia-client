@@ -8,12 +8,14 @@ export type {
   Team,
 } from './model/game';
 export type {
-  GameAction,
   GameActionRequestPayload,
-  GameClientMessage,
   GameEvent,
+  GamePlayerRef,
   GameServerMessage,
-  GameTargetPayload,
+  NightEndedPayload,
+  PlayerTextPayload,
   RoleReceivedPayload,
   StageChangedPayload,
+  VoteCandidatesAnnouncedPayload,
+  VoteCastPayload,
 } from './model/messages';

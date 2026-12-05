@@ -1,55 +1,187 @@
 'use client';
 
-import { use, useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import useWebSocket from 'react-use-websocket';
 import { isLobbyServerMessage } from '@/entities/room/model/messages';
+import { HttpError } from '@/shared/api/errors';
+import { roomTokenService } from '@/shared/api/room-token-service';
 import { tokenService } from '@/shared/api/token-service';
 import { BASE_URL } from '@/shared/env';
 
-import type { ClientMessage, ServerMessage } from '@/entities/room/model/messages';
+import type { ServerMessage } from '@/entities/room/model/messages';
+
+type RoomConnectionStatus =
+  | 'connecting'
+  | 'ready'
+  | 'forbidden'
+  | 'replaced'
+  | 'error';
+
+interface RoomConnection {
+  roomId: string;
+  events: ServerMessage[];
+  token: string | null;
+  status: RoomConnectionStatus;
+}
+
+const MAX_ROOM_TOKEN_REISSUES = 1;
+
+function initialConnection(roomId: string): RoomConnection {
+  return {
+    roomId,
+    events: [],
+    token: null,
+    status: 'connecting',
+  };
+}
+
+function isRoomAccessDenied(error: unknown) {
+  return (
+    error instanceof HttpError && (error.status === 403 || error.status === 404)
+  );
+}
 
 export function useRoomEventLoop(roomId: string) {
-  // Не загружаем токены на этапе импорта модуля: barrel используют и
-  // статически пререндеренные страницы без комнаты.
-  const [loadTokensPromise] = useState(() => tokenService.loadTokens());
+  const [connection, setConnection] = useState<RoomConnection>(() =>
+    initialConnection(roomId),
+  );
 
-  use(loadTokensPromise);
+  const current =
+    connection.roomId === roomId ? connection : initialConnection(roomId);
 
-  const [events, setEvents] = useState<ServerMessage[]>([]);
-  const [isForbidden, setIsForbidden] = useState(false);
+  const roomIdRef = useRef(roomId);
+  const reissueCountRef = useRef(0);
 
-  const { sendMessage: sendRawMessage } = useWebSocket(
-    `ws://${BASE_URL}/rooms/${roomId}`,
-    {
-      queryParams: {
-        authorization: `Bearer ${tokenService.getAccessToken()}`,
-      },
-      onMessage(message) {
-        const event = JSON.parse(message.data) as ServerMessage;
+  const reissueToken = useCallback(async () => {
+    const targetRoomId = roomIdRef.current;
 
-        setEvents(events => [...events, event]);
-      },
-      onClose(event) {
-        if (event.code === 4403) {
-          setIsForbidden(true);
-        } else if (event.code === 401) {
-          void tokenService.refreshTokens();
+    setConnection(previous =>
+      previous.roomId === targetRoomId
+        ? { ...previous, token: null, status: 'connecting' }
+        : previous,
+    );
+    roomTokenService.clear(targetRoomId);
+
+    try {
+      const token = await roomTokenService.ensureToken(targetRoomId);
+
+      if (roomIdRef.current !== targetRoomId) return;
+
+      setConnection(previous =>
+        previous.roomId === targetRoomId
+          ? { ...previous, token, status: 'ready' }
+          : previous,
+      );
+    } catch (error) {
+      if (roomIdRef.current !== targetRoomId) return;
+
+      const status = isRoomAccessDenied(error) ? 'forbidden' : 'error';
+
+      setConnection(previous =>
+        previous.roomId === targetRoomId ? { ...previous, status } : previous,
+      );
+    }
+  }, []);
+
+  useEffect(() => {
+    roomIdRef.current = roomId;
+    reissueCountRef.current = 0;
+
+    let cancelled = false;
+
+    async function connect() {
+      try {
+        await tokenService.loadTokens();
+        const token = await roomTokenService.ensureToken(roomId);
+
+        if (cancelled) return;
+
+        setConnection({
+          roomId,
+          events: [],
+          token,
+          status: 'ready',
+        });
+      } catch (error) {
+        if (cancelled) return;
+
+        setConnection({
+          roomId,
+          events: [],
+          token: null,
+          status: isRoomAccessDenied(error) ? 'forbidden' : 'error',
+        });
+      }
+    }
+
+    void connect();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [roomId]);
+
+  useWebSocket(current.token === null ? null : `ws://${BASE_URL}/rooms/${roomId}`, {
+    protocols: current.token === null ? undefined : ['room-token', current.token],
+    onMessage(message) {
+      const event = JSON.parse(message.data) as ServerMessage;
+
+      setConnection(previous =>
+        previous.roomId === roomId
+          ? { ...previous, events: [...previous.events, event] }
+          : previous,
+      );
+    },
+    onClose(event) {
+      if (event.code === 4401) {
+        if (reissueCountRef.current >= MAX_ROOM_TOKEN_REISSUES) {
+          setConnection(previous =>
+            previous.roomId === roomId ? { ...previous, status: 'error' } : previous,
+          );
+          return;
         }
-      },
-      // 4403 — пользователь не состоит в комнате: переподключаться бессмысленно
-      shouldReconnect: event => event.code !== 4403,
-      share: true,
+
+        reissueCountRef.current += 1;
+        void reissueToken();
+        return;
+      }
+
+      if (event.code === 4403) {
+        setConnection(previous =>
+          previous.roomId === roomId
+            ? { ...previous, status: 'forbidden' }
+            : previous,
+        );
+        return;
+      }
+
+      if (event.code === 4001) {
+        setConnection(previous =>
+          previous.roomId === roomId
+            ? { ...previous, status: 'replaced' }
+            : previous,
+        );
+      }
     },
+    // 4401 обрабатывается повторным выпуском токена, 4403 и 4001 —
+    // окончательные причины, переподключаться бессмысленно.
+    shouldReconnect: event =>
+      event.code !== 4401 && event.code !== 4403 && event.code !== 4001,
+    reconnectAttempts: 5,
+    share: true,
+  });
+
+  const lobbyEvents = useMemo(
+    () => current.events.filter(isLobbyServerMessage),
+    [current.events],
   );
 
-  const sendMessage = useCallback(
-    (message: ClientMessage) => {
-      sendRawMessage(JSON.stringify(message));
-    },
-    [sendRawMessage],
-  );
-
-  const lobbyEvents = useMemo(() => events.filter(isLobbyServerMessage), [events]);
-
-  return { events, lobbyEvents, isForbidden, sendMessage };
+  return {
+    events: current.events,
+    lobbyEvents,
+    isConnecting: current.status === 'connecting',
+    isForbidden: current.status === 'forbidden',
+    isSessionReplaced: current.status === 'replaced',
+    isConnectionError: current.status === 'error',
+  };
 }

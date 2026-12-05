@@ -1,4 +1,4 @@
-import { HttpError, type ApiError } from './errors';
+import { toHttpError } from './errors';
 import { tokenService } from './token-service';
 import { fetchApi } from './wrappers';
 
@@ -6,13 +6,23 @@ export function createRequest<T = unknown>() {
   return <Args extends unknown[]>(f: (...args: Args) => Promise<Response>) =>
     async (...args: Args): Promise<T> => {
       const response = await f(...args);
-      const body = await response.json();
 
       if (!response.ok) {
-        throw new HttpError(response.status, (body as ApiError).detail);
+        throw await toHttpError(response);
       }
 
-      return body as T;
+      return (await response.json()) as T;
+    };
+}
+
+export function createVoidRequest() {
+  return <Args extends unknown[]>(f: (...args: Args) => Promise<Response>) =>
+    async (...args: Args): Promise<void> => {
+      const response = await f(...args);
+
+      if (!response.ok) {
+        throw await toHttpError(response);
+      }
     };
 }
 

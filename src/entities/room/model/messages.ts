@@ -1,10 +1,5 @@
-import type {
-  GameClientMessage,
-  GameServerMessage,
-} from '@/entities/game/model/messages';
+import type { GameServerMessage } from '@/entities/game/model/messages';
 import type { LobbyServerMessage } from '@/entities/lobby/model/messages';
-
-export type ClientMessage = GameClientMessage;
 
 export type ServerMessage = LobbyServerMessage | GameServerMessage;
 

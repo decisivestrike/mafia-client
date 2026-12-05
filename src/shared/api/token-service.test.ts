@@ -4,7 +4,7 @@ import { RefreshError, TokenService } from './token-service';
 interface MockResponse {
   ok: boolean;
   status: number;
-  json: () => Promise<{ detail?: string; accessToken?: string }>;
+  json: () => Promise<{ type?: string; message?: string; accessToken?: string }>;
 }
 
 const successResponse: MockResponse = {
@@ -16,7 +16,7 @@ const successResponse: MockResponse = {
 const errorResponse: MockResponse = {
   ok: false,
   status: 401,
-  json: async () => ({ detail: 'Refresh token expired' }),
+  json: async () => ({ type: 'InvalidToken', message: 'Refresh token expired' }),
 };
 
 afterEach(() => vi.restoreAllMocks());

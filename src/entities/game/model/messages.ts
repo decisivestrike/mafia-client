@@ -1,20 +1,48 @@
 import type { GameStage, GameState, Role } from './game';
-import type { RoomPayload, TextPayload } from '@/entities/room';
-
-export type GameAction = 'Vote' | 'RoleAction' | 'EndTalk' | 'Leave';
+import type { TextPayload } from '@/entities/room';
 
 export type GameEvent =
   | 'GameFinished'
-  | 'Event'
-  | 'Info'
-  | 'Error'
-  | 'ActionRequest'
+  | 'TalkStarted'
+  | 'TalkEnded'
+  | 'NightEnded'
+  | 'VoteStarted'
+  | 'VoteCast'
+  | 'VoteCandidatesAnnounced'
+  | 'LynchSkipped'
+  | 'PlayerLynched'
+  | 'RoleTurnStarted'
+  | 'RoleTurnEnded'
+  | 'RoleActionResultSent'
+  | 'GameActionRequested'
   | 'StageChanged'
   | 'RoleReceived'
-  | 'GameState';
+  | 'GameStateSent';
 
-export interface GameTargetPayload extends RoomPayload {
-  targetId: string | null;
+export interface GamePlayerRef {
+  id: string;
+  name: string;
+}
+
+export interface PlayerTextPayload {
+  text: string;
+  player: GamePlayerRef;
+}
+
+export interface NightEndedPayload {
+  text: string;
+  deadPlayers: GamePlayerRef[];
+}
+
+export interface VoteCastPayload {
+  text: string;
+  player: GamePlayerRef;
+  target: GamePlayerRef;
+}
+
+export interface VoteCandidatesAnnouncedPayload {
+  text: string;
+  candidates: GamePlayerRef[];
 }
 
 export interface GameActionRequestPayload {
@@ -32,48 +60,50 @@ export interface RoleReceivedPayload {
   role: Role;
 }
 
-export type GameClientMessage =
-  | {
-      topic: 'Game';
-      action: 'Vote' | 'RoleAction';
-      timestamp?: string;
-      payload: GameTargetPayload;
-    }
-  | {
-      topic: 'Game';
-      action: 'EndTalk' | 'Leave';
-      timestamp?: string;
-      payload: RoomPayload;
-    };
+interface BaseGameMessage {
+  topic: 'Game';
+  timestamp: string;
+}
 
 export type GameServerMessage =
-  | {
-      topic: 'Game';
-      event: 'GameFinished' | 'Event' | 'Info' | 'Error';
-      timestamp: string;
+  | (BaseGameMessage & {
+      event:
+        | 'GameFinished'
+        | 'LynchSkipped'
+        | 'RoleTurnStarted'
+        | 'RoleTurnEnded'
+        | 'RoleActionResultSent';
       payload: TextPayload;
-    }
-  | {
-      topic: 'Game';
-      event: 'ActionRequest';
-      timestamp: string;
+    })
+  | (BaseGameMessage & {
+      event: 'TalkStarted' | 'TalkEnded' | 'VoteStarted' | 'PlayerLynched';
+      payload: PlayerTextPayload;
+    })
+  | (BaseGameMessage & {
+      event: 'NightEnded';
+      payload: NightEndedPayload;
+    })
+  | (BaseGameMessage & {
+      event: 'VoteCast';
+      payload: VoteCastPayload;
+    })
+  | (BaseGameMessage & {
+      event: 'VoteCandidatesAnnounced';
+      payload: VoteCandidatesAnnouncedPayload;
+    })
+  | (BaseGameMessage & {
+      event: 'GameActionRequested';
       payload: GameActionRequestPayload;
-    }
-  | {
-      topic: 'Game';
+    })
+  | (BaseGameMessage & {
       event: 'StageChanged';
-      timestamp: string;
       payload: StageChangedPayload;
-    }
-  | {
-      topic: 'Game';
+    })
+  | (BaseGameMessage & {
       event: 'RoleReceived';
-      timestamp: string;
       payload: RoleReceivedPayload;
-    }
-  | {
-      topic: 'Game';
-      event: 'GameState';
-      timestamp: string;
+    })
+  | (BaseGameMessage & {
+      event: 'GameStateSent';
       payload: GameState;
-    };
+    });

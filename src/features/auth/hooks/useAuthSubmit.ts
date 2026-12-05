@@ -44,7 +44,7 @@ export function useAuthSubmit<T extends z.ZodType>(
             id: 'auth-error',
             timeout: 4000,
             title: 'Сервер прислал ошибку',
-            description: error.detail,
+            description: error.message,
           });
         }
       });

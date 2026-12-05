@@ -10,13 +10,25 @@ import type { LobbyRoomData } from './useLobbyData';
 
 type Flags = Pick<
   LobbyRoomData,
-  'gameStarted' | 'lobbyDeleted' | 'kickedMe' | 'isLobbyNotFound' | 'isForbidden'
+  | 'gameStarted'
+  | 'lobbyDeleted'
+  | 'kickedMe'
+  | 'isLobbyNotFound'
+  | 'isForbidden'
+  | 'isSessionReplaced'
 >;
 
 /** Обрабатывает переходы: вход в игру и выход из лобби по событиям. */
 export function useLobbyNavigation(
   roomId: string,
-  { gameStarted, lobbyDeleted, kickedMe, isLobbyNotFound, isForbidden }: Flags,
+  {
+    gameStarted,
+    lobbyDeleted,
+    kickedMe,
+    isLobbyNotFound,
+    isForbidden,
+    isSessionReplaced,
+  }: Flags,
 ) {
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -85,6 +97,15 @@ export function useLobbyNavigation(
       leaveLobbyView('lobby-forbidden', 'Вы не участник этого лобби');
     }
   }, [isForbidden, leaveLobbyView]);
+
+  useEffect(() => {
+    if (isSessionReplaced) {
+      leaveLobbyView(
+        'room-session-replaced',
+        'Сессия открыта в другой вкладке или на другом устройстве',
+      );
+    }
+  }, [isSessionReplaced, leaveLobbyView]);
 
   return { enterGame, leaveLobbyView };
 }

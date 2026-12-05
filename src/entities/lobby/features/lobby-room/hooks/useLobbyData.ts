@@ -22,6 +22,7 @@ export interface LobbyRoomData {
   isLobbyNotFound: boolean;
   isAdmin: boolean;
   isForbidden: boolean;
+  isSessionReplaced: boolean;
   gameStarted: boolean;
   lobbyDeleted: boolean;
   kickedMe: boolean;
@@ -30,7 +31,8 @@ export interface LobbyRoomData {
 /** Читает лобби, профиль и события комнаты, собирая производные данные. */
 export function useLobbyData(roomId: string): LobbyRoomData {
   const { setRoom } = useRoomSessionActions();
-  const { events, lobbyEvents, isForbidden } = useRoomEventLoop(roomId);
+  const { events, lobbyEvents, isForbidden, isSessionReplaced } =
+    useRoomEventLoop(roomId);
 
   const {
     data: lobby,
@@ -82,6 +84,7 @@ export function useLobbyData(roomId: string): LobbyRoomData {
     isLobbyNotFound,
     isAdmin,
     isForbidden,
+    isSessionReplaced,
     gameStarted,
     lobbyDeleted,
     kickedMe,

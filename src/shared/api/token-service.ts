@@ -61,7 +61,7 @@ export class TokenService {
         const data = (await response.json()) as ApiError;
         this.accessToken = null;
 
-        throw new RefreshError(`Не могу обновить токены: ${data.detail}`);
+        throw new RefreshError(`Не могу обновить токены: ${data.message}`);
       }
 
       const data = (await response.json()) as AccessTokenResponse;

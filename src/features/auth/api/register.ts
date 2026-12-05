@@ -1,3 +1,4 @@
+import { parseApiError } from '@/shared/api/errors';
 import { tokenService } from '@/shared/api/token-service';
 import { fetchApi } from '@/shared/api/wrappers';
 
@@ -19,14 +20,12 @@ export async function register({
     credentials: 'include',
   });
 
-  const body = await response.json();
-
-  if (response.ok) {
-    const tokens = body as AccessTokenResponse;
-    tokenService.setAccessToken(tokens.accessToken);
-
-    return null;
+  if (!response.ok) {
+    return parseApiError(response);
   }
 
-  return body as ApiError;
+  const tokens = (await response.json()) as AccessTokenResponse;
+  tokenService.setAccessToken(tokens.accessToken);
+
+  return null;
 }

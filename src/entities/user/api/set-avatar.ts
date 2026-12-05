@@ -1,5 +1,5 @@
 import { mutationOptions } from '@tanstack/react-query';
-import { HttpError, parseApiError } from '@/shared/api/errors';
+import { toHttpError } from '@/shared/api/errors';
 import { fetchAuthorized } from '@/shared/api/utils';
 
 export async function setAvatar(avatar: Blob): Promise<Blob> {
@@ -12,9 +12,7 @@ export async function setAvatar(avatar: Blob): Promise<Blob> {
   });
 
   if (!response.ok) {
-    const error = await parseApiError(response);
-
-    throw new HttpError(response.status, error.detail);
+    throw await toHttpError(response);
   }
 
   const blob = await response.blob();

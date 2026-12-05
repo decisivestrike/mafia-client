@@ -1,19 +1,22 @@
 'use client';
 
+import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import styles from './game-room.module.css';
+import { leaveGameOptions } from '@/entities/game/api/leave-game';
 import { PlayerNode } from '@/entities/game/components/PlayerNode';
 import { isGameServerMessage } from '@/entities/room/model/messages';
 import { useRoomSessionActions } from '@/entities/room/stores/room-session-store';
 import { useRoomEventLoop } from '@/features/room-eventloop';
+import { useToast } from '@/features/toast';
+import { HttpError } from '@/shared/api/errors';
 import { BoundedPage } from '@/shared/components/BoundedPage';
 import { Button } from '@/shared/components/Button';
 import { Center } from '@/shared/components/Center';
 import { Spinner } from '@/shared/components/Spinner';
 
 import type { GameServerMessage, Player } from '@/entities/game';
-import type { ClientMessage } from '@/entities/room/model/messages';
 
 interface Props {
   roomId: string;
@@ -21,22 +24,65 @@ interface Props {
 
 export function GameRoom({ roomId }: Props) {
   const router = useRouter();
+  const toastManager = useToast();
   const { setRoom, removeRoom } = useRoomSessionActions();
-  const { events, sendMessage } = useRoomEventLoop(roomId);
+  const { events, isForbidden, isSessionReplaced } = useRoomEventLoop(roomId);
   const gameEvents = useMemo(() => events.filter(isGameServerMessage), [events]);
 
   const [selectedPlayer, _setSelectedPlayer] = useState<number | null>(null);
   const chatEndRef = useRef<HTMLDivElement>(null);
+  const isLeavingRef = useRef(false);
 
   useEffect(() => {
     setRoom(roomId, 'game');
   }, [roomId, setRoom]);
 
+  const finishLeave = useCallback(() => {
+    if (isLeavingRef.current) return;
+
+    isLeavingRef.current = true;
+    removeRoom();
+    router.replace('/profile');
+  }, [removeRoom, router]);
+
+  const { mutate: leaveGame, isPending: isLeaving } = useMutation({
+    ...leaveGameOptions,
+    onSuccess: finishLeave,
+    onError: error => {
+      // Игра уже удалена — считаем, что вышли из неё
+      if (error instanceof HttpError && error.status === 404) {
+        finishLeave();
+        return;
+      }
+
+      toastManager.add({
+        id: 'cant-leave-game',
+        timeout: 4000,
+        title: 'Не удалось выйти из игры',
+        description: error.message,
+      });
+    },
+  });
+
+  useEffect(() => {
+    if (!isForbidden && !isSessionReplaced) return;
+    if (isLeavingRef.current) return;
+
+    toastManager.add({
+      id: isSessionReplaced ? 'room-session-replaced' : 'game-forbidden',
+      timeout: 4000,
+      title: isSessionReplaced
+        ? 'Сессия открыта в другой вкладке или на другом устройстве'
+        : 'Вы не участник этой игры',
+    });
+    finishLeave();
+  }, [finishLeave, isForbidden, isSessionReplaced, toastManager]);
+
   const players = useMemo<Player[]>(() => {
     for (let i = gameEvents.length - 1; i >= 0; i -= 1) {
       const event = gameEvents[i];
 
-      if (event.event === 'GameState') {
+      if (event.event === 'GameStateSent') {
         return event.payload.players;
       }
     }
@@ -62,17 +108,10 @@ export function GameRoom({ roomId }: Props) {
   }, [gameEvents]);
 
   const onLeaveButtonClick = useCallback(() => {
-    const message: ClientMessage = {
-      topic: 'Game',
-      action: 'Leave',
-      payload: { roomId },
-    };
+    if (isLeavingRef.current) return;
 
-    sendMessage(message);
-    removeRoom();
-
-    router.replace('/profile');
-  }, [removeRoom, roomId, router, sendMessage]);
+    leaveGame(roomId);
+  }, [leaveGame, roomId]);
 
   if (players.length === 0) {
     return (
@@ -136,7 +175,9 @@ export function GameRoom({ roomId }: Props) {
             </div>
           </div>
 
-          <Button onClick={onLeaveButtonClick}>Выйти</Button>
+          <Button onClick={onLeaveButtonClick} disabled={isLeaving}>
+            {isLeaving ? 'Выход...' : 'Выйти'}
+          </Button>
         </div>
       </div>
     </BoundedPage>
