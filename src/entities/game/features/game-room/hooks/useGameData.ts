@@ -7,6 +7,7 @@ import { useRoomEvents } from '@/features/room-eventloop';
 import type { GameState, Role } from '@/entities/game/model/game';
 import type {
   GameActionRequest,
+  GameActionResult,
   GameFeedEntry,
 } from '@/entities/game/model/game-view';
 import type { GamePlayerRef } from '@/entities/game/model/messages';
@@ -17,6 +18,7 @@ export interface GameRoomData {
   myRole: Role | null;
   profileId: string | undefined;
   messages: GameFeedEntry[];
+  lastResult: GameActionResult | null;
   action: GameActionRequest | null;
   candidates: GamePlayerRef[];
   votes: Record<string, number>;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { applyGameEvents } from './game-view';
 
-import type { GameState } from './game';
+import type { GameState, Role } from './game';
 import type { ReceivedGameMessage } from './game-view';
 
 const timestamp = '2026-03-18T14:18:57.306565';
@@ -30,6 +30,7 @@ function stateSent(payload: GameState = gameState()): ReceivedGameMessage {
   return {
     topic: 'Game',
     event: 'GameStateSent',
+    source: 'System',
     timestamp,
     receivedAt: 1000,
     payload,
@@ -40,6 +41,7 @@ function actionRequested(receivedAt = 2000): ReceivedGameMessage {
   return {
     topic: 'Game',
     event: 'GameActionRequested',
+    source: 'Commentator',
     timestamp,
     receivedAt,
     payload: { text: 'Выберите действие', timeout: 30 },
@@ -53,6 +55,7 @@ function stageChanged(
   return {
     topic: 'Game',
     event: 'StageChanged',
+    source: 'System',
     timestamp,
     receivedAt,
     payload: { newStage, text: `Стадия: ${newStage}` },
@@ -63,6 +66,7 @@ function candidatesAnnounced(receivedAt = 2500): ReceivedGameMessage {
   return {
     topic: 'Game',
     event: 'VoteCandidatesAnnounced',
+    source: 'Commentator',
     timestamp,
     receivedAt,
     payload: {
@@ -72,6 +76,28 @@ function candidatesAnnounced(receivedAt = 2500): ReceivedGameMessage {
         { id: '2', name: 'Bob' },
       ],
     },
+  };
+}
+
+function roleReceived(role: Role, receivedAt = 3000): ReceivedGameMessage {
+  return {
+    topic: 'Game',
+    event: 'RoleReceived',
+    source: 'Commentator',
+    timestamp,
+    receivedAt,
+    payload: { text: `Ваша роль: ${role}`, role },
+  };
+}
+
+function actionResult(text: string, receivedAt = 3000): ReceivedGameMessage {
+  return {
+    topic: 'Game',
+    event: 'RoleActionResultSent',
+    source: 'System',
+    timestamp,
+    receivedAt,
+    payload: { text },
   };
 }
 
@@ -95,6 +121,19 @@ describe('applyGameEvents', () => {
     ]);
 
     expect(result.game?.players[1]?.isBot).toBe(true);
+  });
+
+  it('переносит источник события в запись ленты', () => {
+    const result = applyGameEvents([
+      stateSent(),
+      actionRequested(),
+      stageChanged('Night', 2500),
+    ]);
+
+    expect(result.messages.map(message => message.source)).toEqual([
+      'Commentator',
+      'System',
+    ]);
   });
 
   it('определяет тип действия по стадии', () => {
@@ -123,6 +162,7 @@ describe('applyGameEvents', () => {
       {
         topic: 'Game',
         event: 'VoteCast',
+        source: 'Commentator',
         timestamp,
         receivedAt: 3000,
         payload: {
@@ -144,6 +184,7 @@ describe('applyGameEvents', () => {
       {
         topic: 'Game',
         event: 'NightEnded',
+        source: 'Commentator',
         timestamp,
         receivedAt: 3000,
         payload: {
@@ -154,6 +195,7 @@ describe('applyGameEvents', () => {
       {
         topic: 'Game',
         event: 'PlayerLynched',
+        source: 'Commentator',
         timestamp,
         receivedAt: 4000,
         payload: {
@@ -177,6 +219,7 @@ describe('applyGameEvents', () => {
       {
         topic: 'Game',
         event: 'VoteCast',
+        source: 'Commentator',
         timestamp,
         receivedAt: 3000,
         payload: {
@@ -236,12 +279,58 @@ describe('applyGameEvents', () => {
     expect(result.messages).toHaveLength(1);
   });
 
+  it('обновляет роль без записи в ленте', () => {
+    const result = applyGameEvents([stateSent(), roleReceived('Sheriff')]);
+
+    expect(result.myRole).toBe('Sheriff');
+    expect(result.messages).toEqual([]);
+  });
+
+  it('выносит результат действия из ленты', () => {
+    const result = applyGameEvents([
+      stateSent(),
+      actionRequested(),
+      actionResult('Результат проверки: мафия', 3000),
+    ]);
+
+    expect(result.action).toBeNull();
+    expect(result.lastResult).toEqual({
+      text: 'Результат проверки: мафия',
+      receivedAt: 3000,
+    });
+    expect(result.messages).toHaveLength(1);
+  });
+
+  it('оставляет только последний результат действия', () => {
+    const result = applyGameEvents([
+      stateSent(),
+      actionResult('Первый результат', 3000),
+      actionResult('Второй результат', 4000),
+    ]);
+
+    expect(result.lastResult?.text).toBe('Второй результат');
+    expect(result.messages).toEqual([]);
+  });
+
+  it('сохраняет результат при повторном GameStateSent', () => {
+    const result = applyGameEvents([
+      stateSent(),
+      roleReceived('Sheriff'),
+      actionResult('Результат проверки: мафия', 3000),
+      stateSent(gameState({ gameStage: 'Night', assignedRole: 'Sheriff' })),
+    ]);
+
+    expect(result.myRole).toBe('Sheriff');
+    expect(result.lastResult?.text).toBe('Результат проверки: мафия');
+  });
+
   it('помечает игру завершённой', () => {
     const result = applyGameEvents([
       stateSent(),
       {
         topic: 'Game',
         event: 'GameFinished',
+        source: 'Commentator',
         timestamp,
         receivedAt: 5000,
         payload: { text: 'Игра окончилась победой MafiaTeam' },

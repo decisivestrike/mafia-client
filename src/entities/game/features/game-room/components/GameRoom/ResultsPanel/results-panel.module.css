@@ -1,0 +1,64 @@
+@layer components {
+  .Panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    background-color: color-mix(
+      in srgb,
+      var(--primary) 5%,
+      var(--background-secondary)
+    );
+    border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+  }
+
+  .Title {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--primary);
+  }
+
+  .Row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .Label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    color: var(--dim-foreground);
+  }
+
+  .Role {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  .ResultHeader {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .Time {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    color: var(--primary);
+  }
+
+  .Result {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--foreground);
+  }
+
+  .Empty {
+    font-size: 0.875rem;
+    color: var(--dim-foreground);
+  }
+}

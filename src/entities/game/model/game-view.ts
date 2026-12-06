@@ -1,5 +1,10 @@
 import type { GameStage, GameState, Role } from './game';
-import type { GameEvent, GamePlayerRef, GameServerMessage } from './messages';
+import type {
+  EventSource,
+  GameEvent,
+  GamePlayerRef,
+  GameServerMessage,
+} from './messages';
 
 export type ReceivedGameMessage = GameServerMessage & {
   receivedAt?: number;
@@ -17,16 +22,24 @@ export interface GameActionRequest {
 export interface GameFeedEntry {
   key: string;
   event: GameEvent;
+  source: EventSource;
   text: string;
   receivedAt: number;
   playerId?: string;
   targetId?: string;
 }
 
+/** Результат личного действия игрока (проверка, лечение и т.п.). */
+export interface GameActionResult {
+  text: string;
+  receivedAt: number;
+}
+
 export interface GameViewState {
   game: GameState | null;
   myRole: Role | null;
   messages: GameFeedEntry[];
+  lastResult: GameActionResult | null;
   action: GameActionRequest | null;
   candidates: GamePlayerRef[];
   votes: Record<string, number>;
@@ -39,6 +52,7 @@ export function createGameViewState(): GameViewState {
     game: null,
     myRole: null,
     messages: [],
+    lastResult: null,
     action: null,
     candidates: [],
     votes: {},
@@ -78,6 +92,7 @@ function toFeedEntry(event: ReceivedGameMessage): GameFeedEntry | null {
   return {
     key: messageKey(event),
     event: event.event,
+    source: event.source,
     text,
     receivedAt: event.receivedAt ?? Date.now(),
     playerId,
@@ -124,6 +139,8 @@ function applyGameEvent(
         myRole: event.payload.assignedRole,
         isFinished: event.payload.gameStatus === 'Finished' || state.isFinished,
         action: null,
+        // lastResult не сбрасываем: результат проверки переживает
+        // переподключение, а новая игра в этой же комнате не начнётся.
         // При переподключении во время второго тура кандидаты сохраняются.
         candidates: event.payload.gameStage === 'DayVote' ? state.candidates : [],
         votes: {},
@@ -131,7 +148,8 @@ function applyGameEvent(
       };
 
     case 'RoleReceived':
-      return appendMessage({ ...state, myRole: event.payload.role }, event);
+      // Роль показывается отдельным блоком результатов, а не в ленте.
+      return { ...state, myRole: event.payload.role };
 
     case 'StageChanged': {
       const game =
@@ -175,8 +193,18 @@ function applyGameEvent(
 
     case 'TalkEnded':
     case 'RoleTurnEnded':
-    case 'RoleActionResultSent':
       return appendMessage({ ...state, action: null }, event);
+
+    case 'RoleActionResultSent':
+      // Результат проверки/действия не тонет в ленте комментатора.
+      return {
+        ...state,
+        action: null,
+        lastResult: {
+          text: event.payload.text,
+          receivedAt: event.receivedAt ?? Date.now(),
+        },
+      };
 
     case 'VoteCast': {
       const targetId = event.payload.target.id;

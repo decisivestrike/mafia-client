@@ -28,6 +28,7 @@ function gameState(index: number): RoomGameMessage {
   return {
     topic: 'Game',
     event: 'GameStateSent',
+    source: 'System',
     timestamp: `state-${index}`,
     receivedAt: index,
     payload: {
@@ -49,6 +50,7 @@ function talkStarted(index: number): RoomGameMessage {
   return {
     topic: 'Game',
     event: 'TalkStarted',
+    source: 'Commentator',
     timestamp: `talk-${index}`,
     receivedAt: index,
     payload: {

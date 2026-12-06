@@ -33,12 +33,24 @@ export function EventFeed({ messages }: Props) {
         {messages.length === 0 ? (
           <p className={styles.Empty}>Событий пока нет.</p>
         ) : (
-          messages.map(entry => (
-            <div key={entry.key} className={styles.Entry}>
-              <span className={styles.Time}>{formatTime(entry.receivedAt)}</span>
-              <span className={styles.Text}>{entry.text}</span>
-            </div>
-          ))
+          messages.map(entry => {
+            const isCommentator = entry.source === 'Commentator';
+
+            return (
+              <div
+                key={entry.key}
+                className={isCommentator ? styles.Commentator : styles.System}
+              >
+                <div className={styles.Meta}>
+                  <span className={styles.Author}>
+                    {isCommentator ? 'Комментатор' : 'Система'}
+                  </span>
+                  <span className={styles.Time}>{formatTime(entry.receivedAt)}</span>
+                </div>
+                <span className={styles.Text}>{entry.text}</span>
+              </div>
+            );
+          })
         )}
         <div ref={endRef} />
       </div>

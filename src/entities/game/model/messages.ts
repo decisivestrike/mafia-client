@@ -1,6 +1,9 @@
 import type { GameStage, GameState, Role } from './game';
 import type { TextPayload } from '@/entities/room';
 
+/** Источник игрового события: системный текст или комментарий LLM. */
+export type EventSource = 'System' | 'Commentator';
+
 export type GameEvent =
   | 'GameFinished'
   | 'TalkStarted'
@@ -63,6 +66,7 @@ export interface RoleReceivedPayload {
 interface BaseGameMessage {
   topic: 'Game';
   timestamp: string;
+  source: EventSource;
 }
 
 export type GameServerMessage =

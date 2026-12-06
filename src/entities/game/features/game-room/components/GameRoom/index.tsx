@@ -5,6 +5,7 @@ import { useGameRoom } from '../../hooks/useGameRoom';
 import { ActionTimer } from './ActionTimer';
 import { EventFeed } from './EventFeed';
 import styles from './game-room.module.css';
+import { ResultsPanel } from './ResultsPanel';
 import { PlayerNode } from '@/entities/game/components/PlayerNode';
 import {
   ROLE_LABELS,
@@ -35,6 +36,7 @@ export function GameRoom({ roomId }: Props) {
     myRole,
     profileId,
     messages,
+    lastResult,
     action,
     candidates,
     votes,
@@ -276,6 +278,7 @@ export function GameRoom({ roomId }: Props) {
           </section>
 
           <aside className={styles.SidePanel}>
+            <ResultsPanel role={myRole} result={lastResult} />
             <EventFeed messages={messages} />
 
             <div className={styles.LeaveRow}>
