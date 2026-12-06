@@ -1,4 +1,4 @@
-import { Skull, HatGlasses } from 'lucide-react';
+import { Bot, Skull, HatGlasses } from 'lucide-react';
 import styles from './player-node.module.css';
 import { cn } from '@/shared/lib/utils';
 
@@ -49,8 +49,11 @@ export function PlayerNode({
             isSelf ? styles.PlayerCardSelf : undefined,
           )}
         >
-          <span className={styles.PlayerIcon}>
-            <HatGlasses />
+          <span
+            className={styles.PlayerIcon}
+            title={player.isBot ? 'Бот' : undefined}
+          >
+            {player.isBot ? <Bot aria-hidden /> : <HatGlasses aria-hidden />}
           </span>
           <span
             className={cn(
@@ -61,6 +64,7 @@ export function PlayerNode({
             {player.name}
           </span>
           {isSelf && <span className={styles.SelfMark}>вы</span>}
+          {player.isBot && <span className={styles.BotMark}>бот</span>}
         </div>
 
         {votes > 0 && player.isAlive && (

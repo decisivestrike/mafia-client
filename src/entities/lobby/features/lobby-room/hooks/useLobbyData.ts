@@ -1,5 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
-import { useMemo } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useEffect, useMemo, useRef } from 'react';
 import { getLobbyOptions } from '@/entities/lobby/api/get-lobby';
 import { applyLobbyEvents } from '@/entities/lobby/model/lobby-participants';
 import { profileInfoOptions } from '@/entities/user/api/get-profile-info';
@@ -60,10 +60,44 @@ export function useLobbyData(roomId: string): LobbyRoomData {
 
   const { data: profile } = useQuery(profileInfoOptions);
 
+  const queryClient = useQueryClient();
+  const handledJoinRef = useRef<string | null>(null);
+
   const participants = useMemo(
     () => applyLobbyEvents(lobby?.participants ?? [], lobbyEvents),
     [lobby?.participants, lobbyEvents],
   );
+
+  const latestJoin = useMemo(() => {
+    for (let index = lobbyEvents.length - 1; index >= 0; index -= 1) {
+      const event = lobbyEvents[index];
+
+      if (event.event === 'UserJoined') return event;
+    }
+
+    return null;
+  }, [lobbyEvents]);
+
+  // `UserJoined` не содержит `isBot`: обновляем лобби, чтобы показать бейдж
+  // бота у участников, которые не добавляли его сами.
+  useEffect(() => {
+    if (latestJoin === null) return;
+
+    const key = `${latestJoin.receivedAt}:${latestJoin.payload.id}`;
+    if (handledJoinRef.current === key) return;
+
+    handledJoinRef.current = key;
+
+    const isKnown = lobby?.participants.some(
+      participant => participant.id === latestJoin.payload.id,
+    );
+
+    if (isKnown) return;
+
+    void queryClient.invalidateQueries({
+      queryKey: getLobbyOptions(roomId).queryKey,
+    });
+  }, [latestJoin, lobby, queryClient, roomId]);
 
   const gameStarted = lobbyEvents.some(event => event.event === 'GameStarted');
   const lobbyDeleted = lobbyEvents.some(event => event.event === 'LobbyDeleted');
@@ -72,8 +106,14 @@ export function useLobbyData(roomId: string): LobbyRoomData {
     lobbyEvents.some(
       event => event.event === 'UserKicked' && event.payload.userId === profile.id,
     );
+  // 404 во время фонового обновления (например, когда лобби уже
+  // превратилось в игру) не должен выкидывать со страницы: считаем лобби
+  // отсутствующим, только если данных не было вовсе.
   const isLobbyNotFound =
-    isError && error instanceof HttpError && error.status === 404;
+    lobby === undefined &&
+    isError &&
+    error instanceof HttpError &&
+    error.status === 404;
   const isAdmin =
     profile !== undefined && lobby !== undefined && profile.id === lobby.adminId;
 

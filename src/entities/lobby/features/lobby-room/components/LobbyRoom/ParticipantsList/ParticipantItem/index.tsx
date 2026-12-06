@@ -1,4 +1,4 @@
-import { X } from 'lucide-react';
+import { Bot, X } from 'lucide-react';
 import styles from './participant-item.module.css';
 import { UserAvatar } from '@/entities/user/components/UserAvatar';
 import { apiUrl } from '@/shared/api/wrappers';
@@ -29,19 +29,28 @@ export function ParticipantItem({
         participant.isOnline ? undefined : styles.ParticipantOffline,
       )}
     >
-      <UserAvatar
-        className={styles.Avatar}
-        size="small"
-        src={apiUrl(participant.avatarUrl)}
-      />
-      <span
-        className={cn(
-          styles.Status,
-          participant.isOnline ? styles.Online : styles.Offline,
-        )}
-        title={participant.isOnline ? 'В сети' : 'Не в сети'}
-      />
+      {participant.isBot ? (
+        <span className={cn(styles.Avatar, styles.BotAvatar)} title="Бот">
+          <Bot size={16} aria-hidden />
+        </span>
+      ) : (
+        <UserAvatar
+          className={styles.Avatar}
+          size="small"
+          src={apiUrl(participant.avatarUrl)}
+        />
+      )}
+      {!participant.isBot && (
+        <span
+          className={cn(
+            styles.Status,
+            participant.isOnline ? styles.Online : styles.Offline,
+          )}
+          title={participant.isOnline ? 'В сети' : 'Не в сети'}
+        />
+      )}
       <span className={styles.Name}>{participant.name}</span>
+      {participant.isBot && <span className={styles.Badge}>бот</span>}
       {isParticipantAdmin && <span className={styles.Badge}>админ</span>}
       {canKick && (
         <Button

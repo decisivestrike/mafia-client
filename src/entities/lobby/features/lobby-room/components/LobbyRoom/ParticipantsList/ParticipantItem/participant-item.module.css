@@ -32,6 +32,18 @@
     flex-shrink: 0;
   }
 
+  .BotAvatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    min-width: 2rem;
+    min-height: 2rem;
+    background-color: var(--raised);
+    color: var(--muted-foreground);
+  }
+
   .Name {
     flex: 1;
     color: var(--foreground);

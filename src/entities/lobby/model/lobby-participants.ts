@@ -7,6 +7,14 @@ export interface LobbyParticipant {
   name: string;
   avatarUrl: string;
   isOnline: boolean;
+  isBot: boolean;
+}
+
+interface LobbyParticipantSeed {
+  id: string;
+  name: string;
+  avatarUrl?: string;
+  isBot?: boolean;
 }
 
 function avatarUrlFor(id: string, avatarUrl?: string): string {
@@ -16,9 +24,10 @@ function avatarUrlFor(id: string, avatarUrl?: string): string {
 /**
  * Накладывает события лобби на состав, полученный по HTTP.
  * События применяются в порядке поступления и являются источником истины.
+ * Флаг бота приходит только по HTTP, поэтому он сохраняется при событиях.
  */
 export function applyLobbyEvents(
-  participants: { id: string; name: string; avatarUrl?: string }[],
+  participants: LobbyParticipantSeed[],
   events: LobbyServerMessage[],
 ): LobbyParticipant[] {
   const result = new Map<string, LobbyParticipant>();
@@ -31,6 +40,7 @@ export function applyLobbyEvents(
       name: participant?.name ?? name,
       avatarUrl: avatarUrlFor(id, participant?.avatarUrl),
       isOnline,
+      isBot: participant?.isBot ?? false,
     });
   }
 
@@ -40,22 +50,24 @@ export function applyLobbyEvents(
       name: participant.name,
       avatarUrl: avatarUrlFor(participant.id, participant.avatarUrl),
       isOnline: true,
+      isBot: participant.isBot ?? false,
     });
   }
 
   for (const event of events) {
     switch (event.event) {
-      case 'UserJoined':
+      case 'UserJoined': {
+        const participant = result.get(event.payload.id);
+
         result.set(event.payload.id, {
           id: event.payload.id,
           name: event.payload.name,
-          avatarUrl: avatarUrlFor(
-            event.payload.id,
-            result.get(event.payload.id)?.avatarUrl,
-          ),
+          avatarUrl: avatarUrlFor(event.payload.id, participant?.avatarUrl),
           isOnline: true,
+          isBot: event.payload.isBot ?? participant?.isBot ?? false,
         });
         break;
+      }
       case 'UserLeft':
         result.delete(event.payload.id);
         break;

@@ -22,4 +22,10 @@
     gap: 1rem;
     margin-bottom: 2rem;
   }
+
+  .AdminActions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
 }

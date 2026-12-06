@@ -52,7 +52,9 @@ export function useLobbyNavigation(
 
   const leaveLobbyView = useCallback(
     (id: string, title: string) => {
-      if (isLeavingRef.current) {
+      // После старта игры навигация уже переключена на игру, а фоновые 404
+      // от удалённого лобби не должны перехватывать переход.
+      if (isLeavingRef.current || hasEnteredGameRef.current) {
         return;
       }
 

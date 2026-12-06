@@ -91,6 +91,14 @@
     text-transform: uppercase;
   }
 
+  .BotMark {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    line-height: 1;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+  }
+
   .VoteBadge {
     position: absolute;
     top: -0.375rem;

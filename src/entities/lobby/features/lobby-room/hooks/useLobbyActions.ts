@@ -1,7 +1,9 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
+import { addBotsOptions } from '@/entities/lobby/api/add-bots';
 import { getLobbiesOptions } from '@/entities/lobby/api/get-lobbies';
+import { getLobbyOptions } from '@/entities/lobby/api/get-lobby';
 import { kickLobbyUserOptions } from '@/entities/lobby/api/kick-lobby';
 import { leaveLobbyOptions } from '@/entities/lobby/api/leave-lobby';
 import { startLobbyOptions } from '@/entities/lobby/api/start-lobby';
@@ -14,7 +16,7 @@ interface Navigation {
   enterGame: (gameId: string) => void;
 }
 
-/** Действия в лобби: старт игры, выход и кик игрока. */
+/** Действия в лобби: старт игры, выход, кик игрока и добавление ботов. */
 export function useLobbyActions(roomId: string, { enterGame }: Navigation) {
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -24,8 +26,11 @@ export function useLobbyActions(roomId: string, { enterGame }: Navigation) {
   const { mutate: startGame, isPending: isStarting } = useMutation({
     ...startLobbyOptions,
     onSuccess: ({ gameId }) => {
+      // Лобби к этому моменту уже удалено на сервере, поэтому обновляем
+      // только список: запрос текущего лобби вернул бы 404.
       void queryClient.invalidateQueries({
         queryKey: getLobbiesOptions.queryKey,
+        exact: true,
       });
 
       enterGame(gameId);
@@ -82,6 +87,22 @@ export function useLobbyActions(roomId: string, { enterGame }: Navigation) {
     },
   });
 
+  const { mutate: addBots, isPending: isAddingBots } = useMutation({
+    ...addBotsOptions,
+    onSuccess: lobby => {
+      // Ответ уже содержит ботов с isBot, поэтому обновляем кэш напрямую.
+      queryClient.setQueryData(getLobbyOptions(roomId).queryKey, lobby);
+    },
+    onError: error => {
+      toastManager.add({
+        id: 'cant-add-bots',
+        timeout: 4000,
+        title: 'Не удалось добавить бота',
+        description: error.message,
+      });
+    },
+  });
+
   const onStartButtonClick = useCallback(() => {
     startGame({ lobbyId: roomId, roleSet: defaultRoleSet });
   }, [roomId, startGame]);
@@ -97,13 +118,19 @@ export function useLobbyActions(roomId: string, { enterGame }: Navigation) {
     [kickLobbyUser, roomId],
   );
 
+  const onAddBotButtonClick = useCallback(() => {
+    addBots({ lobbyId: roomId, count: 1 });
+  }, [addBots, roomId]);
+
   return {
     isLeaving,
     isStarting,
     isKicking,
+    isAddingBots,
     kickTargetId: kickVariables?.targetId,
     onLeaveButtonClick,
     onStartButtonClick,
     onKickButtonClick,
+    onAddBotButtonClick,
   };
 }

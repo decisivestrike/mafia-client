@@ -12,6 +12,7 @@ export type LobbyEvent =
 export interface UserEventPayload {
   id: string;
   name: string;
+  isBot?: boolean;
 }
 
 export interface UserKickedPayload {

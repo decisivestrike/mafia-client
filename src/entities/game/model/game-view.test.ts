@@ -85,6 +85,18 @@ describe('applyGameEvents', () => {
     expect(result.messages).toEqual([]);
   });
 
+  it('сохраняет флаг бота из GameStateSent', () => {
+    const result = applyGameEvents([
+      stateSent(
+        gameState({
+          players: [player('1', 'Alice'), { ...player('2', 'Бот-1'), isBot: true }],
+        }),
+      ),
+    ]);
+
+    expect(result.game?.players[1]?.isBot).toBe(true);
+  });
+
   it('определяет тип действия по стадии', () => {
     const speech = applyGameEvents([
       stateSent(gameState({ gameStage: 'DayIntro' })),

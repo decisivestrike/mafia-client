@@ -1,5 +1,6 @@
 'use client';
 
+import { Bot } from 'lucide-react';
 import { useLobbyRoom } from '../../hooks/useLobbyRoom';
 import { DebugEvents } from './DebugEvents';
 import styles from './lobby-room.module.css';
@@ -28,10 +29,12 @@ export function LobbyRoom({ roomId }: Props) {
     isLeaving,
     isStarting,
     isKicking,
+    isAddingBots,
     kickTargetId,
     onLeaveButtonClick,
     onStartButtonClick,
     onKickButtonClick,
+    onAddBotButtonClick,
   } = useLobbyRoom(roomId);
 
   if (isPending) {
@@ -42,7 +45,7 @@ export function LobbyRoom({ roomId }: Props) {
     );
   }
 
-  if (isError) {
+  if (isError && lobby === undefined) {
     if (isLobbyNotFound) {
       return (
         <Center>
@@ -61,6 +64,8 @@ export function LobbyRoom({ roomId }: Props) {
       </Center>
     );
   }
+
+  const isFull = participants.length >= lobby.maxPlayers;
 
   return (
     <BoundedPage maxWidth="42rem">
@@ -91,9 +96,21 @@ export function LobbyRoom({ roomId }: Props) {
           {isLeaving ? 'Выход...' : 'Выйти'}
         </Button>
         {isAdmin && (
-          <Button onClick={onStartButtonClick} disabled={isStarting}>
-            {isStarting ? 'Запуск...' : 'Начать игру'}
-          </Button>
+          <div className={styles.AdminActions}>
+            <Button
+              onClick={onAddBotButtonClick}
+              variant="text"
+              size="small"
+              icon={Bot}
+              disabled={isAddingBots || isFull}
+              title={isFull ? 'В лобби нет свободных мест' : undefined}
+            >
+              {isAddingBots ? 'Добавление...' : 'Добавить бота'}
+            </Button>
+            <Button onClick={onStartButtonClick} disabled={isStarting}>
+              {isStarting ? 'Запуск...' : 'Начать игру'}
+            </Button>
+          </div>
         )}
       </div>
 

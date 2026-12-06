@@ -5,12 +5,12 @@ import type { LobbyServerMessage } from './messages';
 
 const timestamp = '2026-03-18T14:18:57.306565';
 
-function joined(id: string, name: string): LobbyServerMessage {
+function joined(id: string, name: string, isBot?: boolean): LobbyServerMessage {
   return {
     topic: 'Lobby',
     event: 'UserJoined',
     timestamp,
-    payload: { id, name },
+    payload: { id, name, isBot },
   };
 }
 
@@ -66,12 +66,14 @@ describe('applyLobbyEvents', () => {
         name: 'admin',
         avatarUrl: '/users/1/avatar',
         isOnline: true,
+        isBot: false,
       },
       {
         id: '2',
         name: 'player',
         avatarUrl: '/users/2/avatar',
         isOnline: true,
+        isBot: false,
       },
     ]);
   });
@@ -88,6 +90,7 @@ describe('applyLobbyEvents', () => {
         name: 'admin',
         avatarUrl: '/users/1/avatar?v=2',
         isOnline: true,
+        isBot: false,
       },
     ]);
   });
@@ -101,6 +104,7 @@ describe('applyLobbyEvents', () => {
         name: 'player',
         avatarUrl: '/users/2/avatar',
         isOnline: true,
+        isBot: false,
       },
     ]);
   });
@@ -117,6 +121,7 @@ describe('applyLobbyEvents', () => {
         name: 'player',
         avatarUrl: '/users/2/avatar',
         isOnline: true,
+        isBot: false,
       },
     ]);
   });
@@ -133,6 +138,7 @@ describe('applyLobbyEvents', () => {
         name: 'player',
         avatarUrl: '/users/2/avatar',
         isOnline: true,
+        isBot: false,
       },
     ]);
   });
@@ -149,6 +155,7 @@ describe('applyLobbyEvents', () => {
         name: 'player',
         avatarUrl: '/users/2/avatar?v=2',
         isOnline: true,
+        isBot: false,
       },
     ]);
   });
@@ -168,6 +175,7 @@ describe('applyLobbyEvents', () => {
         name: 'admin',
         avatarUrl: '/users/1/avatar',
         isOnline: true,
+        isBot: false,
       },
     ]);
   });
@@ -184,6 +192,7 @@ describe('applyLobbyEvents', () => {
         name: 'admin',
         avatarUrl: '/users/1/avatar',
         isOnline: true,
+        isBot: false,
       },
     ]);
   });
@@ -197,6 +206,7 @@ describe('applyLobbyEvents', () => {
         name: 'late',
         avatarUrl: '/users/3/avatar',
         isOnline: false,
+        isBot: false,
       },
     ]);
   });
@@ -226,6 +236,69 @@ describe('applyLobbyEvents', () => {
         name: 'admin',
         avatarUrl: '/users/1/avatar',
         isOnline: true,
+        isBot: false,
+      },
+    ]);
+  });
+
+  it('берёт флаг бота из HTTP-ответа', () => {
+    const result = applyLobbyEvents([{ id: '3', name: 'Бот-1', isBot: true }], []);
+
+    expect(result).toEqual([
+      {
+        id: '3',
+        name: 'Бот-1',
+        avatarUrl: '/users/3/avatar',
+        isOnline: true,
+        isBot: true,
+      },
+    ]);
+  });
+
+  it('не сбрасывает флаг бота при повторном UserJoined', () => {
+    const result = applyLobbyEvents(
+      [{ id: '3', name: 'Бот-1', isBot: true }],
+      [joined('3', 'Бот-1')],
+    );
+
+    expect(result).toEqual([
+      {
+        id: '3',
+        name: 'Бот-1',
+        avatarUrl: '/users/3/avatar',
+        isOnline: true,
+        isBot: true,
+      },
+    ]);
+  });
+
+  it('берёт флаг бота из UserJoined, если сервер его прислал', () => {
+    const result = applyLobbyEvents([], [joined('3', 'Бот-1', true)]);
+
+    expect(result).toEqual([
+      {
+        id: '3',
+        name: 'Бот-1',
+        avatarUrl: '/users/3/avatar',
+        isOnline: true,
+        isBot: true,
+      },
+    ]);
+  });
+
+  it('не сбрасывает флаг бота при смене онлайн-статуса', () => {
+    const result = applyLobbyEvents(
+      [{ id: '3', name: 'Бот-1', isBot: true }],
+      [disconnected('3', 'Бот-1'), connected('3', 'Бот-1')],
+    );
+
+    expect(result).toEqual([
+      {
+        id: '3',
+        name: 'Бот-1',
+        avatarUrl: '/users/3/avatar',
+        isOnline: true,
+        isBot: true,
       },
     ]);
   });
