@@ -1,99 +1,74 @@
 'use client';
 
-import { useMutation } from '@tanstack/react-query';
-import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
+import { useGameRoom } from '../../hooks/useGameRoom';
+import { ActionTimer } from './ActionTimer';
+import { EventFeed } from './EventFeed';
 import styles from './game-room.module.css';
-import { leaveGameOptions } from '@/entities/game/api/leave-game';
 import { PlayerNode } from '@/entities/game/components/PlayerNode';
-import { isGameServerMessage } from '@/entities/room/model/messages';
-import { useRoomSessionActions } from '@/entities/room/stores/room-session-store';
-import { useRoomEventLoop } from '@/features/room-eventloop';
-import { useToast } from '@/features/toast';
-import { HttpError } from '@/shared/api/errors';
+import {
+  ROLE_LABELS,
+  STAGE_LABELS,
+  TEAM_LABELS,
+} from '@/entities/game/model/game-labels';
 import { BoundedPage } from '@/shared/components/BoundedPage';
 import { Button } from '@/shared/components/Button';
+import { Card } from '@/shared/components/Card';
 import { Center } from '@/shared/components/Center';
 import { Spinner } from '@/shared/components/Spinner';
 
-import type { GameServerMessage, Player } from '@/entities/game';
+import type { Player } from '@/entities/game/model/game';
+import type { GameActionKind } from '@/entities/game/model/game-view';
 
 interface Props {
   roomId: string;
 }
 
+const ACTION_HINTS: Record<Exclude<GameActionKind, 'speech'>, string> = {
+  vote: 'Выберите игрока на схеме, чтобы отдать голос.',
+  'role-action': 'Выберите цель на схеме.',
+};
+
 export function GameRoom({ roomId }: Props) {
-  const router = useRouter();
-  const toastManager = useToast();
-  const { setRoom, removeRoom } = useRoomSessionActions();
-  const { events, isForbidden, isSessionReplaced } = useRoomEventLoop(roomId);
-  const gameEvents = useMemo(() => events.filter(isGameServerMessage), [events]);
+  const {
+    game,
+    myRole,
+    profileId,
+    messages,
+    action,
+    candidates,
+    votes,
+    isFinished,
+    isConnecting,
+    isForbidden,
+    isSessionReplaced,
+    isConnectionError,
+    isPending,
+    isActionSubmitted,
+    isLeaving,
+    onTargetSelect,
+    onEndTalk,
+    onLeave,
+    finishLeave,
+  } = useGameRoom(roomId);
 
-  const [selectedPlayer, _setSelectedPlayer] = useState<number | null>(null);
-  const chatEndRef = useRef<HTMLDivElement>(null);
-  const isLeavingRef = useRef(false);
+  const [selection, setSelection] = useState<{
+    actionKey: number | null;
+    playerId: string;
+  } | null>(null);
 
-  useEffect(() => {
-    setRoom(roomId, 'game');
-  }, [roomId, setRoom]);
+  const players = useMemo(() => game?.players ?? [], [game]);
+  const actionKey = action?.receivedAt ?? null;
+  const selectedId =
+    selection !== null && selection.actionKey === actionKey
+      ? selection.playerId
+      : null;
 
-  const finishLeave = useCallback(() => {
-    if (isLeavingRef.current) return;
-
-    isLeavingRef.current = true;
-    removeRoom();
-    router.replace('/profile');
-  }, [removeRoom, router]);
-
-  const { mutate: leaveGame, isPending: isLeaving } = useMutation({
-    ...leaveGameOptions,
-    onSuccess: finishLeave,
-    onError: error => {
-      // Игра уже удалена — считаем, что вышли из неё
-      if (error instanceof HttpError && error.status === 404) {
-        finishLeave();
-        return;
-      }
-
-      toastManager.add({
-        id: 'cant-leave-game',
-        timeout: 4000,
-        title: 'Не удалось выйти из игры',
-        description: error.message,
-      });
-    },
-  });
-
-  useEffect(() => {
-    if (!isForbidden && !isSessionReplaced) return;
-    if (isLeavingRef.current) return;
-
-    toastManager.add({
-      id: isSessionReplaced ? 'room-session-replaced' : 'game-forbidden',
-      timeout: 4000,
-      title: isSessionReplaced
-        ? 'Сессия открыта в другой вкладке или на другом устройстве'
-        : 'Вы не участник этой игры',
-    });
-    finishLeave();
-  }, [finishLeave, isForbidden, isSessionReplaced, toastManager]);
-
-  const players = useMemo<Player[]>(() => {
-    for (let i = gameEvents.length - 1; i >= 0; i -= 1) {
-      const event = gameEvents[i];
-
-      if (event.event === 'GameStateSent') {
-        return event.payload.players;
-      }
-    }
-
-    return [];
-  }, [gameEvents]);
-
-  const playerPositions = useMemo(
+  const positions = useMemo(
     () =>
-      players.map((_, i) => {
-        const angle = (i / players.length) * 2 * Math.PI - Math.PI / 2;
+      players.map((_, index) => {
+        const angle =
+          (index / Math.max(players.length, 1)) * 2 * Math.PI - Math.PI / 2;
 
         return {
           left: `${50 + 38 * Math.cos(angle)}%`,
@@ -103,17 +78,41 @@ export function GameRoom({ roomId }: Props) {
     [players],
   );
 
-  useEffect(() => {
-    chatEndRef.current?.scrollTo(0, chatEndRef.current.scrollHeight);
-  }, [gameEvents]);
+  const candidateIds = useMemo(
+    () => new Set(candidates.map(candidate => candidate.id)),
+    [candidates],
+  );
 
-  const onLeaveButtonClick = useCallback(() => {
-    if (isLeavingRef.current) return;
+  const canSelectTarget = action !== null && action.kind !== 'speech' && !isFinished;
 
-    leaveGame(roomId);
-  }, [leaveGame, roomId]);
+  const isSelectable = useCallback(
+    (player: Player) => {
+      if (!canSelectTarget || !player.isAlive) return false;
 
-  if (players.length === 0) {
+      if (action?.kind === 'vote') {
+        if (player.id === profileId) return false;
+        if (candidateIds.size > 0) return candidateIds.has(player.id);
+      }
+
+      return true;
+    },
+    [action?.kind, candidateIds, canSelectTarget, profileId],
+  );
+
+  const onSelect = useCallback(
+    (playerId: string) => {
+      setSelection({ actionKey, playerId });
+      onTargetSelect(playerId);
+    },
+    [actionKey, onTargetSelect],
+  );
+
+  const self = players.find(player => player.id === profileId);
+  const isSelfDead = self !== undefined && !self.isAlive;
+  const aliveCount = players.filter(player => player.isAlive).length;
+  const selectedPlayer = players.find(player => player.id === selectedId);
+
+  if (isForbidden || isSessionReplaced) {
     return (
       <Center>
         <Spinner />
@@ -121,12 +120,93 @@ export function GameRoom({ roomId }: Props) {
     );
   }
 
+  if (game === null) {
+    if (isConnectionError) {
+      return (
+        <Center>
+          <Card className={styles.ErrorCard}>
+            <p className={styles.Label}>СОЕДИНЕНИЕ</p>
+            <h1 className={styles.Title}>Не удалось подключиться к игре</h1>
+            <p className={styles.ErrorText}>
+              Проверьте соединение и вернитесь в профиль, чтобы попробовать снова.
+            </p>
+            <Button onClick={finishLeave}>Вернуться в профиль</Button>
+          </Card>
+        </Center>
+      );
+    }
+
+    return (
+      <Center>
+        <Spinner />
+      </Center>
+    );
+  }
+
+  if (isFinished) {
+    const resultText = messages.at(-1)?.text ?? 'Игра завершена.';
+
+    return (
+      <BoundedPage maxWidth="42rem">
+        <Card className={styles.FinishedCard}>
+          <p className={styles.Label}>ИГРА ЗАВЕРШЕНА</p>
+          <h1 className={styles.FinishedTitle}>Итог</h1>
+          <p className={styles.FinishedText}>{resultText}</p>
+          {game.winnerTeam !== null && (
+            <p className={styles.Winner}>
+              Победители: {TEAM_LABELS[game.winnerTeam]}
+            </p>
+          )}
+          <div className={styles.FinishedActions}>
+            <Button onClick={finishLeave}>Вернуться в профиль</Button>
+          </div>
+        </Card>
+      </BoundedPage>
+    );
+  }
+
+  const roleLabel = myRole === null ? '—' : ROLE_LABELS[myRole];
+
   return (
     <BoundedPage maxWidth="80rem">
       <div className={styles.Grid}>
+        <header className={styles.Header}>
+          <div>
+            <p className={styles.Label}>ИГРА · РАУНД {game.roundCount}</p>
+            <h1 className={styles.Title}>{STAGE_LABELS[game.gameStage]}</h1>
+            <div className={styles.StatusRow}>
+              <span className={styles.StatusBadge}>Роль: {roleLabel}</span>
+              <span className={styles.StatusDot}>·</span>
+              <span className={styles.StatusBadge}>Живых: {aliveCount}</span>
+              {isSelfDead && (
+                <>
+                  <span className={styles.StatusDot}>·</span>
+                  <span className={styles.StatusAlert}>Вы выбыли</span>
+                </>
+              )}
+              {isConnecting && (
+                <>
+                  <span className={styles.StatusDot}>·</span>
+                  <span className={styles.StatusAlert}>Переподключение</span>
+                </>
+              )}
+              {isConnectionError && (
+                <>
+                  <span className={styles.StatusDot}>·</span>
+                  <span className={styles.StatusAlert}>Соединение потеряно</span>
+                </>
+              )}
+            </div>
+          </div>
+
+          {action !== null && (
+            <ActionTimer key={action.receivedAt} action={action} />
+          )}
+        </header>
+
         <div className={styles.MainArea}>
-          <div className={styles.PlayersPanel}>
-            <h2 className={styles.SectionTitle}>ПОДОЗРЕВАЕМЫЕ</h2>
+          <section className={styles.PlayersPanel}>
+            <h2 className={styles.SectionTitle}>ИГРОКИ</h2>
 
             <div className={styles.CircleContainer}>
               <div className={styles.CircleCenter}>
@@ -134,60 +214,83 @@ export function GameRoom({ roomId }: Props) {
                 <div className={styles.CenterGlow} />
               </div>
 
-              {players.map((player, i) => {
-                const pos = playerPositions[i];
-                const isSelected = selectedPlayer === i;
-
-                return (
-                  <PlayerNode
-                    key={player.id}
-                    player={player}
-                    isSelected={isSelected}
-                    positionStyle={pos}
-                  />
-                );
-              })}
-            </div>
-          </div>
-
-          <div className={styles.ChatPanel}>
-            <div className={styles.ChatHeader}>
-              <h2 className={styles.SectionTitle}>События</h2>
+              {players.map((player, index) => (
+                <PlayerNode
+                  key={player.id}
+                  player={player}
+                  isSelf={player.id === profileId}
+                  isSelected={selectedId === player.id}
+                  isSelectable={isSelectable(player)}
+                  votes={votes[player.id] ?? 0}
+                  positionStyle={positions[index]}
+                  onSelect={onSelect}
+                />
+              ))}
             </div>
 
-            <div className={styles.ChatMessages} ref={chatEndRef}>
-              {gameEvents.map(message => {
-                const text = messageToText(message);
+            <div className={styles.ActionPanel}>
+              {action === null ? (
+                <p className={styles.ActionHint}>
+                  {isSelfDead
+                    ? 'Вы выбыли. Наблюдайте за игрой.'
+                    : 'Ожидайте своей очереди.'}
+                </p>
+              ) : (
+                <>
+                  <p className={styles.ActionText}>{action.text}</p>
 
-                if (text === null) {
-                  return null;
-                }
-
-                return (
-                  <div
-                    key={`${message.timestamp}-${message.event}`}
-                    className={styles.SystemMessage}
-                  >
-                    {text}
-                  </div>
-                );
-              })}
+                  {action.kind === 'speech' ? (
+                    <Button
+                      onClick={onEndTalk}
+                      disabled={isActionSubmitted || isPending || isSelfDead}
+                    >
+                      {isPending
+                        ? 'Отправка...'
+                        : isActionSubmitted
+                          ? 'Речь завершена'
+                          : 'Закончить речь'}
+                    </Button>
+                  ) : (
+                    <>
+                      <p className={styles.ActionHint}>
+                        {isActionSubmitted
+                          ? 'Действие отправлено. Ожидайте результата.'
+                          : ACTION_HINTS[action.kind]}
+                      </p>
+                      {selectedPlayer !== undefined && !isActionSubmitted && (
+                        <p className={styles.ActionSelected}>
+                          Цель: {selectedPlayer.name}
+                        </p>
+                      )}
+                      {action.kind === 'vote' && candidates.length > 0 && (
+                        <p className={styles.ActionSelected}>
+                          Кандидаты:{' '}
+                          {candidates.map(candidate => candidate.name).join(', ')}
+                        </p>
+                      )}
+                    </>
+                  )}
+                </>
+              )}
             </div>
-          </div>
+          </section>
 
-          <Button onClick={onLeaveButtonClick} disabled={isLeaving}>
-            {isLeaving ? 'Выход...' : 'Выйти'}
-          </Button>
+          <aside className={styles.SidePanel}>
+            <EventFeed messages={messages} />
+
+            <div className={styles.LeaveRow}>
+              <Button
+                onClick={onLeave}
+                variant="text"
+                size="small"
+                disabled={isLeaving}
+              >
+                {isLeaving ? 'Выход...' : 'Покинуть игру'}
+              </Button>
+            </div>
+          </aside>
         </div>
       </div>
     </BoundedPage>
   );
-}
-
-function messageToText(message: GameServerMessage): string | null {
-  if ('text' in message.payload) {
-    return message.payload.text;
-  }
-
-  return null;
 }

@@ -1,0 +1,55 @@
+@layer components {
+  .Panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 32rem;
+    padding: 1.25rem;
+    background-color: var(--background-secondary);
+    border: 1px solid var(--border);
+  }
+
+  .Title {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--muted-foreground);
+    margin-bottom: 1rem;
+  }
+
+  .List {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-right: 0.25rem;
+  }
+
+  .Empty {
+    font-size: 0.875rem;
+    color: var(--dim-foreground);
+  }
+
+  .Entry {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    border-left: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    padding: 0.25rem 0.75rem;
+    background-color: color-mix(in srgb, var(--raised) 50%, transparent);
+  }
+
+  .Time {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    color: var(--primary);
+  }
+
+  .Text {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--foreground);
+  }
+}

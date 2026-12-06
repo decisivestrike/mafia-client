@@ -3,22 +3,40 @@ import styles from './player-node.module.css';
 import { cn } from '@/shared/lib/utils';
 
 import type { Player } from '../../model/game';
+import type { CSSProperties } from 'react';
 
 type PlayerNodeProps = {
   player: Player;
+  isSelf: boolean;
   isSelected: boolean;
-  positionStyle: React.CSSProperties;
+  isSelectable: boolean;
+  votes: number;
+  positionStyle: CSSProperties;
+  onSelect?: (playerId: string) => void;
 };
 
-export function PlayerNode({ player, isSelected, positionStyle }: PlayerNodeProps) {
-  const hasVotes = isSelected && player.isAlive;
+export function PlayerNode({
+  player,
+  isSelf,
+  isSelected,
+  isSelectable,
+  votes,
+  positionStyle,
+  onSelect,
+}: PlayerNodeProps) {
+  const isDisabled = !player.isAlive || !isSelectable;
 
   return (
     <div className={styles.PlayerNode} style={positionStyle}>
       <button
         type="button"
-        disabled={!player.isAlive}
-        className={`${styles.PlayerButton} ${isSelected ? styles.PlayerButtonSelected : ''}`}
+        disabled={isDisabled}
+        aria-pressed={isSelected}
+        onClick={() => onSelect?.(player.id)}
+        className={cn(
+          styles.PlayerButton,
+          isSelected ? styles.PlayerButtonSelected : undefined,
+        )}
       >
         <div
           className={cn(
@@ -28,21 +46,26 @@ export function PlayerNode({ player, isSelected, positionStyle }: PlayerNodeProp
               : isSelected
                 ? styles.PlayerCardSelected
                 : styles.PlayerCardAlive,
+            isSelf ? styles.PlayerCardSelf : undefined,
           )}
         >
           <span className={styles.PlayerIcon}>
             <HatGlasses />
           </span>
           <span
-            className={`${styles.PlayerName} ${isSelected ? styles.PlayerNameSelected : ''}`}
+            className={cn(
+              styles.PlayerName,
+              isSelected ? styles.PlayerNameSelected : undefined,
+            )}
           >
             {player.name}
           </span>
+          {isSelf && <span className={styles.SelfMark}>вы</span>}
         </div>
 
-        {hasVotes && (
+        {votes > 0 && player.isAlive && (
           <div className={styles.VoteBadge}>
-            <span className={styles.VoteCount}>1</span>
+            <span className={styles.VoteCount}>{votes}</span>
           </div>
         )}
       </button>

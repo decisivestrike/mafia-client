@@ -36,6 +36,7 @@
 
   .StatusRow {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem;
     margin-top: 0.375rem;
@@ -53,39 +54,11 @@
     font-size: 0.625rem;
   }
 
-  .Timer {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .TimerIcon {
-    width: 1rem;
-    height: 1rem;
-    color: var(--primary);
-    stroke-width: 1.5;
-    flex-shrink: 0;
-  }
-
-  .TimerValue {
+  .StatusAlert {
     font-family: var(--font-mono);
-    font-size: 1.5rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
     color: var(--primary);
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
-  }
-
-  .TimerBar {
-    height: 1px;
-    width: 7rem;
-    background-color: var(--muted);
-    margin-top: 0.5rem;
-  }
-
-  .TimerBarFill {
-    height: 100%;
-    background-color: var(--primary);
-    transition: width 1s linear;
   }
 
   .MainArea {
@@ -146,204 +119,89 @@
     filter: blur(1.5rem);
   }
 
-  .Actions {
+  .ActionPanel {
     display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 0.75rem;
     margin-top: 1.5rem;
-  }
-
-  .VoteButton {
-    flex: 1;
-    padding: 0.625rem 0;
-    background-color: var(--primary);
-    color: var(--primary-foreground);
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    letter-spacing: 0.1em;
-    border: none;
-    cursor: pointer;
-    transition: background-color 0.15s;
-
-    &:hover:not(:disabled) {
-      background-color: color-mix(in srgb, var(--primary) 90%, transparent);
-    }
-
-    &:disabled {
-      opacity: 0.3;
-      cursor: not-allowed;
-    }
-  }
-
-  .ResetButton {
-    padding: 0.625rem 1rem;
-    background-color: transparent;
-    color: var(--muted-foreground);
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    letter-spacing: 0.1em;
-    border: 1px solid var(--border);
-    cursor: pointer;
-    transition:
-      border-color 0.2s,
-      color 0.2s;
-
-    &:hover {
-      color: var(--foreground);
-      border-color: color-mix(in srgb, var(--foreground) 30%, transparent);
-    }
-  }
-
-  .Legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 1rem;
-    padding-top: 1rem;
+    padding-top: 1.25rem;
     border-top: 1px solid var(--border-subtle);
   }
 
-  .LegendItem {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
+  .ActionText {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--foreground);
   }
 
-  .LegendIcon {
-    width: 0.75rem;
-    height: 0.75rem;
-    stroke-width: 1.5;
-  }
-
-  .LegendLabel {
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    letter-spacing: 0.1em;
-  }
-
-  .ChatPanel {
-    display: flex;
-    flex-direction: column;
-    height: 32rem;
-    padding: 1.25rem;
-    background-color: var(--background-secondary);
-    border: 1px solid var(--border);
-    transition: border-color 0.3s;
-  }
-
-  .ChatHeader {
-    flex-shrink: 0;
-  }
-
-  .ChatMessages {
-    flex: 1;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding-right: 0.25rem;
-  }
-
-  .SystemMessage {
-    border-left: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
-    padding: 0.25rem 0.75rem;
-    background-color: color-mix(in srgb, var(--raised) 50%, transparent);
-  }
-
-  .MessageHeader {
-    display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
-    margin-bottom: 0.125rem;
-  }
-
-  .MessageTime {
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    color: var(--dim-foreground);
-  }
-
-  .MessageTimeSystem {
-    color: var(--primary);
-  }
-
-  .MessageAuthor {
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    font-weight: 500;
+  .ActionHint {
+    font-size: 0.875rem;
+    line-height: 1.5;
     color: var(--muted-foreground);
   }
 
-  .MessageAuthorSystem {
+  .ActionSelected {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
     color: var(--primary);
   }
 
-  .MessageText {
-    font-size: 0.875rem;
+  .SidePanel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .LeaveRow {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .FinishedCard {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 2rem;
+  }
+
+  .FinishedTitle {
+    font-size: 2rem;
+    color: var(--foreground);
+  }
+
+  .FinishedText {
+    font-size: 1rem;
     line-height: 1.6;
     color: var(--foreground);
   }
 
-  .MessageTextSystem {
+  .Winner {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
     color: var(--primary);
   }
 
-  .ChatInputArea {
-    flex-shrink: 0;
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border-subtle);
+  .FinishedActions {
+    margin-top: 0.5rem;
   }
 
-  .ChatForm {
+  .ErrorCard {
     display: flex;
-    gap: 0.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    max-width: 28rem;
+    padding: 2rem;
   }
 
-  .ChatInput {
-    flex: 1;
-    padding: 0.5rem 0.75rem;
-    background-color: var(--raised);
-    border: 1px solid var(--border);
-    color: var(--foreground);
+  .ErrorText {
     font-size: 0.875rem;
-    font-family: inherit;
-    outline: none;
-    transition: border-color 0.2s;
-
-    &::placeholder {
-      color: var(--dim-foreground);
-    }
-
-    &:focus {
-      border-color: color-mix(in srgb, var(--foreground) 30%, transparent);
-    }
-  }
-
-  .SendButton {
-    width: 2.25rem;
-    height: 2.25rem;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--primary);
-    border: none;
-    cursor: pointer;
-    transition: background-color 0.15s;
-
-    &:hover {
-      background-color: color-mix(in srgb, var(--primary) 90%, transparent);
-    }
-  }
-
-  .SendIcon {
-    width: 0.875rem;
-    height: 0.875rem;
-    color: var(--primary-foreground);
-    stroke-width: 1.5;
-  }
-
-  .MafiaColor {
-    color: var(--primary);
+    line-height: 1.6;
+    color: var(--muted-foreground);
   }
 }

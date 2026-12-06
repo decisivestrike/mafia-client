@@ -1,15 +1,18 @@
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 import { getLobbyOptions } from '@/entities/lobby/api/get-lobby';
 import { applyLobbyEvents } from '@/entities/lobby/model/lobby-participants';
-import { useRoomSessionActions } from '@/entities/room/stores/room-session-store';
 import { profileInfoOptions } from '@/entities/user/api/get-profile-info';
-import { useRoomEventLoop } from '@/features/room-eventloop';
+import { useRoomEvents } from '@/features/room-eventloop';
 import { HttpError } from '@/shared/api/errors';
 
 import type { Lobby } from '@/entities/lobby/model/lobby';
 import type { LobbyParticipant } from '@/entities/lobby/model/lobby-participants';
-import type { ServerMessage } from '@/features/room-eventloop';
+import type {
+  RoomLobbyMessage,
+  RoomServerMessage,
+  ServerMessage,
+} from '@/features/room-eventloop';
 
 export interface LobbyRoomData {
   events: ServerMessage[];
@@ -28,11 +31,16 @@ export interface LobbyRoomData {
   kickedMe: boolean;
 }
 
+const EMPTY_EVENTS: RoomServerMessage[] = [];
+const EMPTY_LOBBY_EVENTS: RoomLobbyMessage[] = [];
+
 /** Читает лобби, профиль и события комнаты, собирая производные данные. */
 export function useLobbyData(roomId: string): LobbyRoomData {
-  const { setRoom } = useRoomSessionActions();
-  const { events, lobbyEvents, isForbidden, isSessionReplaced } =
-    useRoomEventLoop(roomId);
+  const room = useRoomEvents();
+
+  const isSameRoom = room.roomId === roomId;
+  const events = isSameRoom ? room.events : EMPTY_EVENTS;
+  const lobbyEvents = isSameRoom ? room.lobbyEvents : EMPTY_LOBBY_EVENTS;
 
   const {
     data: lobby,
@@ -51,10 +59,6 @@ export function useLobbyData(roomId: string): LobbyRoomData {
   });
 
   const { data: profile } = useQuery(profileInfoOptions);
-
-  useEffect(() => {
-    setRoom(roomId, 'lobby');
-  }, [roomId, setRoom]);
 
   const participants = useMemo(
     () => applyLobbyEvents(lobby?.participants ?? [], lobbyEvents),
@@ -83,8 +87,8 @@ export function useLobbyData(roomId: string): LobbyRoomData {
     error,
     isLobbyNotFound,
     isAdmin,
-    isForbidden,
-    isSessionReplaced,
+    isForbidden: isSameRoom && room.isForbidden,
+    isSessionReplaced: isSameRoom && room.isSessionReplaced,
     gameStarted,
     lobbyDeleted,
     kickedMe,
