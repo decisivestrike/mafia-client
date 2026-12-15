@@ -9,36 +9,10 @@
     "typeAware": true,
     "typeCheck": true
   },
-  "plugins": ["react", "typescript", "oxc", "react-perf", "nextjs", "import"],
-  "rules": {
-    "@tanstack/query/exhaustive-deps": "error",
-    "@tanstack/query/infinite-query-property-order": "error",
-    "@tanstack/query/mutation-property-order": "error",
-    "@tanstack/query/no-rest-destructuring": "error",
-    "@tanstack/query/no-unstable-deps": "error",
-    "@tanstack/query/no-void-query-fn": "error",
-    "@tanstack/query/prefer-query-options": "error",
-    "@tanstack/query/stable-query-client": "error",
-
-    "import/no-cycle": "error",
-
-    "react/function-component-definition": "warn",
-    "react/jsx-pascal-case": "warn",
-    "react/no-danger": "warn",
-    "react/only-export-components": [
-      "warn",
-      {
-        "allowExportNames": ["metadata"]
-      }
-    ],
-
-    "react-perf/jsx-no-new-function-as-prop": "off",
-    "react-perf/jsx-no-new-object-as-prop": "off"
-  },
   "overrides": [
     {
-      "files": ["src/**/*.ts", "src/**/*.tsx"],
       "excludeFiles": ["src/shared/ui/**"],
+      "files": ["src/**/*.ts", "src/**/*.tsx"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -53,5 +27,28 @@
         ]
       }
     }
-  ]
+  ],
+  "plugins": ["react", "typescript", "oxc", "react-perf", "nextjs", "import"],
+  "rules": {
+    "@tanstack/query/exhaustive-deps": "error",
+    "@tanstack/query/infinite-query-property-order": "error",
+    "@tanstack/query/mutation-property-order": "error",
+    "@tanstack/query/no-rest-destructuring": "error",
+    "@tanstack/query/no-unstable-deps": "error",
+    "@tanstack/query/no-void-query-fn": "error",
+    "@tanstack/query/prefer-query-options": "error",
+    "@tanstack/query/stable-query-client": "error",
+    "import/no-cycle": "error",
+    "react-perf/jsx-no-new-function-as-prop": "off",
+    "react-perf/jsx-no-new-object-as-prop": "off",
+    "react/function-component-definition": "warn",
+    "react/jsx-pascal-case": "warn",
+    "react/no-danger": "warn",
+    "react/only-export-components": [
+      "warn",
+      {
+        "allowExportNames": ["metadata"]
+      }
+    ]
+  }
 }
