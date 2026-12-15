@@ -1,6 +1,6 @@
 'use client';
 
-import { useToastManager } from '@/shared/components/Toast/useToastManager';
+import { useToastManager } from '@/shared/ui/Toast/useToastManager';
 
 export function useToast() {
   return useToastManager();

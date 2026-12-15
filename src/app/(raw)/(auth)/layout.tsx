@@ -1,4 +1,4 @@
-import { Center } from '@/shared/components/Center';
+import { Center } from '@/shared/ui/Center';
 
 import type { ReactNode } from 'react';
 

@@ -5,7 +5,7 @@ import { useToast } from '@/features/toast';
 import { useFormErrors } from '@/shared/lib/forms/useFormErrors';
 
 import type { ApiError } from '@/shared/api/errors';
-import type { Form } from '@/shared/components/Form';
+import type { Form } from '@/shared/ui/Form';
 import type { Route } from 'next';
 
 export function useAuthSubmit<T extends z.ZodType>(

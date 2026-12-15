@@ -1,8 +1,8 @@
 import styles from './player-count-control.module.css';
 import { maxPlayers, minPlayers } from '@/entities/lobby/model/lobby-settings';
-import { Field } from '@/shared/components/Field';
-import { Slider } from '@/shared/components/Slider';
 import { cn } from '@/shared/lib/utils';
+import { Field } from '@/shared/ui/Field';
+import { Slider } from '@/shared/ui/Slider';
 
 const marks = Array.from(
   { length: maxPlayers - minPlayers + 1 },

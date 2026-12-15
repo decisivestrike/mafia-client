@@ -6,11 +6,11 @@ import styles from './avatar-crop-dialog.module.css';
 import { cropImageToSquare } from './crop-image';
 import { getCropGeometry, MAX_CROP_ZOOM, MIN_CROP_ZOOM } from './get-crop-geometry';
 import { useToast } from '@/features/toast';
-import { Button } from '@/shared/components/Button';
-import { Dialog } from '@/shared/components/Dialog';
-import { Spinner } from '@/shared/components/Spinner';
 import { useObjectUrl } from '@/shared/lib/hooks/useObjectUrl';
 import { cn } from '@/shared/lib/utils';
+import { Button } from '@/shared/ui/Button';
+import { Dialog } from '@/shared/ui/Dialog';
+import { Spinner } from '@/shared/ui/Spinner';
 
 import type {
   CSSProperties,

@@ -38,7 +38,7 @@
   "overrides": [
     {
       "files": ["src/**/*.ts", "src/**/*.tsx"],
-      "excludeFiles": ["src/shared/components/**"],
+      "excludeFiles": ["src/shared/ui/**"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -46,7 +46,7 @@
             "patterns": [
               {
                 "group": ["@base-ui/react", "@base-ui/react/*"],
-                "message": "Берите примитивы из обёрток src/shared/components"
+                "message": "Берите примитивы из обёрток src/shared/ui"
               }
             ]
           }

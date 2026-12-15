@@ -1,6 +1,6 @@
 import styles from './role-toggle.module.css';
-import { Switch } from '@/shared/components/Switch';
 import { cn } from '@/shared/lib/utils';
+import { Switch } from '@/shared/ui/Switch';
 
 import type { LucideIcon } from 'lucide-react';
 

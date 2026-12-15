@@ -3,8 +3,8 @@
 import { usePathname, useRouter } from 'next/navigation';
 import { isActiveItem, navItems } from '../shared';
 import styles from './desktop-navbar.module.css';
-import { Tooltip } from '@/shared/components/Tooltip';
 import { cn } from '@/shared/lib/utils';
+import { Tooltip } from '@/shared/ui/Tooltip';
 
 export function DesktopNavbar() {
   const router = useRouter();

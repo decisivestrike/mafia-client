@@ -1,5 +1,5 @@
 import styles from './settings-section.module.css';
-import { Card } from '@/shared/components/Card';
+import { Card } from '@/shared/ui/Card';
 
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';

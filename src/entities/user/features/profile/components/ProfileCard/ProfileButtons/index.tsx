@@ -6,7 +6,7 @@ import { useCallback, useTransition } from 'react';
 import styles from './profile-buttons.module.css';
 import { logout } from '@/features/auth';
 import { useToast } from '@/features/toast';
-import { Button } from '@/shared/components/Button';
+import { Button } from '@/shared/ui/Button';
 
 export function ProfileButtons() {
   const router = useRouter();

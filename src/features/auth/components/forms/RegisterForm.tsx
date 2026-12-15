@@ -5,9 +5,9 @@ import { useAuthSubmit } from '../../hooks/useAuthSubmit';
 import { placeholder } from '../../model/placeholders';
 import { registerSchema } from '../../model/schemas/register-schema';
 import styles from './form.module.css';
-import { Button } from '@/shared/components/Button';
-import { Field } from '@/shared/components/Field';
-import { Form } from '@/shared/components/Form';
+import { Button } from '@/shared/ui/Button';
+import { Field } from '@/shared/ui/Field';
+import { Form } from '@/shared/ui/Form';
 
 export function RegisterForm() {
   const { formErrors, onSubmit, isPending } = useAuthSubmit(
