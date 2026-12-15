@@ -1,5 +1,5 @@
-import '@/setup/globals.css';
-import { RootProviders } from '@/setup/providers';
+import '@/_app/globals.css';
+import { RootProviders } from '@/_app/providers';
 import { fonts } from '@/shared/config/fonts';
 
 import type { Metadata } from 'next';

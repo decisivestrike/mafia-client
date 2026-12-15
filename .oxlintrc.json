@@ -12,7 +12,7 @@
   "overrides": [
     {
       "excludeFiles": ["src/shared/ui/**"],
-      "files": ["src/**/*.ts", "src/**/*.tsx"],
+      "files": ["app/**/*.ts", "app/**/*.tsx", "src/**/*.ts", "src/**/*.tsx"],
       "rules": {
         "no-restricted-imports": [
           "error",
