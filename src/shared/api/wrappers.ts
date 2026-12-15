@@ -1,4 +1,4 @@
-import { BASE_URL } from '../env';
+import { BASE_URL } from '../config/env';
 
 /** Добавляет baseUrl */
 export function apiUrl(endpoint: string) {

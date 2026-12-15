@@ -10,7 +10,7 @@ import {
 import { HttpError } from '@/shared/api/errors';
 import { roomTokenService } from '@/shared/api/room-token-service';
 import { tokenService } from '@/shared/api/token-service';
-import { BASE_URL } from '@/shared/env';
+import { BASE_URL } from '@/shared/config/env';
 
 import type {
   RoomGameMessage,
