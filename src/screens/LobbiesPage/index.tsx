@@ -1,6 +1,6 @@
 import styles from './lobbies-page.module.css';
-import { LobbyList, Searchbar } from '@/entities/lobby/features/lobbies-list';
-import { LobbyCreationButton } from '@/entities/lobby/features/lobby-creation';
+import { LobbyList, Searchbar } from '@/features/lobbies-list';
+import { LobbyCreationButton } from '@/features/lobby-creation';
 import { BoundedPage } from '@/shared/ui/BoundedPage';
 import { Heading } from '@/shared/ui/Heading';
 

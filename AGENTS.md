@@ -37,27 +37,25 @@
   (`PascalCase/index.tsx` и `kebab-case.module.css` рядом). Только композиция
   фич и сущностей; страниц внутри фич нет. Пример: `src/screens/ProfilePage/`.
 - **`features/`** — всё, что является пользовательским сценарием, — фича
-  (`auth/`, `navbar/`, `settings/`, `theme/`, `toast/`). Внутри: `api/`,
-  `components/`, `hooks/`, `model/` (включая `schemas/`), `providers/`.
-  Публичный API через `index.ts`. Пример: `src/features/auth/`.
-- **`entities/`** — сущность: её модель, API, компоненты и, главное, её фичи.
-  Фичи сущности лежат в `entities/<entity>/features/<feature>/` и устроены так
-  же, как обычные фичи. Внутри сущности: `api/`, `model/`, `components/`,
-  `stores/`, `features/`. Пример: `src/entities/user/`, `src/entities/game/`.
-  Публичный API фичи — её `index.ts`; снаружи фича импортируется только как
-  `@/entities/<entity>/features/<feature>`.
+  (`auth/`, `game-room/`, `lobbies-list/`, `lobby-creation/`, `lobby-room/`,
+  `navbar/`, `room-eventloop/`, `settings/`, `theme/`, `toast/`,
+  `user-profile/`). Внутри: `api/`, `components/`, `hooks/`, `model/`
+  (включая `schemas/`), `providers/`. Публичный API через `index.ts`.
+  Пример: `src/features/auth/`.
+- **`entities/`** — сущность: её модель, API, компоненты и сторы. Фич внутри
+  сущности нет: пользовательские сценарии живут в `features/`. Внутри
+  сущности: `api/`, `model/`, `components/`, `stores/`. Пример:
+  `src/entities/user/`, `src/entities/game/`. Публичный API — её `index.ts`.
 - **`setup/`** — инициализация приложения: `config/`, `providers/`, `styles/`,
   `globals.css`. Относится напрямую к приложению и никогда не является фичей.
 - **`shared/`** — общие переиспользуемые вещи без знания о бизнесе:
-  `components/` (UI-кит), `lib/` (хуки, формы, утилиты), `api/` (клиент,
+  `ui/` (UI-кит), `lib/` (хуки, формы, утилиты), `api/` (клиент,
   токены, ошибки), `config/`, `env.ts`.
 
 Направление импортов: `app → screens → features → entities → shared`. Любая
-фича может использовать любую другую фичу — отдельную
-(`@/features/<feature>`) или привязанную к сущности
-(`@/entities/<entity>/features/<feature>`) — независимо от того, где она
-расположена. Импорт — только через публичный API фичи (`index.ts`);
-`shared` не импортирует ничего из верхних слоёв.
+фича может использовать любую другую фичу (`@/features/<feature>`) —
+независимо от того, где она расположена. Импорт — только через публичный API
+фичи (`index.ts`); `shared` не импортирует ничего из верхних слоёв.
 
 ## Компоненты
 
@@ -81,15 +79,15 @@ MyComponent/
   родителя.
 - Вложенность отражает структурную декомпозицию. Если компонент
   переиспользуется вне родителя, он переносится в `components/` своего слайса
-  или в `shared/components/`.
+  или в `shared/ui/`.
 
 ### UI-кит
 
-- `@base-ui/react` импортируется только внутри `src/shared/components/`.
+- `@base-ui/react` импортируется только внутри `src/shared/ui/`.
   В остальных местах (`app/`, `features/`, `entities/`, `setup/`) примитивы
-  берутся из обёрток UI-кита по прямому пути: `@/shared/components/Button`.
+  берутся из обёрток UI-кита по прямому пути: `@/shared/ui/Button`.
 - Нет нужного примитива — сначала создаётся обёртка
-  `src/shared/components/<Name>/` (`index.tsx` и стили), затем она
+  `src/shared/ui/<Name>/` (`index.tsx` и стили), затем она
   используется. Обходить правило прямым импортом нельзя.
 - Внутри обёрток base-ui подключается подпутями (`@base-ui/react/button`),
   а не корневым импортом: меньше модулей в графе dev-сборки.
@@ -104,13 +102,12 @@ MyComponent/
 - Импорты — именованные, кроме Next.js convention (например, `import Link from 'next/link'`).
 - `index.ts` в папках — только реэкспорты. Для default экспортов: `export { default as Name }`, для именованных: `export { Name }`.
 - Barrel-импорт (`index.ts`, реэкспортирующий другие модули) допустим только
-  как публичный API фичи: `@/features/<feature>`,
-  `@/entities/<entity>/features/<feature>`. Корень сущности
+  как публичный API фичи: `@/features/<feature>`. Корень сущности
   (`@/entities/<entity>`) — только её модель и компоненты, общие для фич.
 - У каждой фичи есть `index.ts` — её публичный API. Снаружи (другие слайсы и
   `screens/`) фича импортируется только через него.
 - Внутри слайса (фичи, сущности, `shared/`) импорт идёт напрямую из папки
-  модуля: `@/shared/components/Button`, `@/entities/game/api/get-all`.
+  модуля: `@/shared/ui/Button`, `@/entities/user/api/get-profile-info`.
   Вглубь чужой фичи (`.../features/<feature>/components/...`) лезть нельзя.
 - Barrel должен быть тонким: без `export *`, только то, что используется
   снаружи. Типы в barrel бесплатны (`import type` стирается), ограничение
