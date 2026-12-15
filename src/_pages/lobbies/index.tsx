@@ -1,4 +1,4 @@
-import styles from './lobbies-page.module.css';
+import styles from './lobbies.module.css';
 import { LobbyList, Searchbar } from '@/features/lobbies-list';
 import { LobbyCreationButton } from '@/features/lobby-creation';
 import { BoundedPage } from '@/shared/ui/BoundedPage';

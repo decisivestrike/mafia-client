@@ -1,4 +1,4 @@
-import styles from './profile-page.module.css';
+import styles from './profile.module.css';
 import { AchievementsCard, ProfileCard, RolesCard } from '@/features/user-profile';
 import { BoundedPage } from '@/shared/ui/BoundedPage';
 import { Heading } from '@/shared/ui/Heading';

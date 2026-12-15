@@ -1,3 +1,3 @@
-import { ProfilePage } from '@/screens/ProfilePage';
+import { ProfilePage } from '@/_pages/profile';
 
 export default ProfilePage;

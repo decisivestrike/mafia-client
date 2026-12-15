@@ -29,7 +29,7 @@
 а сущности её используют. Слои сверху вниз:
 
 - **`app/`** — корневая директория маршрутизации Next.js App Router (вне
-  `src/`). Только роутинг: `page.tsx` реэкспортирует страницу из `screens/`,
+  `src/`). Только роутинг: `page.tsx` реэкспортирует страницу из `_pages/`,
   `layout.tsx` собирает каркас маршрута. Группировка маршрутов через
   `(группа)`: `(nav)`, `(raw)`, `(auth)`. Файлы: `page.tsx`, `layout.tsx`,
   `loading.tsx`, `error.tsx`, `global-error.tsx`, `not-found.tsx`.
@@ -38,9 +38,11 @@
   `providers/`, `styles/`, `globals.css`. Сюда же относятся корневой `app/` и
   `proxy.ts`. Импортируется только из корневого `app/`; `_app` может
   использовать любой слой.
-- **`screens/`** — страницы приложения: одна директория на страницу
-  (`PascalCase/index.tsx` и `kebab-case.module.css` рядом). Только композиция
-  фич и сущностей; страниц внутри фич нет. Пример: `src/screens/ProfilePage/`.
+- **`src/_pages/`** — pages-слой FSD: срез — одна директория в `kebab-case`
+  (`game/`, `lobby-creation/`, `profile-edit/`) с `index.tsx` и CSS-модулем
+  `kebab-case.module.css` рядом. Внутри — именованный экспорт в `PascalCase`
+  (`GamePage`, `LobbyCreationPage`). Только композиция фич и сущностей;
+  страниц внутри фич нет. Пример: `src/_pages/profile/`.
 - **`features/`** — всё, что является пользовательским сценарием, — фича
   (`auth/`, `game-room/`, `lobbies-list/`, `lobby-creation/`, `lobby-room/`,
   `navbar/`, `room-eventloop/`, `settings/`, `theme/`, `toast/`,
@@ -55,7 +57,7 @@
   `ui/` (UI-кит), `lib/` (хуки, формы, утилиты), `api/` (клиент,
   токены, ошибки), `config/`, `env.ts`.
 
-Направление импортов: `app → screens → features → entities → shared`. Любая
+Направление импортов: `app → _pages → features → entities → shared`. Любая
 фича может использовать любую другую фичу (`@/features/<feature>`) —
 независимо от того, где она расположена. Импорт — только через публичный API
 фичи (`index.ts`); `shared` не импортирует ничего из верхних слоёв. `_app` —
@@ -110,7 +112,7 @@ MyComponent/
   как публичный API фичи: `@/features/<feature>`. Корень сущности
   (`@/entities/<entity>`) — только её модель и компоненты, общие для фич.
 - У каждой фичи есть `index.ts` — её публичный API. Снаружи (другие слайсы и
-  `screens/`) фича импортируется только через него.
+  `_pages/`) фича импортируется только через него.
 - Внутри слайса (фичи, сущности, `shared/`) импорт идёт напрямую из папки
   модуля: `@/shared/ui/Button`, `@/entities/user/api/get-profile-info`.
   Вглубь чужой фичи (`.../features/<feature>/components/...`) лезть нельзя.

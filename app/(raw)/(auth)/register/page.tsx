@@ -1,3 +1,3 @@
-import { RegisterPage } from '@/screens/RegisterPage';
+import { RegisterPage } from '@/_pages/register';
 
 export default RegisterPage;

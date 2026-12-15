@@ -1,4 +1,4 @@
-import styles from './settings-page.module.css';
+import styles from './settings.module.css';
 import { LanguageSection, ThemeSection } from '@/features/settings';
 import { BoundedPage } from '@/shared/ui/BoundedPage';
 import { Heading } from '@/shared/ui/Heading';
