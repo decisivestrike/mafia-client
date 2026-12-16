@@ -117,6 +117,7 @@ export function useRoomEventLoop(roomId: string | null) {
     isFinishedRef.current = false;
 
     if (roomId === null) {
+      // oxlint-disable-next-line react/set-state-in-effect
       setConnection(idleConnection);
       return;
     }
