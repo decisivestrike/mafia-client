@@ -1,6 +1,6 @@
 import { Dialog as DialogBase } from '@base-ui/react/dialog';
 import styles from './dialog.module.css';
-import { cn } from '@/infrastructure/lib/utils';
+import { cn } from '@/presentation/lib/cn';
 
 export namespace Dialog {
   export function Root(props: DialogBase.Root.Props) {

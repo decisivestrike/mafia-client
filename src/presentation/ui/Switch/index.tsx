@@ -1,6 +1,6 @@
 import { Switch as SwitchBase } from '@base-ui/react/switch';
 import styles from './switch.module.css';
-import { cn } from '@/infrastructure/lib/utils';
+import { cn } from '@/presentation/lib/cn';
 
 export namespace Switch {
   export function Root({ className, ...props }: SwitchBase.Root.Props) {

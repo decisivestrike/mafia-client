@@ -1,6 +1,6 @@
 import { Bot, Skull, HatGlasses } from 'lucide-react';
 import styles from './player-node.module.css';
-import { cn } from '@/infrastructure/lib/utils';
+import { cn } from '@/presentation/lib/cn';
 
 import type { Player } from '../../model/game';
 import type { CSSProperties } from 'react';

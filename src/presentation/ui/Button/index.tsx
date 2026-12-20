@@ -1,7 +1,7 @@
 import { Button as ButtonBase } from '@base-ui/react/button';
 import { cva, type VariantProps } from 'class-variance-authority';
 import styles from './button.module.css';
-import { cn } from '@/infrastructure/lib/utils';
+import { cn } from '@/presentation/lib/cn';
 
 import type { LucideIcon } from 'lucide-react';
 

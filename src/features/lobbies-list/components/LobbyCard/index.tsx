@@ -7,9 +7,9 @@ import { getLobbyOptions } from '@/domain/entities/lobby/api/get-lobby';
 import { joinLobbyOptions } from '@/domain/entities/lobby/api/join-lobby';
 import { useEnterRoom } from '@/features/room-eventloop';
 import { useToast } from '@/features/toast';
-import { Button } from '@/shared/ui/Button';
-import { Card } from '@/shared/ui/Card';
-import { Separator } from '@/shared/ui/Separator';
+import { Button } from '@/presentation/ui/Button';
+import { Card } from '@/presentation/ui/Card';
+import { Separator } from '@/presentation/ui/Separator';
 
 import type { Lobby } from '@/domain/entities/lobby/model/lobby';
 

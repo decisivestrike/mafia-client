@@ -1,8 +1,8 @@
 import styles from './lobbies.module.css';
 import { LobbyList, Searchbar } from '@/features/lobbies-list';
 import { LobbyCreationButton } from '@/features/lobby-creation';
-import { BoundedPage } from '@/shared/ui/BoundedPage';
-import { Heading } from '@/shared/ui/Heading';
+import { BoundedPage } from '@/presentation/ui/BoundedPage';
+import { Heading } from '@/presentation/ui/Heading';
 
 export function LobbiesPage() {
   return (

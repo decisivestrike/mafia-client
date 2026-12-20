@@ -5,9 +5,9 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { HatGlasses } from 'lucide-react';
 import styles from './user-avatar.module.css';
 import { avatarOptions } from '@/domain/entities/user/api/get-avatar';
-import { useObjectUrl } from '@/infrastructure/lib/hooks/useObjectUrl';
-import { cn } from '@/infrastructure/lib/utils';
-import { Avatar } from '@/shared/ui/Avatar';
+import { cn } from '@/presentation/lib/cn';
+import { useObjectUrl } from '@/presentation/lib/hooks/useObjectUrl';
+import { Avatar } from '@/presentation/ui/Avatar';
 
 const userAvatarVariants = cva(styles.Root, {
   variants: {

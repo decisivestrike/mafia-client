@@ -3,9 +3,9 @@
 import { useTheme } from 'next-themes';
 import { useCallback, useMemo } from 'react';
 import styles from './theme-toggle-group.module.css';
-import { useIsHydrated } from '@/infrastructure/lib/hooks/useIsHydrated';
-import { Toggle } from '@/shared/ui/Toggle';
-import { ToggleGroup } from '@/shared/ui/ToggleGroup';
+import { useIsHydrated } from '@/presentation/lib/hooks/useIsHydrated';
+import { Toggle } from '@/presentation/ui/Toggle';
+import { ToggleGroup } from '@/presentation/ui/ToggleGroup';
 
 import type { Theme } from '../model/theme';
 

@@ -3,7 +3,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { ToastList } from '../components/ToastList';
 import styles from './toast-provider.module.css';
-import { Toast } from '@/shared/ui/Toast';
+import { Toast } from '@/presentation/ui/Toast';
 
 export function ToastPortal() {
   return (

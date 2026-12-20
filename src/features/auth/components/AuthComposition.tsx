@@ -1,6 +1,6 @@
 import styles from './auth-composition.module.css';
-import { Card } from '@/shared/ui/Card';
-import { Separator } from '@/shared/ui/Separator';
+import { Card } from '@/presentation/ui/Card';
+import { Separator } from '@/presentation/ui/Separator';
 
 import type { ReactNode } from 'react';
 

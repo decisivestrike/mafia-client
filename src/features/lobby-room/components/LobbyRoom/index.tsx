@@ -5,11 +5,11 @@ import { useLobbyRoom } from '../../hooks/useLobbyRoom';
 import { DebugEvents } from './DebugEvents';
 import styles from './lobby-room.module.css';
 import { ParticipantsList } from './ParticipantsList';
-import { BoundedPage } from '@/shared/ui/BoundedPage';
-import { Button } from '@/shared/ui/Button';
-import { Center } from '@/shared/ui/Center';
-import { Heading } from '@/shared/ui/Heading';
-import { Spinner } from '@/shared/ui/Spinner';
+import { BoundedPage } from '@/presentation/ui/BoundedPage';
+import { Button } from '@/presentation/ui/Button';
+import { Center } from '@/presentation/ui/Center';
+import { Heading } from '@/presentation/ui/Heading';
+import { Spinner } from '@/presentation/ui/Spinner';
 
 interface Props {
   roomId: string;

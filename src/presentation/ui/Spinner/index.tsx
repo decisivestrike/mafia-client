@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { RevolverCylinder } from './RevolverCylinder';
 import styles from './spinner.module.css';
-import { cn } from '@/infrastructure/lib/utils';
+import { cn } from '@/presentation/lib/cn';
 
 const spinnerVariant = cva(styles.Base, {
   variants: {

@@ -1,6 +1,6 @@
 import { ParticipantItem } from './ParticipantItem';
 import styles from './participants-list.module.css';
-import { Card } from '@/shared/ui/Card';
+import { Card } from '@/presentation/ui/Card';
 
 import type { LobbyParticipant } from '@/domain/entities/lobby/model/lobby-participants';
 

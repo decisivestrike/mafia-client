@@ -5,7 +5,7 @@ import { Globe } from 'lucide-react';
 import { languageAtom, type Language } from '../model/language';
 import styles from './language-section.module.css';
 import { SettingsSection } from './SettingsSection';
-import { cn } from '@/infrastructure/lib/utils';
+import { cn } from '@/presentation/lib/cn';
 
 interface LanguageOption {
   value: Language;

@@ -1,6 +1,6 @@
 import { ProfileEditCard } from '@/features/user-profile';
-import { BoundedPage } from '@/shared/ui/BoundedPage';
-import { Heading } from '@/shared/ui/Heading';
+import { BoundedPage } from '@/presentation/ui/BoundedPage';
+import { Heading } from '@/presentation/ui/Heading';
 
 export function ProfileEditPage() {
   return (

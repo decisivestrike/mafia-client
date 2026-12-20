@@ -12,11 +12,11 @@ import {
   STAGE_LABELS,
   TEAM_LABELS,
 } from '@/domain/entities/game/model/game-labels';
-import { BoundedPage } from '@/shared/ui/BoundedPage';
-import { Button } from '@/shared/ui/Button';
-import { Card } from '@/shared/ui/Card';
-import { Center } from '@/shared/ui/Center';
-import { Spinner } from '@/shared/ui/Spinner';
+import { BoundedPage } from '@/presentation/ui/BoundedPage';
+import { Button } from '@/presentation/ui/Button';
+import { Card } from '@/presentation/ui/Card';
+import { Center } from '@/presentation/ui/Center';
+import { Spinner } from '@/presentation/ui/Spinner';
 
 import type { Player } from '@/domain/entities/game/model/game';
 import type { GameActionKind } from '@/domain/entities/game/model/game-view';

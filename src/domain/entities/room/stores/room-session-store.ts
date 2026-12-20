@@ -7,7 +7,7 @@ import {
   deleteCookie,
   setCookie,
   type CookieOptions,
-} from '@/infrastructure/lib/cookie';
+} from '@/infrastructure/storage/cookie';
 
 import type { RoomPhase, RoomSession } from '../model/room';
 

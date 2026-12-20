@@ -4,8 +4,8 @@ import { useQuery } from '@tanstack/react-query';
 import { LobbyCard } from '../LobbyCard';
 import styles from './lobby-list.module.css';
 import { getLobbiesOptions } from '@/domain/entities/lobby/api/get-lobbies';
-import { Center } from '@/shared/ui/Center';
-import { Spinner } from '@/shared/ui/Spinner';
+import { Center } from '@/presentation/ui/Center';
+import { Spinner } from '@/presentation/ui/Spinner';
 
 export function LobbyList() {
   const { data, error, isPending, isError } = useQuery(getLobbiesOptions);

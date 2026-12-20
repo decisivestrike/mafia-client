@@ -1,5 +1,5 @@
-import { Center } from '@/shared/ui/Center';
-import { Spinner } from '@/shared/ui/Spinner';
+import { Center } from '@/presentation/ui/Center';
+import { Spinner } from '@/presentation/ui/Spinner';
 
 export default function RootLoading() {
   return (

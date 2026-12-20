@@ -1,5 +1,5 @@
 import styles from './bounded-page.module.css';
-import { cn } from '@/infrastructure/lib/utils';
+import { cn } from '@/presentation/lib/cn';
 
 import type { CSSProperties, ReactNode } from 'react';
 

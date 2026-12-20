@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
-import { Button } from '@/shared/ui/Button';
+import { Button } from '@/presentation/ui/Button';
 
 /** Переход на страницу создания лобби */
 export function LobbyCreationButton() {

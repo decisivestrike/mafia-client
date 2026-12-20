@@ -3,9 +3,9 @@ import {
   maxPlayers,
   minPlayers,
 } from '@/domain/entities/lobby/model/lobby-settings';
-import { cn } from '@/infrastructure/lib/utils';
-import { Field } from '@/shared/ui/Field';
-import { Slider } from '@/shared/ui/Slider';
+import { cn } from '@/presentation/lib/cn';
+import { Field } from '@/presentation/ui/Field';
+import { Slider } from '@/presentation/ui/Slider';
 
 const marks = Array.from(
   { length: maxPlayers - minPlayers + 1 },

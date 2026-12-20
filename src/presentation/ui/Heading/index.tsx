@@ -1,5 +1,5 @@
 import styles from './heading.module.css';
-import { Separator } from '@/shared/ui/Separator';
+import { Separator } from '@/presentation/ui/Separator';
 
 import type { ReactNode } from 'react';
 

@@ -1,7 +1,7 @@
 import styles from './settings.module.css';
 import { LanguageSection, ThemeSection } from '@/features/settings';
-import { BoundedPage } from '@/shared/ui/BoundedPage';
-import { Heading } from '@/shared/ui/Heading';
+import { BoundedPage } from '@/presentation/ui/BoundedPage';
+import { Heading } from '@/presentation/ui/Heading';
 
 export function SettingsPage() {
   return (

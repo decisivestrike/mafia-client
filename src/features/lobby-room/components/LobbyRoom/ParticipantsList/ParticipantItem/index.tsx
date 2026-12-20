@@ -2,8 +2,8 @@ import { Bot, X } from 'lucide-react';
 import styles from './participant-item.module.css';
 import { UserAvatar } from '@/domain/entities/user/components/UserAvatar';
 import { apiUrl } from '@/infrastructure/api/wrappers';
-import { cn } from '@/infrastructure/lib/utils';
-import { Button } from '@/shared/ui/Button';
+import { cn } from '@/presentation/lib/cn';
+import { Button } from '@/presentation/ui/Button';
 
 import type { LobbyParticipant } from '@/domain/entities/lobby/model/lobby-participants';
 

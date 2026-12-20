@@ -2,8 +2,8 @@
 
 import { useToast } from '../hooks/useToast';
 import styles from './toast-list.module.css';
-import { Button } from '@/shared/ui/Button';
-import { Toast } from '@/shared/ui/Toast';
+import { Button } from '@/presentation/ui/Button';
+import { Toast } from '@/presentation/ui/Toast';
 
 const toastButton = <Button />;
 

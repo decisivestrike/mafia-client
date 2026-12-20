@@ -4,8 +4,8 @@ import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
 import { AvatarEditor } from './AvatarEditor';
 import styles from './profile-edit-card.module.css';
-import { Button } from '@/shared/ui/Button';
-import { Card } from '@/shared/ui/Card';
+import { Button } from '@/presentation/ui/Button';
+import { Card } from '@/presentation/ui/Card';
 
 export function ProfileEditCard() {
   const router = useRouter();

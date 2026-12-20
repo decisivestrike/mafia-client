@@ -16,12 +16,12 @@ import {
 } from '@/domain/entities/lobby/model/lobby-settings';
 import { useEnterRoom } from '@/features/room-eventloop';
 import { useToast } from '@/features/toast';
-import { useFormErrors } from '@/infrastructure/lib/forms/useFormErrors';
-import { Button } from '@/shared/ui/Button';
-import { Card } from '@/shared/ui/Card';
-import { Field } from '@/shared/ui/Field';
-import { Form } from '@/shared/ui/Form';
-import { Separator } from '@/shared/ui/Separator';
+import { useFormErrors } from '@/presentation/lib/forms/useFormErrors';
+import { Button } from '@/presentation/ui/Button';
+import { Card } from '@/presentation/ui/Card';
+import { Field } from '@/presentation/ui/Field';
+import { Form } from '@/presentation/ui/Form';
+import { Separator } from '@/presentation/ui/Separator';
 
 const roleDefinitions = [
   {
