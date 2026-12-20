@@ -7,16 +7,16 @@ import { SectionLabel } from '../SectionLabel';
 import styles from './lobby-creation-form.module.css';
 import { PlayerCountControl } from './PlayerCountControl';
 import { RoleToggle } from './RoleToggle';
-import { lobbyCreationOptions } from '@/entities/lobby/api/create-lobby';
-import { getLobbiesOptions } from '@/entities/lobby/api/get-lobbies';
-import { createLobbySchema } from '@/entities/lobby/model/create-lobby-schema';
+import { lobbyCreationOptions } from '@/domain/entities/lobby/api/create-lobby';
+import { getLobbiesOptions } from '@/domain/entities/lobby/api/get-lobbies';
+import { createLobbySchema } from '@/domain/entities/lobby/model/create-lobby-schema';
 import {
   defaultMaxPlayers,
   getMafiaCount,
-} from '@/entities/lobby/model/lobby-settings';
+} from '@/domain/entities/lobby/model/lobby-settings';
 import { useEnterRoom } from '@/features/room-eventloop';
 import { useToast } from '@/features/toast';
-import { useFormErrors } from '@/shared/lib/forms/useFormErrors';
+import { useFormErrors } from '@/infrastructure/lib/forms/useFormErrors';
 import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
 import { Field } from '@/shared/ui/Field';

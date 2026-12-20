@@ -3,8 +3,8 @@
 import { Monitor, Moon, Sun, type LucideIcon } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import styles from './theme-selector.module.css';
-import { useIsHydrated } from '@/shared/lib/hooks/useIsHydrated';
-import { cn } from '@/shared/lib/utils';
+import { useIsHydrated } from '@/infrastructure/lib/hooks/useIsHydrated';
+import { cn } from '@/infrastructure/lib/utils';
 
 import type { Theme } from '../model/theme';
 

@@ -6,18 +6,18 @@ import { appendRoomEvent } from '../model/room-events';
 import {
   isGameServerMessage,
   isLobbyServerMessage,
-} from '@/entities/room/model/messages';
-import { HttpError } from '@/shared/api/errors';
-import { roomTokenService } from '@/shared/api/room-token-service';
-import { tokenService } from '@/shared/api/token-service';
-import { BASE_URL } from '@/shared/config/env';
+} from '@/domain/entities/room/model/messages';
+import { HttpError } from '@/infrastructure/api/errors';
+import { roomTokenService } from '@/infrastructure/api/room-token-service';
+import { tokenService } from '@/infrastructure/api/token-service';
+import { BASE_URL } from '@/shared/env';
 
 import type {
   RoomGameMessage,
   RoomLobbyMessage,
   RoomServerMessage,
 } from '../model/received-message';
-import type { ServerMessage } from '@/entities/room/model/messages';
+import type { ServerMessage } from '@/domain/entities/room/model/messages';
 
 type RoomConnectionStatus =
   | 'idle'

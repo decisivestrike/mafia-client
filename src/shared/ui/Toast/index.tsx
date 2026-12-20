@@ -2,7 +2,7 @@
 
 import { Toast as ToastBase } from '@base-ui/react/toast';
 import styles from './toast.module.css';
-import { cn } from '@/shared/lib/utils';
+import { cn } from '@/infrastructure/lib/utils';
 
 export namespace Toast {
   export type ToastObject<Data extends object = any> =

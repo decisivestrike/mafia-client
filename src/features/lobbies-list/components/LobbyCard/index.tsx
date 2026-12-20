@@ -2,16 +2,16 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import styles from './lobby-card.module.css';
-import { getLobbiesOptions } from '@/entities/lobby/api/get-lobbies';
-import { getLobbyOptions } from '@/entities/lobby/api/get-lobby';
-import { joinLobbyOptions } from '@/entities/lobby/api/join-lobby';
+import { getLobbiesOptions } from '@/domain/entities/lobby/api/get-lobbies';
+import { getLobbyOptions } from '@/domain/entities/lobby/api/get-lobby';
+import { joinLobbyOptions } from '@/domain/entities/lobby/api/join-lobby';
 import { useEnterRoom } from '@/features/room-eventloop';
 import { useToast } from '@/features/toast';
 import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
 import { Separator } from '@/shared/ui/Separator';
 
-import type { Lobby } from '@/entities/lobby/model/lobby';
+import type { Lobby } from '@/domain/entities/lobby/model/lobby';
 
 interface Props {
   lobby: Lobby;

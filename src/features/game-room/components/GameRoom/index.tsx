@@ -6,20 +6,20 @@ import { ActionTimer } from './ActionTimer';
 import { EventFeed } from './EventFeed';
 import styles from './game-room.module.css';
 import { ResultsPanel } from './ResultsPanel';
-import { PlayerNode } from '@/entities/game/components/PlayerNode';
+import { PlayerNode } from '@/domain/entities/game/components/PlayerNode';
 import {
   ROLE_LABELS,
   STAGE_LABELS,
   TEAM_LABELS,
-} from '@/entities/game/model/game-labels';
+} from '@/domain/entities/game/model/game-labels';
 import { BoundedPage } from '@/shared/ui/BoundedPage';
 import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
 import { Center } from '@/shared/ui/Center';
 import { Spinner } from '@/shared/ui/Spinner';
 
-import type { Player } from '@/entities/game/model/game';
-import type { GameActionKind } from '@/entities/game/model/game-view';
+import type { Player } from '@/domain/entities/game/model/game';
+import type { GameActionKind } from '@/domain/entities/game/model/game-view';
 
 interface Props {
   roomId: string;

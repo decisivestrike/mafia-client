@@ -2,9 +2,9 @@ import { useRouter } from 'next/navigation';
 import { useCallback, useTransition } from 'react';
 import { z } from 'zod';
 import { useToast } from '@/features/toast';
-import { useFormErrors } from '@/shared/lib/forms/useFormErrors';
+import { useFormErrors } from '@/infrastructure/lib/forms/useFormErrors';
 
-import type { ApiError } from '@/shared/api/errors';
+import type { ApiError } from '@/infrastructure/api/errors';
 import type { Form } from '@/shared/ui/Form';
 import type { Route } from 'next';
 

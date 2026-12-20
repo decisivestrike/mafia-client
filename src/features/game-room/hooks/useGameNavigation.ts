@@ -1,6 +1,6 @@
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef } from 'react';
-import { useRoomSessionActions } from '@/entities/room/stores/room-session-store';
+import { useRoomSessionActions } from '@/domain/entities/room/stores/room-session-store';
 import { useToast } from '@/features/toast';
 
 interface Flags {

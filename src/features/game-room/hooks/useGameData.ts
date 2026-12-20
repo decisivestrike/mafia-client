@@ -1,16 +1,16 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
-import { applyGameEvents } from '@/entities/game/model/game-view';
-import { profileInfoOptions } from '@/entities/user/api/get-profile-info';
+import { applyGameEvents } from '@/domain/entities/game/model/game-view';
+import { profileInfoOptions } from '@/domain/entities/user/api/get-profile-info';
 import { useRoomEvents } from '@/features/room-eventloop';
 
-import type { GameState, Role } from '@/entities/game/model/game';
+import type { GameState, Role } from '@/domain/entities/game/model/game';
 import type {
   GameActionRequest,
   GameActionResult,
   GameFeedEntry,
-} from '@/entities/game/model/game-view';
-import type { GamePlayerRef } from '@/entities/game/model/messages';
+} from '@/domain/entities/game/model/game-view';
+import type { GamePlayerRef } from '@/domain/entities/game/model/messages';
 import type { RoomGameMessage } from '@/features/room-eventloop';
 
 export interface GameRoomData {

@@ -1,6 +1,6 @@
 import { Field as FieldBase } from '@base-ui/react/field';
 import styles from './field.module.css';
-import { cn } from '@/shared/lib/utils';
+import { cn } from '@/infrastructure/lib/utils';
 
 export namespace Field {
   export function Root({ className, ...props }: FieldBase.Root.Props) {

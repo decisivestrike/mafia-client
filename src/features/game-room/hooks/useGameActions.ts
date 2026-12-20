@@ -1,11 +1,11 @@
 import { useMutation } from '@tanstack/react-query';
 import { useCallback, useRef, useState } from 'react';
-import { endTalkOptions } from '@/entities/game/api/end-talk';
-import { leaveGameOptions } from '@/entities/game/api/leave-game';
-import { roleActionOptions } from '@/entities/game/api/role-action';
-import { voteOptions } from '@/entities/game/api/vote';
+import { endTalkOptions } from '@/domain/entities/game/api/end-talk';
+import { leaveGameOptions } from '@/domain/entities/game/api/leave-game';
+import { roleActionOptions } from '@/domain/entities/game/api/role-action';
+import { voteOptions } from '@/domain/entities/game/api/vote';
 import { useToast } from '@/features/toast';
-import { HttpError } from '@/shared/api/errors';
+import { HttpError } from '@/infrastructure/api/errors';
 
 import type { GameRoomData } from './useGameData';
 

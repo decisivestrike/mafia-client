@@ -1,9 +1,9 @@
-import { parseApiError } from '@/shared/api/errors';
-import { roomTokenService } from '@/shared/api/room-token-service';
-import { tokenService } from '@/shared/api/token-service';
-import { fetchApi } from '@/shared/api/wrappers';
+import { parseApiError } from '@/infrastructure/api/errors';
+import { roomTokenService } from '@/infrastructure/api/room-token-service';
+import { tokenService } from '@/infrastructure/api/token-service';
+import { fetchApi } from '@/infrastructure/api/wrappers';
 
-import type { ApiError } from '@/shared/api/errors';
+import type { ApiError } from '@/infrastructure/api/errors';
 
 export async function logout(): Promise<ApiError | null> {
   const accessToken = tokenService.getAccessToken();

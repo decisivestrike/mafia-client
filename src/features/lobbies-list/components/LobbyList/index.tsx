@@ -3,7 +3,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { LobbyCard } from '../LobbyCard';
 import styles from './lobby-list.module.css';
-import { getLobbiesOptions } from '@/entities/lobby/api/get-lobbies';
+import { getLobbiesOptions } from '@/domain/entities/lobby/api/get-lobbies';
 import { Center } from '@/shared/ui/Center';
 import { Spinner } from '@/shared/ui/Spinner';
 

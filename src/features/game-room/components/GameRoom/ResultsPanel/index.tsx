@@ -1,10 +1,10 @@
 'use client';
 
 import styles from './results-panel.module.css';
-import { ROLE_LABELS } from '@/entities/game/model/game-labels';
+import { ROLE_LABELS } from '@/domain/entities/game/model/game-labels';
 
-import type { Role } from '@/entities/game/model/game';
-import type { GameActionResult } from '@/entities/game/model/game-view';
+import type { Role } from '@/domain/entities/game/model/game';
+import type { GameActionResult } from '@/domain/entities/game/model/game-view';
 
 interface Props {
   role: Role | null;

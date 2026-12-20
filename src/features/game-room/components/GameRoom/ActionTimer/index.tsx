@@ -4,7 +4,7 @@ import { Timer } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import styles from './action-timer.module.css';
 
-import type { GameActionRequest } from '@/entities/game/model/game-view';
+import type { GameActionRequest } from '@/domain/entities/game/model/game-view';
 
 interface Props {
   action: GameActionRequest;

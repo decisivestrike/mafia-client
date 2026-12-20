@@ -1,16 +1,16 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
-import { addBotsOptions } from '@/entities/lobby/api/add-bots';
-import { getLobbiesOptions } from '@/entities/lobby/api/get-lobbies';
-import { getLobbyOptions } from '@/entities/lobby/api/get-lobby';
-import { kickLobbyUserOptions } from '@/entities/lobby/api/kick-lobby';
-import { leaveLobbyOptions } from '@/entities/lobby/api/leave-lobby';
-import { startLobbyOptions } from '@/entities/lobby/api/start-lobby';
-import { defaultRoleSet } from '@/entities/lobby/model/lobby-settings';
-import { useRoomSessionActions } from '@/entities/room/stores/room-session-store';
+import { addBotsOptions } from '@/domain/entities/lobby/api/add-bots';
+import { getLobbiesOptions } from '@/domain/entities/lobby/api/get-lobbies';
+import { getLobbyOptions } from '@/domain/entities/lobby/api/get-lobby';
+import { kickLobbyUserOptions } from '@/domain/entities/lobby/api/kick-lobby';
+import { leaveLobbyOptions } from '@/domain/entities/lobby/api/leave-lobby';
+import { startLobbyOptions } from '@/domain/entities/lobby/api/start-lobby';
+import { defaultRoleSet } from '@/domain/entities/lobby/model/lobby-settings';
+import { useRoomSessionActions } from '@/domain/entities/room/stores/room-session-store';
 import { useToast } from '@/features/toast';
-import { HttpError } from '@/shared/api/errors';
+import { HttpError } from '@/infrastructure/api/errors';
 
 interface Navigation {
   enterGame: (gameId: string) => void;

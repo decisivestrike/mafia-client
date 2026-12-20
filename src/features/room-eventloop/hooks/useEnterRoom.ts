@@ -2,9 +2,9 @@
 
 import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
-import { useRoomSessionActions } from '@/entities/room/stores/room-session-store';
+import { useRoomSessionActions } from '@/domain/entities/room/stores/room-session-store';
 
-import type { RoomPhase } from '@/entities/room';
+import type { RoomPhase } from '@/domain/entities/room';
 
 export function useEnterRoom(phase: RoomPhase) {
   const router = useRouter();

@@ -1,6 +1,9 @@
 import styles from './player-count-control.module.css';
-import { maxPlayers, minPlayers } from '@/entities/lobby/model/lobby-settings';
-import { cn } from '@/shared/lib/utils';
+import {
+  maxPlayers,
+  minPlayers,
+} from '@/domain/entities/lobby/model/lobby-settings';
+import { cn } from '@/infrastructure/lib/utils';
 import { Field } from '@/shared/ui/Field';
 import { Slider } from '@/shared/ui/Slider';
 

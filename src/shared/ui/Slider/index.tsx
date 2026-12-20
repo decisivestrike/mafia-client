@@ -1,6 +1,6 @@
 import { Slider as SliderBase } from '@base-ui/react/slider';
 import styles from './slider.module.css';
-import { cn } from '@/shared/lib/utils';
+import { cn } from '@/infrastructure/lib/utils';
 
 export namespace Slider {
   export function Root<Value extends number | readonly number[]>({

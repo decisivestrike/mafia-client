@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import styles from './event-feed.module.css';
 
-import type { GameFeedEntry } from '@/entities/game/model/game-view';
+import type { GameFeedEntry } from '@/domain/entities/game/model/game-view';
 
 interface Props {
   messages: GameFeedEntry[];

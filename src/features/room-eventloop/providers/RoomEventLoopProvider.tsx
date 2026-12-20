@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 import { useRoomEventLoop } from '../hooks/useRoomEventLoop';
 import { parseRoomPath } from '../model/room-path';
 import { RoomEventLoopContext } from './room-eventloop-context';
-import { useRoomSessionActions } from '@/entities/room/stores/room-session-store';
+import { useRoomSessionActions } from '@/domain/entities/room/stores/room-session-store';
 
 import type { ReactNode } from 'react';
 

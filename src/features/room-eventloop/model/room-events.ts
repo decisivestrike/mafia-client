@@ -1,5 +1,5 @@
 import type { RoomServerMessage } from './received-message';
-import type { ServerMessage } from '@/entities/room/model/messages';
+import type { ServerMessage } from '@/domain/entities/room/model/messages';
 
 export const MAX_ROOM_EVENTS = 2000;
 

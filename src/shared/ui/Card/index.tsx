@@ -1,5 +1,5 @@
 import styles from './card.module.css';
-import { cn } from '@/shared/lib/utils';
+import { cn } from '@/infrastructure/lib/utils';
 
 import type { ReactNode } from 'react';
 

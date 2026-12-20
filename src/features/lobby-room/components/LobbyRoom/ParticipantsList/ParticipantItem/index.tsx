@@ -1,11 +1,11 @@
 import { Bot, X } from 'lucide-react';
 import styles from './participant-item.module.css';
-import { UserAvatar } from '@/entities/user/components/UserAvatar';
-import { apiUrl } from '@/shared/api/wrappers';
-import { cn } from '@/shared/lib/utils';
+import { UserAvatar } from '@/domain/entities/user/components/UserAvatar';
+import { apiUrl } from '@/infrastructure/api/wrappers';
+import { cn } from '@/infrastructure/lib/utils';
 import { Button } from '@/shared/ui/Button';
 
-import type { LobbyParticipant } from '@/entities/lobby/model/lobby-participants';
+import type { LobbyParticipant } from '@/domain/entities/lobby/model/lobby-participants';
 
 interface Props {
   participant: LobbyParticipant;

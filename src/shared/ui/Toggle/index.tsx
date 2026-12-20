@@ -1,6 +1,6 @@
 import { Toggle as BaseToggle } from '@base-ui/react/toggle';
 import styles from './toggle.module.css';
-import { cn } from '@/shared/lib/utils';
+import { cn } from '@/infrastructure/lib/utils';
 
 export function Toggle<Value extends string>({
   className,

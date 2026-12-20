@@ -1,13 +1,13 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef } from 'react';
-import { getLobbyOptions } from '@/entities/lobby/api/get-lobby';
-import { applyLobbyEvents } from '@/entities/lobby/model/lobby-participants';
-import { profileInfoOptions } from '@/entities/user/api/get-profile-info';
+import { getLobbyOptions } from '@/domain/entities/lobby/api/get-lobby';
+import { applyLobbyEvents } from '@/domain/entities/lobby/model/lobby-participants';
+import { profileInfoOptions } from '@/domain/entities/user/api/get-profile-info';
 import { useRoomEvents } from '@/features/room-eventloop';
-import { HttpError } from '@/shared/api/errors';
+import { HttpError } from '@/infrastructure/api/errors';
 
-import type { Lobby } from '@/entities/lobby/model/lobby';
-import type { LobbyParticipant } from '@/entities/lobby/model/lobby-participants';
+import type { Lobby } from '@/domain/entities/lobby/model/lobby';
+import type { LobbyParticipant } from '@/domain/entities/lobby/model/lobby-participants';
 import type {
   RoomLobbyMessage,
   RoomServerMessage,

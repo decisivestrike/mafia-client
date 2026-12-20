@@ -1,8 +1,8 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef } from 'react';
-import { getLobbiesOptions } from '@/entities/lobby/api/get-lobbies';
-import { useRoomSessionActions } from '@/entities/room/stores/room-session-store';
+import { getLobbiesOptions } from '@/domain/entities/lobby/api/get-lobbies';
+import { useRoomSessionActions } from '@/domain/entities/room/stores/room-session-store';
 import { useEnterRoom } from '@/features/room-eventloop';
 import { useToast } from '@/features/toast';
 

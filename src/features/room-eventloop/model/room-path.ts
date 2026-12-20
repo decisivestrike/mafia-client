@@ -1,4 +1,4 @@
-import type { RoomPhase } from '@/entities/room';
+import type { RoomPhase } from '@/domain/entities/room';
 
 export interface RoomPath {
   phase: RoomPhase;

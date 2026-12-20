@@ -6,4 +6,4 @@ export type {
   RoomLobbyMessage,
   RoomServerMessage,
 } from './model/received-message';
-export type { ServerMessage } from '@/entities/room/model/messages';
+export type { ServerMessage } from '@/domain/entities/room/model/messages';

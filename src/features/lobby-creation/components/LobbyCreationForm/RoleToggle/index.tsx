@@ -1,5 +1,5 @@
 import styles from './role-toggle.module.css';
-import { cn } from '@/shared/lib/utils';
+import { cn } from '@/infrastructure/lib/utils';
 import { Switch } from '@/shared/ui/Switch';
 
 import type { LucideIcon } from 'lucide-react';
