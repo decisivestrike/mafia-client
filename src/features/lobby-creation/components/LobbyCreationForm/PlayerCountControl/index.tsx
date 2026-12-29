@@ -39,7 +39,7 @@ export function PlayerCountControl({ value, onValueChange }: Props) {
         <div className={styles.SliderControl}>
           <Slider.Control className={styles.Control}>
             <Slider.Track className={styles.Track}>
-              <Slider.Indicator className={styles.Indicator} />
+              <Slider.Indicator />
               {marks.map(mark => (
                 <div
                   key={mark}

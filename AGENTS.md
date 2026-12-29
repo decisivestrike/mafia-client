@@ -138,7 +138,8 @@ MyComponent/
 
 - После изменений: `npx oxlint --fix`, затем `npx oxfmt`.
 - Перед завершением: `npx oxlint --deny-warnings --format=agent`.
-- Проверка типов и CSS-модулей: `npm run tsc-cm` (`tsc --runExternalCode`).
+- Проверка типов и CSS-модулей: `npm run tsc-cm` (`tsc -p tsconfig.cm.json
+  --runExternalCode`).
   Через content mapper `css-modules-content-mapper` проверяет, что импорты
   классов из `*.module.css` (`styles.<className>`) соответствуют классам,
   объявленным в модуле.
