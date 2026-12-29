@@ -4,7 +4,6 @@
     "correctness": "error",
     "perf": "error"
   },
-  "jsPlugins": ["@tanstack/eslint-plugin-query"],
   "options": {
     "typeAware": true,
     "typeCheck": true
@@ -30,14 +29,6 @@
   ],
   "plugins": ["react", "typescript", "oxc", "react-perf", "nextjs", "import"],
   "rules": {
-    "@tanstack/query/exhaustive-deps": "error",
-    "@tanstack/query/infinite-query-property-order": "error",
-    "@tanstack/query/mutation-property-order": "error",
-    "@tanstack/query/no-rest-destructuring": "error",
-    "@tanstack/query/no-unstable-deps": "error",
-    "@tanstack/query/no-void-query-fn": "error",
-    "@tanstack/query/prefer-query-options": "error",
-    "@tanstack/query/stable-query-client": "error",
     "import/no-cycle": "error",
     "react-perf/jsx-no-new-function-as-prop": "off",
     "react-perf/jsx-no-new-object-as-prop": "off",
