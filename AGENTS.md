@@ -15,7 +15,7 @@
 
 **Инструменты:**
 
-- TypeScript 6
+- TypeScript 7
 - oxlint / oxfmt
 
 **Инфраструктура:**
@@ -138,6 +138,10 @@ MyComponent/
 
 - После изменений: `npx oxlint --fix`, затем `npx oxfmt`.
 - Перед завершением: `npx oxlint --deny-warnings --format=agent`.
+- Проверка типов и CSS-модулей: `npm run tsc-cm` (`tsc --runExternalCode`).
+  Через content mapper `css-modules-content-mapper` проверяет, что импорты
+  классов из `*.module.css` (`styles.<className>`) соответствуют классам,
+  объявленным в модуле.
 - Конфиги: `.oxlintrc.json` (включая type-aware), `.oxfmtrc.json`.
 
 ## Тестирование
