@@ -16,6 +16,7 @@
 **Инструменты:**
 
 - TypeScript 7
+- tsrs (type-aware backend для oxlint)
 - oxlint / oxfmt
 
 **Инфраструктура:**
@@ -136,13 +137,13 @@ MyComponent/
 
 ## Линтинг и форматирование
 
-- После изменений: `npx oxlint --fix`, затем `npx oxfmt`.
-- Перед завершением: `npx oxlint --deny-warnings --format=agent`.
-- Проверка типов и CSS-модулей: `npm run tsc-cm` (`tsc -p tsconfig.cm.json
-  --runExternalCode`).
-  Через content mapper `css-modules-content-mapper` проверяет, что импорты
-  классов из `*.module.css` (`styles.<className>`) соответствуют классам,
-  объявленным в модуле.
+- После изменений: `npm run lint:fix`, затем `npx oxfmt`.
+- Перед завершением: `npm run lint -- --deny-warnings --format=agent`.
+- `npm run lint` запускает oxlint с `tsrs-lint` (type-aware и type-check) и
+  `TSRS_LINT_RUN_EXTERNAL_CODE=1`. Через content mapper
+  `css-modules-content-mapper` проверяет, что импорты классов из
+  `*.module.css` (`styles.<className>`) соответствуют классам, объявленным в
+  модуле. Запускать oxlint напрямую без этой переменной нельзя.
 - Конфиги: `.oxlintrc.json` (включая type-aware), `.oxfmtrc.json`.
 
 ## Тестирование
