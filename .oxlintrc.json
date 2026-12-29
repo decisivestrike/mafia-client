@@ -29,7 +29,12 @@
   ],
   "plugins": ["react", "typescript", "oxc", "react-perf", "nextjs", "import"],
   "rules": {
+    "import/consistent-type-specifier-style": [
+      "error",
+      "prefer-top-level-if-only-type-imports"
+    ],
     "import/no-cycle": "error",
+    "no-eval": "error",
     "react-perf/jsx-no-new-function-as-prop": "off",
     "react-perf/jsx-no-new-object-as-prop": "off",
     "react/function-component-definition": "warn",
@@ -39,6 +44,16 @@
       "warn",
       {
         "allowExportNames": ["metadata"]
+      }
+    ],
+    "typescript/consistent-type-imports": "error",
+    "typescript/no-unnecessary-type-assertion": "error",
+    "typescript/only-throw-error": "error",
+    "typescript/switch-exhaustiveness-check": [
+      "error",
+      {
+        "allowDefaultCaseForExhaustiveSwitch": true,
+        "considerDefaultExhaustiveForUnions": true
       }
     ]
   }
