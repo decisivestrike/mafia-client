@@ -139,11 +139,13 @@ MyComponent/
 
 - После изменений: `npm run lint:fix`, затем `npx oxfmt`.
 - Перед завершением: `npm run lint -- --deny-warnings --format=agent`.
-- `npm run lint` запускает oxlint с `tsrs-lint` (type-aware и type-check) и
-  `TSRS_LINT_RUN_EXTERNAL_CODE=1`. Через content mapper
+- `npm run lint` запускает oxlint с `tsrs-lint` (type-aware и type-check).
+- Проверка CSS-модулей: `npm run tsc-cm` (`tsc -p tsconfig.cm.json
+  --runExternalCode`, конфиг `tsconfig.cm.json`). Через content mapper
   `css-modules-content-mapper` проверяет, что импорты классов из
   `*.module.css` (`styles.<className>`) соответствуют классам, объявленным в
-  модуле. Запускать oxlint напрямую без этой переменной нельзя.
+  модуле. Маппер вынесен в отдельный `tsconfig.cm.json`, чтобы не ломать
+  VS Code и `tsconfig.json`.
 - Конфиги: `.oxlintrc.json` (включая type-aware), `.oxfmtrc.json`.
 
 ## Тестирование

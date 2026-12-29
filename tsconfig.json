@@ -27,12 +27,6 @@
     "target": "es2022",
     "verbatimModuleSyntax": true
   },
-  "contentMappers": [
-    {
-      "extensions": [".module.css"],
-      "package": "css-modules-content-mapper"
-    }
-  ],
   "exclude": ["node_modules"],
   "include": [
     "next-env.d.ts",

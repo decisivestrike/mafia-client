@@ -8,11 +8,12 @@
     "dev": "next dev -H 127.0.0.1",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
-    "lint": "TSRS_LINT_RUN_EXTERNAL_CODE=1 oxlint",
-    "lint:fix": "TSRS_LINT_RUN_EXTERNAL_CODE=1 oxlint --fix",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "start": "next start -H 127.0.0.1",
     "test": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "tsc-cm": "tsc -p tsconfig.cm.json --runExternalCode"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

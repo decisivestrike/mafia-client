@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "contentMappers": [
+    {
+      "extensions": [".module.css"],
+      "package": "css-modules-content-mapper"
+    }
+  ]
+}
