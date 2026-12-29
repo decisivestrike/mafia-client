@@ -54,7 +54,7 @@ export function LobbyRoom({ roomId }: Props) {
       );
     }
 
-    throw error;
+    throw error as Error;
   }
 
   if (lobby === undefined) {

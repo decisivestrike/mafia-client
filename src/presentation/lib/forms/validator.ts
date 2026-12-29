@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import type { z } from 'zod';
 
 export type ErrorMessages<T extends z.ZodType> = {
   [P in keyof z.core.output<T>]?: string | undefined;

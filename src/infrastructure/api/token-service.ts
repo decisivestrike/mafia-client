@@ -67,7 +67,7 @@ export class TokenService {
       const data = (await response.json()) as AccessTokenResponse;
       this.setAccessToken(data.accessToken);
 
-      return data.accessToken as string;
+      return data.accessToken;
     } finally {
       this.refreshPromise = null;
     }

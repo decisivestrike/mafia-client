@@ -1,7 +1,8 @@
-import { type ReactNode } from 'react';
 import styles from './layout.module.css';
 import { Navbar } from '@/features/navbar';
 import { ToastProvider } from '@/features/toast';
+
+import type { ReactNode } from 'react';
 
 interface Props {
   children: ReactNode;

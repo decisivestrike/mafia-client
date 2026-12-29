@@ -1,12 +1,12 @@
 import { useRouter } from 'next/navigation';
 import { useCallback, useTransition } from 'react';
-import { z } from 'zod';
 import { useToast } from '@/features/toast';
 import { useFormErrors } from '@/presentation/lib/forms/useFormErrors';
 
 import type { ApiError } from '@/infrastructure/api/errors';
 import type { Form } from '@/presentation/ui/Form';
 import type { Route } from 'next';
+import type { z } from 'zod';
 
 export function useAuthSubmit<T extends z.ZodType>(
   schema: T,

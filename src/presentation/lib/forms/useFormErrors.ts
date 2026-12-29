@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
-import { z } from 'zod';
 import { validateForm, type ErrorMessages, type FormValues } from './validator';
+
+import type { z } from 'zod';
 
 export function useFormErrors<T extends z.ZodType>(schema: T) {
   const [formErrors, setFormErrors] = useState<ErrorMessages<T>>({});

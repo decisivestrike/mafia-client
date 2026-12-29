@@ -1,7 +1,8 @@
 import { Tooltip as TooltipBase } from '@base-ui/react/tooltip';
-import { type ReactElement, type ReactNode } from 'react';
 import styles from './tooltip.module.css';
 import { cn } from '@/presentation/lib/cn';
+
+import type { ReactElement, ReactNode } from 'react';
 
 type Side = 'top' | 'right' | 'bottom' | 'left';
 
